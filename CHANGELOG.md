@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-28
+
+- `TreePane`: a search field over a tree that scrolls by itself, with its scroll position kept outside; `Menu` has `pressed` for a filter that is switched on.
+
+## [0.1.0] - 2026-12-28
+
 First version: controls, whole pages (list, form, record), the workbench shell, themes, English and Turkish words.
 
 - Lists as working tables: cells for numbers, choices, dates, ticks and server lookups, fields that are always open, a state per row, groups of the app, sorting by the server, cards on a phone.

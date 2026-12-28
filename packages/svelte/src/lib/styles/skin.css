@@ -336,8 +336,13 @@
 	background: var(--miral-hover);
 	color: var(--miral-foreground);
 }
-.miral-iconbutton[aria-pressed='true'] {
+.miral-iconbutton[aria-pressed='true'],
+[data-slot='menu-trigger'][aria-pressed='true'] {
 	color: var(--miral-foreground);
+}
+/* Above the plain button rule, which also sets the fill. */
+.miral-app [data-slot='menu-trigger'][aria-pressed='true']:not(:hover) {
+	background: var(--miral-selected);
 }
 .miral-iconbutton:disabled {
 	opacity: 0.4;

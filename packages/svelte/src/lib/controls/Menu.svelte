@@ -17,13 +17,15 @@
 		/** Runs the chosen command. Return a promise to keep the item pending. */
 		onAction: (value: string) => unknown;
 		'aria-label'?: string;
+		/** Looks switched on, like a filter that is in use. */
+		pressed?: boolean;
 	}
 
-	const { items, children, onAction, 'aria-label': ariaLabel }: Props = $props();
+	const { items, children, onAction, 'aria-label': ariaLabel, pressed }: Props = $props();
 </script>
 
 <Root onAction={(value: string) => onAction(value)}>
-	<MenuTrigger aria-label={ariaLabel}>{@render children()}</MenuTrigger>
+	<MenuTrigger aria-label={ariaLabel} aria-pressed={pressed}>{@render children()}</MenuTrigger>
 	<MenuContent>
 		<MenuItems
 			specs={items.map(({ value, label, disabled }) => ({ id: value, label, disabled }))}

@@ -8,6 +8,7 @@
 
 Controls, whole pages and a VS Code style workbench: tabs, split view, command palette, keyboard everywhere.
 
+[![npm](https://img.shields.io/npm/v/@miral-ui/svelte)](https://www.npmjs.com/package/@miral-ui/svelte)
 [![CI](https://github.com/irfanMiral/miral-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/irfanMiral/miral-ui/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
@@ -35,8 +36,6 @@ Most component libraries stop at the button. An admin panel, a CRM or a back off
 ## Install
 
 Needs Svelte 5 and Tailwind CSS 4.
-
-> The npm package is on its way. Until then, clone this repository, run `pnpm --filter @miral-ui/svelte pack` and install the file it makes.
 
 ```sh
 npm install @miral-ui/svelte @lucide/svelte tailwindcss @tailwindcss/vite

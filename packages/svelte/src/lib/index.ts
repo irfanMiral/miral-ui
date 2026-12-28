@@ -128,6 +128,7 @@ export { default as RecordLoading } from './views/RecordLoading.svelte';
 export { default as RecordView } from './views/RecordView.svelte';
 export { default as Messages } from './views/Messages.svelte';
 export { default as Composer } from './views/Composer.svelte';
+export { default as TreePane } from './views/TreePane.svelte';
 export { listUrl, localPage, pageNumber } from './views/list-query';
 export { manyOf, rangeOf } from './views/filter-values';
 export { filtersOf, formFieldsOf } from './views/entity-fields';

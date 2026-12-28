@@ -46,7 +46,7 @@ Setup: Tailwind 4 through `@tailwindcss/vite`, then `@import '@miral-ui/svelte/s
 - `DatePicker` value = `YYYY-MM-DD` or empty, labels = `{ open, previous, next }`, min?, max?: a day, typed or picked
 - `DateRangePicker` value = `[from, to]` or null, labels = the same and `{ from, to }`, presets? = `{ id, label, value }[]`. `periodsOf(today)` gives today, yesterday, week, month, last7 and last30; `daysOf(range)` lists its days, `previousRange(range)` is the one before
 - `Tabs` tabs = `{ value, label }[]`, aria-label, panel (snippet, gets the tab)
-- `Menu` items, onAction(value); `Popover` title, trigger (snippet)
+- `Menu` items, onAction(value), pressed? (looks switched on, like a filter in use); `Popover` title, trigger (snippet)
 - `Dialog` title, description?, footer? (snippet), size? = normal | wide (for a table or two columns); `Drawer` the same with side?
 - `ConfirmDialog` title, confirmLabel?, danger?, onconfirm
 - `Pagination` page, pageCount
@@ -109,6 +109,7 @@ A view component gets `ViewProps`: `params` (from the address), `query` (URLSear
 - A column `edit` of kind `yes` is drawn as a switch; the tick box column is only for choosing rows.
 - `TabHeader` title?, count?, badge?, lead?, tools?, bulk?, actions?, primary?: the one row at the top of every tab. The views draw it; an app does not. Keyboard and the "..." menu come with it.
 - `Tree` label, items = `{ id, label, icon?, href?, badge?, title? (more about it, while the pointer rests on the row), strong? (stands out, like unread), children? }[]` (`children: []` is an empty folder, no `children` can hold nothing), bind:expanded, active?, onopen?(id), onmove?(`{ id, parent, index }`) (turns on dragging and Alt with the arrows; the move shows at once and goes back when it throws, `applyMove(items, move)` does the same to your data), canMove?(move), onrename?(id, name) (F2), bind:renaming, actions?(item) → `{ id, label, icon?, menuOnly?, run }[]` (row buttons and right click menu), empty?
+- `TreePane` label, items (as `Tree`), searchLabel, bind:search, bind:expanded, active?, actions?, onopen?(id), bind:top? (scroll position, put back when shown), empty? (muted words): a search field over a `Tree` that scrolls by itself, for the list of a side panel; give it a column of fixed height
 - `PanelTree`: a `Tree` as the sidebar of a module, through `panel` of its `modules` entry
 - A view may have `prepare(params, query)`: asks for the page's data while its link is pointed at. The page must read from the same cache.
 - In a view: `getWorkbench().open(url, title)`, `.invalidate()` to load lists again, `.refresh()` when only the app's own cache changed
