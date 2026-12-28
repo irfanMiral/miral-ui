@@ -1,0 +1,231 @@
+.miral-files {
+	display: grid;
+	grid-template-columns: 13rem minmax(0, 1fr);
+	min-height: 0;
+	gap: calc(var(--miral-space) * 3);
+}
+.miral-files-side {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	gap: calc(var(--miral-space) * 2);
+	overflow-y: auto;
+}
+/* At phone width the tree is a menu in the toolbar. The width is measured, so it also holds inside a dialog. */
+.miral-files[data-phone] {
+	grid-template-columns: minmax(0, 1fr);
+}
+.miral-files[data-phone] .miral-files-side {
+	display: none;
+}
+/* One line of controls; the search takes what the others leave. */
+.miral-files-row,
+.miral-files-selection {
+	display: flex;
+	min-width: 0;
+	align-items: center;
+	gap: calc(var(--miral-space) * 2);
+}
+.miral-files-row [data-slot='select-trigger'] {
+	/* The part asks for 12rem at least; a toolbar has less to give. */
+	min-width: 0;
+	flex-shrink: 0;
+}
+.miral-files-row .miral-files-kind {
+	width: 8rem;
+}
+.miral-files-row .miral-files-sort {
+	width: 9rem;
+}
+.miral-files-row .miral-files-fill {
+	min-width: 0;
+	flex: 1;
+}
+.miral-files-selection {
+	min-height: calc(var(--miral-space) * 9);
+	padding-inline: calc(var(--miral-space) * 2);
+	border-radius: var(--miral-radius);
+	background: var(--miral-selected);
+	font-size: var(--miral-text-sm);
+}
+/* A finger needs more than a pointer. */
+.miral-files[data-phone] :is(.miral-files-row, .miral-files-selection) .miral-iconbutton {
+	width: 2.75rem;
+	height: 2.75rem;
+}
+.miral-files-main {
+	display: flex;
+	min-width: 0;
+	min-height: 0;
+	flex-direction: column;
+	gap: calc(var(--miral-space) * 2);
+}
+.miral-files-scroll {
+	min-height: 0;
+	flex: 1;
+	overflow-y: auto;
+}
+.miral-files-path {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	gap: var(--miral-space);
+	list-style: none;
+	color: var(--miral-muted-foreground);
+	font-size: var(--miral-text-sm);
+}
+.miral-files-path li:not(:last-child)::after {
+	content: '/';
+	margin-inline-start: var(--miral-space);
+}
+.miral-files-path li:last-child {
+	color: var(--miral-foreground);
+	font-weight: 500;
+}
+.miral-files-path button {
+	border: 0;
+	background: none;
+	color: inherit;
+	cursor: pointer;
+	padding: 0;
+	font: inherit;
+}
+.miral-files-path button:hover {
+	text-decoration: underline;
+}
+
+/* The list part brings a box of its own; here the files are the box. */
+.miral-files-items [data-slot='listbox'].miral-files-list {
+	width: auto;
+	max-width: none;
+	border: 0;
+	padding: 0;
+	background: none;
+	gap: 1px;
+	outline: none;
+}
+.miral-files-items[data-view='grid'] [data-slot='listbox'] {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+	gap: calc(var(--miral-space) * 2);
+}
+.miral-file {
+	display: flex;
+	min-width: 0;
+	align-items: center;
+	border-radius: var(--miral-radius);
+	color: var(--miral-foreground);
+	cursor: default;
+	font-size: var(--miral-text-sm);
+	user-select: none;
+}
+.miral-file:hover {
+	background: var(--miral-hover, var(--miral-muted));
+}
+.miral-file[data-selected] {
+	background: var(--miral-selected);
+}
+.miral-file:focus-visible,
+.miral-file[data-highlighted]:focus-visible {
+	outline: 2px solid var(--miral-ring);
+	outline-offset: -2px;
+}
+.miral-file[data-dropping] {
+	opacity: 0.5;
+}
+.miral-file-name {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.miral-file-thumb {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	border-radius: var(--miral-radius);
+	background: var(--miral-muted);
+	color: var(--miral-muted-foreground);
+}
+.miral-file-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+.miral-files-items[data-view='grid'] .miral-file {
+	flex-direction: column;
+	align-items: stretch;
+	padding: calc(var(--miral-space) * 1.5);
+	gap: var(--miral-space);
+}
+.miral-files-items[data-view='grid'] .miral-file-thumb {
+	aspect-ratio: 1;
+}
+.miral-files-items[data-view='grid'] .miral-file-name {
+	text-align: center;
+}
+.miral-files-items[data-view='list'] .miral-file,
+.miral-files-head {
+	display: grid;
+	grid-template-columns: calc(var(--miral-space) * 8) minmax(0, 1fr) 5rem 7.5rem;
+	align-items: center;
+	column-gap: calc(var(--miral-space) * 2);
+	padding: calc(var(--miral-space) / 2) calc(var(--miral-space) * 2);
+}
+.miral-files-items[data-view='list'] .miral-file-thumb {
+	width: calc(var(--miral-space) * 8);
+	height: calc(var(--miral-space) * 8);
+}
+.miral-files-head {
+	color: var(--miral-muted-foreground);
+	font-size: var(--miral-text-sm);
+}
+.miral-file-size,
+.miral-file-changed {
+	color: var(--miral-muted-foreground);
+	text-align: end;
+	white-space: nowrap;
+}
+@container (max-width: 32rem) {
+	.miral-files-items[data-view='list'] .miral-file,
+	.miral-files-head {
+		grid-template-columns: calc(var(--miral-space) * 8) minmax(0, 1fr) 4.5rem;
+	}
+	.miral-file-changed {
+		display: none;
+	}
+}
+.miral-files-uploads {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	flex-direction: column;
+	gap: var(--miral-space);
+	list-style: none;
+	font-size: var(--miral-text-sm);
+}
+.miral-files-uploads li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: calc(var(--miral-space) * 2);
+}
+.miral-files-uploads li > :first-child {
+	min-width: 0;
+	flex: 1 1 10rem;
+}
+.miral-files-drop {
+	outline: 2px dashed var(--miral-ring);
+	outline-offset: -2px;
+}
+[data-drop-folder] {
+	background: var(--miral-selected);
+}
+/* The icon alone says little about which view is on. */
+.miral-files-row .miral-iconbutton[aria-pressed='true'] {
+	background: var(--miral-selected);
+}

@@ -1,0 +1,24 @@
+/*
+ * Styles for every ui-sdk part, adapted from ui-sdk's web.css (Apache-2.0, see NOTICE);
+ * values come from the --miral-* tokens in theme.css. The parts are in source order, split only to
+ * keep files small. Only parts the package uses have rules here: scripts/check-styles.mjs says so.
+ */
+@import './ui/base.css';
+@import './ui/controls.css';
+@import './ui/overlays.css';
+@import './ui/data.css';
+@import './components.css';
+@import './table.css';
+@import './table-narrow.css';
+@import './cells.css';
+@import './skin.css';
+@import './dates.css';
+@import './fields.css';
+@import './filters.css';
+@import './chart.css';
+@import './busy.css';
+@import './progress.css';
+@import './waiting.css';
+@import './drag.css';
+@import './tree.css';
+@import './files.css';

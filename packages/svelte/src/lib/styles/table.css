@@ -1,0 +1,264 @@
+/* The table of a list: head, rows, groups, and what a row is held and moved by. */
+/* The table's header stands on the rows' columns, and keeps room for their scrollbar. */
+.miral-headrow {
+	display: grid;
+	flex-shrink: 0;
+	grid-template-columns: var(--miral-cols);
+	padding-inline: calc(var(--miral-space) * 3)
+		calc(var(--miral-space) * 3 + var(--miral-gutter, 0px));
+	min-width: min-content;
+	height: var(--miral-bar);
+	align-items: center;
+	border-bottom: 1px solid var(--miral-border);
+	--miral-row-ground: var(--miral-thead);
+	background: var(--miral-row-ground);
+}
+:is(.miral-headrow, .miral-headrow > .miral-pinned) > * {
+	padding-inline-end: calc(var(--miral-space) * 3);
+}
+.miral-colhead {
+	position: relative;
+	overflow: hidden;
+	padding-block: calc(var(--miral-space) * 2);
+	color: color-mix(in oklab, var(--miral-foreground) 75%, transparent);
+	font-size: var(--miral-text-xs);
+	font-weight: 400;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	outline: none;
+}
+.miral-colhead[data-movable] {
+	user-select: none;
+}
+
+/* The columns that stay while the rest scrolls sideways: one block on the tracks of its row. Its
+   margin and padding cancel out, so it also covers the row's own edge. */
+:is(.miral-headrow, .miral-row) > .miral-pinned {
+	position: sticky;
+	z-index: 1;
+	inset-inline-start: 0;
+	display: grid;
+	grid-template-columns: subgrid;
+	align-items: center;
+	align-self: stretch;
+	margin-inline-start: calc(var(--miral-space) * -3);
+	padding-inline: calc(var(--miral-space) * 3) 0;
+}
+/* Only while something is under it: the row's ground, made solid. */
+[data-scrolled] .miral-pinned {
+	border-inline-end: 1px solid var(--miral-border);
+	background:
+		linear-gradient(var(--miral-row-ground), var(--miral-row-ground)), var(--miral-surface);
+}
+
+/* Data rows: zebra and a clear hover. The columns are one variable on the grid, so a width that
+   changes is one write. A row out of view is not laid out or drawn, and hovering one cannot touch
+   its neighbours. */
+.miral-row {
+	display: grid;
+	grid-template-columns: var(--miral-cols);
+	align-items: center;
+	height: var(--miral-row);
+	padding-inline: calc(var(--miral-space) * 3);
+	border-bottom: 1px solid color-mix(in oklab, var(--miral-border) 60%, transparent);
+	--miral-row-ground: transparent;
+	background: var(--miral-row-ground);
+	content-visibility: auto;
+	contain-intrinsic-block-size: auto var(--miral-row);
+}
+.miral-row:nth-child(even) {
+	--miral-row-ground: var(--miral-zebra);
+}
+.miral-row:hover {
+	--miral-row-ground: var(--miral-hover);
+}
+.miral-row:focus-visible {
+	outline: 2px solid var(--miral-ring);
+	outline-offset: -2px;
+}
+[data-opens] > .miral-row {
+	cursor: pointer;
+}
+:is(.miral-row, .miral-row > .miral-pinned) > :not(.miral-pinned) {
+	overflow: hidden;
+	padding-inline-end: calc(var(--miral-space) * 3);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.miral-row [data-align='end'] {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+/* The line of a group stays at the top while its rows pass under it, and its name stays in view when
+   the table scrolls sideways. */
+.miral-group {
+	position: sticky;
+	z-index: 2;
+	inset-block-start: 0;
+	height: var(--miral-row);
+	border-bottom: 1px solid color-mix(in oklab, var(--miral-border) 60%, transparent);
+	background: var(--miral-thead);
+	cursor: pointer;
+}
+.miral-group > div {
+	position: sticky;
+	inset-inline-start: 0;
+	display: inline-flex;
+	align-items: center;
+	gap: calc(var(--miral-space) * 2);
+	height: 100%;
+	padding-inline: calc(var(--miral-space) * 3);
+}
+.miral-group strong {
+	font-weight: 600;
+}
+.miral-group > div > strong + span {
+	color: var(--miral-muted-foreground);
+	font-variant-numeric: tabular-nums;
+}
+.miral-group > div > svg:first-child {
+	color: var(--miral-muted-foreground);
+	transition: rotate 0.12s ease-out;
+}
+.miral-group[aria-expanded='false'] > div > svg:first-child {
+	rotate: -90deg;
+}
+.miral-group[aria-expanded='false'] > div > svg:first-child:is([dir='rtl'] *) {
+	rotate: 90deg;
+}
+.miral-group:focus-visible {
+	outline: 2px solid var(--miral-ring);
+	outline-offset: -2px;
+}
+/* Beside rows without a group, those of a group stand further in. A card has its fields to line up with. */
+[data-mixed]:not([data-cards])
+	:is(.miral-row[aria-level='2']:not(:has(> .miral-pinned)), [aria-level='2'] > .miral-pinned)
+	> [data-label]:nth-child(1 of [data-label])[role='gridcell'] {
+	margin-inline-start: calc(var(--miral-space) * 6);
+}
+/* A row without a group covers the line of the group before it, which would else stay above it. */
+.miral-row[aria-level='1'] {
+	position: relative;
+	z-index: 3;
+	background:
+		linear-gradient(var(--miral-row-ground), var(--miral-row-ground)), var(--miral-surface);
+}
+/* Else a row that gets the focus can hide under its group's line. */
+[data-grouped] > .miral-datagrid-body {
+	scroll-padding-block-start: var(--miral-row);
+}
+/* A cell that can be changed says so when it is pointed at, and becomes the field without anything
+   moving: the room for the frame is there from the start. */
+.miral-row [data-edit][role='gridcell'] {
+	margin-inline: calc(var(--miral-space) * -2) var(--miral-space);
+	padding-block: var(--miral-space);
+	padding-inline: calc(var(--miral-space) * 2);
+	border-radius: 4px;
+	cursor: text;
+}
+.miral-row [data-edit]:hover {
+	outline: 1px solid var(--miral-border);
+	outline-offset: -1px;
+}
+.miral-row [data-editing] {
+	background: var(--miral-surface);
+	outline: 2px solid var(--miral-ring);
+	outline-offset: -2px;
+}
+.miral-row [data-editing]:has(> [aria-invalid]) {
+	outline-color: var(--miral-danger);
+}
+.miral-cell-edit {
+	display: block;
+	width: 100%;
+	height: auto;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--miral-foreground);
+	font: inherit;
+	text-align: inherit;
+}
+.miral-cell-edit:is(:focus, :focus-visible) {
+	outline: none;
+	box-shadow: none;
+}
+/* The tick cell: all of it takes the press, not only the box. */
+.miral-row [data-tick] {
+	display: flex;
+	align-items: center;
+	align-self: stretch;
+	overflow: visible;
+	cursor: pointer;
+}
+/* The place of a column among those the list is sorted by. Not text, so an export leaves it out. */
+.miral-rank::after {
+	content: attr(data-rank);
+	font-size: var(--miral-text-2xs);
+	font-variant-numeric: tabular-nums;
+}
+/* A pin that holds is filled. */
+.miral-pin[aria-pressed='true'] > svg {
+	fill: currentColor;
+}
+/* The handle that moves a row. */
+.miral-row [data-handle] {
+	display: flex;
+	align-items: center;
+	align-self: stretch;
+	padding: 0;
+	margin-inline-start: calc(var(--miral-space) * -1);
+	color: var(--miral-muted-foreground);
+	cursor: grab;
+	touch-action: none;
+	/* Else dragging also selects the text of the rows it passes. */
+	user-select: none;
+}
+.miral-row [data-handle='still'] {
+	cursor: default;
+}
+[data-dragging] > .miral-row {
+	cursor: grabbing;
+}
+/* The buttons of the row that is pointed at lie over the end of what is in view, on the row's own
+   hover ground. */
+.miral-row > .miral-rowtools {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding-inline: calc(var(--miral-space) * 2);
+	background: var(--miral-hover);
+	cursor: default;
+}
+/* Room for the frame of the row that has the focus. */
+.miral-row:focus-visible > .miral-rowtools {
+	inset-block: 2px;
+	margin-inline-end: 2px;
+}
+/* Drag handle at a column's edge; it shows a line on hover so people find it. */
+.miral-colhandle {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-end: 0;
+	width: 9px;
+	cursor: col-resize;
+	touch-action: none;
+}
+.miral-colhandle::after {
+	content: '';
+	position: absolute;
+	inset-block: 25%;
+	inset-inline-end: 4px;
+	width: 1px;
+	background: var(--miral-border);
+}
+.miral-colhandle:hover::after,
+.miral-colhandle[data-active]::after {
+	inset-block: 0;
+	width: 2px;
+	background: var(--miral-primary);
+}

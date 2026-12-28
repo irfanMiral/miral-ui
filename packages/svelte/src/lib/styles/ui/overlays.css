@@ -1,0 +1,381 @@
+@layer ui-sdk {
+	:is([data-slot='dialog-content'], [data-slot='alert-dialog-content']) {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--ui-spacing) * 4);
+		width: min(28rem, calc(100% - 2rem));
+		height: fit-content;
+		max-height: calc(100dvh - 2rem);
+		margin: auto;
+		padding: calc(var(--ui-spacing) * 6);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		border: 1px solid var(--ui-border);
+		border-radius: calc(var(--ui-radius) * 1.5);
+		background: var(--ui-background);
+		box-shadow: var(--ui-shadow);
+		color: var(--ui-foreground);
+		font-size: var(--ui-font-size);
+		outline: none;
+
+		/* A sheet places the dialog by its top, so the centering inset and margins come off. */
+		&[data-presentation='sheet'] {
+			inset: auto;
+			margin-block: 0;
+			border-end-start-radius: 0;
+			border-end-end-radius: 0;
+		}
+	}
+
+	/* A viewport scrolls the whole dialog over the page, so the dialog grows as tall as its content. */
+	[data-slot='dialog-viewport'][data-presentation='dialog'] {
+		position: fixed;
+		inset: 0;
+		z-index: 50;
+		display: flex;
+		width: auto;
+		height: auto;
+		max-width: none;
+		max-height: none;
+		margin: 0;
+		padding: 1rem;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		border: 0;
+		background: none;
+
+		& [data-slot='dialog-content'][data-viewport] {
+			position: static;
+			flex: none;
+			max-height: none;
+			overflow-y: visible;
+		}
+	}
+
+	[data-slot='drawer-content'] {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--ui-spacing) * 4);
+		width: 100%;
+		max-height: 85dvh;
+		padding: calc(var(--ui-spacing) * 6);
+		border: 1px solid var(--ui-border);
+		background: var(--ui-background);
+		box-shadow: var(--ui-shadow);
+		color: var(--ui-foreground);
+		font-size: var(--ui-font-size);
+		line-height: var(--ui-line-height);
+		outline: none;
+
+		/* Covers the gap a drag past the edge would open. */
+		&::after {
+			position: absolute;
+			background: inherit;
+			content: '';
+		}
+
+		&:is([data-side='bottom'], [data-side='top']) {
+			max-width: 32rem;
+			height: fit-content;
+			margin-inline: auto;
+
+			&::after {
+				inset-inline: -1px;
+				height: 6rem;
+			}
+		}
+
+		&[data-side='bottom'] {
+			border-bottom: 0;
+			border-start-start-radius: calc(var(--ui-radius) * 1.5);
+			border-start-end-radius: calc(var(--ui-radius) * 1.5);
+
+			&::after {
+				top: 100%;
+			}
+		}
+
+		&[data-side='top'] {
+			border-top: 0;
+			border-end-start-radius: calc(var(--ui-radius) * 1.5);
+			border-end-end-radius: calc(var(--ui-radius) * 1.5);
+
+			&::after {
+				bottom: 100%;
+			}
+		}
+
+		&:is([data-side='left'], [data-side='right']) {
+			width: 20rem;
+			max-width: 85vw;
+			height: 100%;
+			max-height: none;
+
+			&::after {
+				inset-block: 0;
+				width: 6rem;
+			}
+		}
+
+		&[data-side='left']::after {
+			right: 100%;
+		}
+
+		&[data-side='right']::after {
+			left: 100%;
+		}
+	}
+
+	:is([data-slot='dialog-title'], [data-slot='alert-dialog-title'], [data-slot='drawer-title']) {
+		margin: 0;
+		font-size: calc(var(--ui-font-size) + 0.125rem);
+		font-weight: 600;
+	}
+
+	:is(
+		[data-slot='dialog-description'],
+		[data-slot='alert-dialog-description'],
+		[data-slot='drawer-description']
+	) {
+		margin: calc(var(--ui-spacing) * -2) 0 0;
+		color: var(--ui-muted-foreground);
+	}
+
+	/* Drawn only when a part has no icon of its own. */
+	:is(
+			[data-slot='pagination-previous'],
+			[data-slot='pagination-next'],
+			[data-slot='toast-close']
+		):not(:has(svg))::before {
+		content: '';
+		flex-shrink: 0;
+		width: var(--ui-icon-size, 1rem);
+		height: var(--ui-icon-size, 1rem);
+		background: currentColor;
+		mask: var(--ui-icon) center / contain no-repeat;
+	}
+
+	:is([data-slot='pagination-previous'], [data-slot='pagination-next']) {
+		--ui-icon: var(--ui-icon-chevron);
+	}
+
+	[data-slot='pagination-previous']::before {
+		rotate: 90deg;
+	}
+
+	[data-slot='pagination-next']::before {
+		rotate: -90deg;
+	}
+
+	[data-slot='pagination-previous']:is([dir='rtl'] *)::before {
+		rotate: -90deg;
+	}
+
+	[data-slot='pagination-next']:is([dir='rtl'] *)::before {
+		rotate: 90deg;
+	}
+
+	[data-slot='toast-close'] {
+		--ui-icon: var(--ui-icon-x);
+	}
+
+	:is(
+		[data-slot='pagination-previous'],
+		[data-slot='pagination-next'],
+		[data-slot='pagination-link'],
+		[data-slot='toast-action']
+	) {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		gap: calc(var(--ui-spacing) * 1.5);
+		min-width: calc(var(--ui-spacing) * 8);
+		height: calc(var(--ui-spacing) * 8);
+		padding-inline: calc(var(--ui-spacing) * 3);
+		border: 1px solid var(--ui-input);
+		border-radius: var(--ui-radius);
+		background: var(--ui-background);
+		color: var(--ui-foreground);
+		font: inherit;
+		font-size: var(--ui-font-size);
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		text-decoration: none;
+		white-space: nowrap;
+		cursor: pointer;
+		user-select: none;
+
+		&:hover:not([data-disabled]) {
+			background: var(--ui-muted);
+		}
+
+		&[data-disabled] {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		&[data-variant='solid'] {
+			border-color: var(--ui-primary);
+			background: var(--ui-primary);
+			color: var(--ui-primary-foreground);
+
+			&:hover:not([data-disabled]) {
+				background: color-mix(in oklab, var(--ui-primary) 85%, var(--ui-background));
+			}
+		}
+	}
+
+	:is([data-slot='pagination-previous'], [data-slot='pagination-next']):not(
+		:has(:not(svg, [data-slot='visually-hidden']))
+	) {
+		width: calc(var(--ui-spacing) * 8);
+		padding: 0;
+	}
+
+	/* Small icon buttons that sit inside another part, so they have no border of their own. */
+	:is([data-slot='input-clear'], [data-slot='toast-close']) {
+		display: inline-flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--ui-spacing) * 7);
+		height: calc(var(--ui-spacing) * 7);
+		padding: 0;
+		border: 0;
+		border-radius: max(0px, calc(var(--ui-radius) - 2px));
+		background: transparent;
+		color: var(--ui-muted-foreground);
+		font: inherit;
+		cursor: pointer;
+
+		&:hover:not([data-disabled]) {
+			background: var(--ui-muted);
+			color: var(--ui-foreground);
+		}
+
+		&[data-disabled] {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='input-clear'] {
+		width: calc(var(--ui-spacing) * 6);
+		height: calc(var(--ui-spacing) * 6);
+	}
+
+	[data-slot='input-clear']:not([data-filled]) {
+		visibility: hidden;
+	}
+
+	/* Inputs made of a box around their own parts. */
+	:is([data-slot='date-input'], [data-slot='input-group']) {
+		display: inline-flex;
+		align-items: center;
+		gap: calc(var(--ui-spacing) * 1);
+		min-width: 0;
+		height: calc(var(--ui-spacing) * 8);
+		padding-inline: calc(var(--ui-spacing) * 2.5);
+		border: 1px solid var(--ui-input);
+		border-radius: var(--ui-radius);
+		background: var(--ui-background);
+		color: var(--ui-foreground);
+		font-size: var(--ui-font-size);
+
+		&:has(:focus-visible) {
+			border-color: var(--ui-ring-border);
+			outline: 4px solid var(--ui-ring);
+		}
+
+		&:is([data-invalid], :has([aria-invalid='true'])) {
+			border-color: var(--ui-destructive);
+		}
+
+		&:is([data-disabled], :has(input:disabled)) {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+	}
+
+	[data-slot='date-input'] {
+		align-self: flex-start;
+		gap: 0;
+		font-variant-numeric: tabular-nums;
+	}
+
+	[data-slot='date-input-segment'] {
+		&[data-type='literal'] {
+			padding-inline: 1px;
+			color: var(--ui-muted-foreground);
+			white-space: pre;
+		}
+
+		&:not([data-type='literal']) {
+			width: calc(2ch + 4px);
+			height: calc(var(--ui-spacing) * 5.5);
+			padding: 0 2px;
+			border: 0;
+			border-radius: calc(var(--ui-radius) / 2);
+			background: transparent;
+			color: inherit;
+			font: inherit;
+			text-align: center;
+			caret-color: transparent;
+			outline: none;
+
+			&::placeholder {
+				color: var(--ui-muted-foreground);
+			}
+
+			&::selection {
+				background: transparent;
+			}
+
+			&:focus {
+				background: var(--ui-primary);
+				color: var(--ui-primary-foreground);
+
+				&::placeholder {
+					color: var(--ui-primary-foreground);
+				}
+
+				/* A page's own ::selection color would paint the text in the fill's color. */
+				&::selection {
+					color: var(--ui-primary-foreground);
+				}
+			}
+		}
+
+		&[data-type='year'] {
+			width: calc(4ch + 4px);
+		}
+
+		&[data-type='dayPeriod'] {
+			width: calc(2.6ch + 4px);
+		}
+	}
+
+	[data-slot='input-group'] {
+		display: flex;
+		color: var(--ui-muted-foreground);
+
+		&:has([data-slot='input-clear']) {
+			padding-inline-end: calc(var(--ui-spacing) * 1);
+		}
+
+		& [data-slot='input'] {
+			flex: 1;
+			height: 100%;
+			padding: 0;
+			border: 0;
+			background: transparent;
+			color: var(--ui-foreground);
+			outline: none;
+		}
+	}
+}

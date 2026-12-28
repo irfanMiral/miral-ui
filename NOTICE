@@ -1,0 +1,11 @@
+Miral UI
+Copyright 2026 Irfan Miral
+
+This product includes work by others:
+
+- ui-sdk (https://github.com/vercel-labs/ui), Copyright 2026 Vercel, Inc., Apache License 2.0.
+  packages/svelte/src/lib/styles/ui/ and components.css are adapted from its web.css.
+  The rules were changed: renamed tokens, own sizes and colours, unused parts removed.
+
+Installed as dependencies, not copied here: Lucide icons (ISC) and the Inter typeface (SIL Open Font
+License 1.1).

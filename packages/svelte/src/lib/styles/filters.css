@@ -1,0 +1,94 @@
+/*
+ * The filter panel of a list, and the chips that say what it is set to.
+ */
+.miral-filterbutton {
+	display: inline-flex;
+	align-items: center;
+	gap: calc(var(--miral-space) * 1.5);
+}
+.miral-filterbutton > svg {
+	width: 1rem;
+	height: 1rem;
+}
+.miral-filtercount {
+	min-width: 1.25rem;
+	padding-inline: 0.3rem;
+	border-radius: 999px;
+	background: var(--miral-primary);
+	color: var(--miral-primary-foreground);
+	font-size: var(--miral-text-xs);
+	line-height: 1.25rem;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+.miral-filterpanel {
+	display: grid;
+	gap: calc(var(--miral-space) * 4);
+	width: 22rem;
+	max-width: var(--available-width);
+	max-height: var(--available-height);
+	padding: calc(var(--miral-space) * 3);
+	overflow-y: auto;
+}
+.miral-filterhead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.miral-filterfield {
+	display: grid;
+	gap: calc(var(--miral-space) * 1.5);
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+.miral-filterfield > legend {
+	padding: 0 0 calc(var(--miral-space) * 1.5);
+	color: var(--miral-muted-foreground);
+	font-size: var(--miral-text-xs);
+	font-weight: 500;
+}
+.miral-filterfield :is([data-slot='date-picker'], .miral-datefield, [data-slot='select-trigger']) {
+	width: 100%;
+}
+.miral-filterpair {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: calc(var(--miral-space) * 2);
+	color: var(--miral-muted-foreground);
+}
+.miral-filterchoices {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--miral-space) * 2) calc(var(--miral-space) * 4);
+}
+.miral-filterchips {
+	--ui-spacing: calc(var(--miral-space) * 0.75);
+	display: flex;
+	flex-shrink: 0;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: calc(var(--miral-space) * 1.5);
+	margin: 0;
+	padding: calc(var(--miral-space) * 1.5) var(--miral-pad);
+	border-bottom: 1px solid var(--miral-border);
+	list-style: none;
+	font-size: var(--miral-text-xs);
+}
+.miral-filterchips > li:not([data-plain]) {
+	display: inline-flex;
+	align-items: center;
+	gap: calc(var(--miral-space) * 0.5);
+	max-width: 100%;
+	padding-block: 1px;
+	padding-inline: calc(var(--miral-space) * 2) calc(var(--miral-space) * 0.5);
+	border-radius: var(--miral-r-item);
+	background: var(--miral-fill-strong);
+}
+.miral-filterchips > li > span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

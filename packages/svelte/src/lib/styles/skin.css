@@ -1,0 +1,415 @@
+/*
+ * The skin. Every visible part belongs to one of four layers, and a layer looks the same
+ * wherever it appears. To change a look, change the layer's rule here, never one element.
+ *
+ *   Layer     What                                   Fill                 Edge      Shadow  Radius
+ *   pane      rail, sidebar, content, details        ground of its role   seam              0
+ *   bar       title, tool, record and status bars    that of its pane     hairline          0
+ *   card      form sections, stat tiles              surface                                --miral-r-card
+ *   popup     menus, pickers, dialogs, drawers       raised               hairline  e2, e3  --miral-r-card
+ *
+ * Colour is spread 60-30-6-3-1:
+ *   60  ground      background, surface                where the work is
+ *   30  structure   rail, sidebar, bars, strips, cards what holds it
+ *    6  controls    fields, plain buttons, selected    what you can use, and where you are
+ *    3  accent      main button, active icon, focus    one per view asks for attention
+ *    1  status      success, warning, danger           only when it means something
+ * Neighbours differ by at least 0.045 in lightness (theme.spec.ts), so nothing melts into the next
+ * thing. What is active shows by its ground, its weight and its icon colour.
+ * NEVER a coloured line or stripe on the edge of a tab, menu entry or card.
+ *
+ * Laws
+ * 1. Panes lie flush. Between two there is one 1px seam and no gap.
+ * 2. Only what floats casts a shadow: popups, dialogs, a thing being dragged.
+ * 3. A tab is a filled box with bold text, in the ground of what it opens.
+ * 4. Selected and hovered are --miral-selected and --miral-hover, everywhere.
+ * 5. Focus is the halo --miral-focus-glow.
+ * 6. Radii are the three steps below. A part that sits in the corner of another follows its curve:
+ *    inner radius = outer radius - the gap between them, never below 0. Written as that formula,
+ *    not as a number, so both stay right when one changes.
+ *
+ * Speed: no see-through fills and no backdrop-filter; every ground is one solid colour.
+ * No :has() over descendants either: each element that comes or goes makes the browser check it again.
+ */
+
+:root {
+	--miral-r-item: 0.25rem; /* menu items, icon buttons, sidebar entries */
+	--miral-r-control: var(--miral-radius); /* buttons, fields, tabs */
+	--miral-r-card: 0.375rem;
+	/* An entry in a popup: the popup's curve, minus the popup's padding. */
+	--miral-r-entry: max(0px, calc(var(--miral-r-card) - var(--miral-space)));
+	/* The edge of a popup. */
+	--miral-line: 0 0 0 1px var(--miral-border);
+	/* Fields are the brightest ground in the light and the deepest in the dark: that is where to write. */
+	--miral-field: light-dark(
+		oklch(0.985 0.005 var(--miral-hue)),
+		oklch(0.285 0.014 var(--miral-hue-dark))
+	);
+	--miral-field-edge: color-mix(in oklab, var(--miral-foreground) 26%, transparent);
+}
+
+/* The open page in the sidebar: the selected tint, and its icon in the accent. */
+.miral-app nav a[aria-current='page'] > svg {
+	color: var(--miral-primary);
+}
+/* Tabs inside a card: the chosen one is filled. The tabs of a strip and of a record are in shell.css. */
+.miral-app .miral-card [data-slot='tabs-list'] {
+	border-color: transparent;
+}
+.miral-app .miral-card [data-slot='tabs-tab'][data-selected] {
+	border-color: transparent;
+	border-radius: var(--miral-r-item);
+	background: var(--miral-selected);
+	color: var(--miral-foreground);
+}
+
+/* ---- bar ---- */
+.miral-titlebar {
+	position: relative;
+	border-bottom: 1px solid var(--miral-border);
+}
+.miral-statusbar {
+	border-top: 1px solid var(--miral-border);
+}
+/* Controls have two heights, and the place decides, never the page: 32px in a form, 24px in a row of
+   tools, the head of a card, a line of a list or table, and a message. An icon button is 24px too. */
+:is(
+	.miral-toolbar,
+	.miral-card > header,
+	.miral-message,
+	.miral-lineend,
+	.miral-row,
+	.miral-table td
+) {
+	--ui-spacing: calc(var(--miral-space) * 0.75);
+}
+@media (pointer: coarse) {
+	:is(.miral-toolbar, .miral-card > header, .miral-message, .miral-lineend, .miral-table td) {
+		--ui-spacing: calc(var(--miral-space) * 0.875);
+	}
+}
+.miral-app .miral-toolbar {
+	position: relative;
+	z-index: 2;
+	border-color: var(--miral-border);
+}
+
+/* The header is one line high, so the label of a field in it stands in front, not above. */
+.miral-app .miral-tabheader [data-slot='field'] {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	gap: calc(var(--miral-space) * 1.5);
+	width: auto;
+}
+.miral-app .miral-tabheader [data-slot='field-label'] {
+	flex: none;
+	margin: 0;
+	color: var(--miral-muted-foreground);
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+/* ---- card ---- */
+.miral-app .miral-card {
+	border-color: transparent;
+	border-radius: var(--miral-r-card);
+	background: var(--miral-surface);
+}
+/* A section inside a card, or in the column beside a record, is part of it, not a card on a card. */
+.miral-app :is(.miral-card, .miral-recordaside) .miral-card {
+	background: none;
+	padding: 0;
+}
+/* A table that is a page's own block, not part of a section. */
+.miral-app .miral-page .miral-table-wrap:not(.miral-card *) {
+	border-radius: var(--miral-r-card);
+	background: var(--miral-surface);
+	--miral-table-edge: calc(var(--miral-space) * 4);
+}
+/* Beside something else a field has a width of its own; alone it fills its line. */
+.miral-inline
+	> :is([data-slot='input'], [data-slot='password-input-control'], [data-slot='select-trigger']) {
+	width: 18rem;
+	max-width: 100%;
+}
+.miral-inline > [data-slot='date-input'] {
+	width: auto;
+}
+/* Cards lie on the sunken ground, in the colour of the pane they belong to. A list covers the page
+   itself, and one still loading must not flash another colour. */
+.miral-page:has(> :not(.miral-collection, [aria-busy])) {
+	background: var(--miral-muted);
+}
+
+/* ---- popup ---- */
+/* The ground is lighter here, so hover and selected are laid over it instead of mixed for a page. */
+:is([data-slot$='-content'], .miral-searchdrop, .miral-term-list) {
+	--miral-hover: var(--miral-fill-strong);
+	--miral-selected: color-mix(in oklab, var(--miral-foreground) 18%, transparent);
+	--ui-muted: var(--miral-fill-strong);
+}
+[data-slot='menu-content'],
+[data-slot='select-content'],
+[data-slot='combobox-content'],
+[data-slot='popover-content'],
+.miral-searchdrop,
+.miral-term-list {
+	border: 0;
+	border-radius: var(--miral-r-card);
+	background: var(--miral-raised);
+	box-shadow: var(--miral-line), var(--miral-e2);
+}
+[data-slot$='-content'] :is([role^='menuitem'], [role='option']) {
+	border-radius: var(--miral-r-entry);
+}
+[data-slot='dialog-content'],
+[data-slot='alert-dialog-content'],
+[data-slot='drawer-content'] {
+	border: 0;
+	border-radius: var(--miral-r-card);
+	background: var(--miral-raised);
+	box-shadow: var(--miral-line), var(--miral-e3);
+}
+/* It stands against the edge of the screen. */
+[data-slot='drawer-content'] {
+	border-radius: 0;
+}
+[data-slot='dialog-backdrop'],
+[data-slot='alert-dialog-backdrop'],
+[data-slot='drawer-backdrop'] {
+	background: color-mix(in oklab, black 32%, transparent);
+}
+/* What opens settles in, so the eye sees where it came from. Opening only: closing is instant, and
+   nothing waits for it. `translate` leaves the size alone, which the placement measures. */
+[data-slot='menu-content'],
+[data-slot='select-content'],
+[data-slot='combobox-content'],
+[data-slot='popover-content'],
+[data-slot='date-picker-content'],
+[data-slot='dialog-content'],
+[data-slot='alert-dialog-content'] {
+	animation: miral-settle 110ms ease-out;
+}
+@keyframes miral-settle {
+	from {
+		opacity: 0;
+		translate: 0 -4px;
+	}
+}
+
+/* ---- fields ---- */
+.miral-app
+	:is(
+		[data-slot='input'],
+		[data-slot='password-input-control'],
+		[data-slot='textarea'],
+		[data-slot='select-trigger'],
+		[data-slot='combobox-input'],
+		[data-slot='number-input-control'],
+		[data-slot='date-input'],
+		[data-slot='number-input-group'],
+		.miral-richtext
+	) {
+	border-color: var(--miral-field-edge);
+	border-radius: var(--miral-r-control);
+	background: var(--miral-field);
+	box-shadow: none;
+}
+.miral-app
+	:is(
+		[data-slot='input'],
+		[data-slot='password-input-control'],
+		[data-slot='textarea'],
+		[data-slot='select-trigger'],
+		[data-slot='combobox-input'],
+		[data-slot='number-input-control']
+	):focus-visible,
+.miral-app
+	:is([data-slot='date-input'], [data-slot='number-input-group'], .miral-richtext):focus-within {
+	border-color: var(--miral-primary);
+	box-shadow: none;
+}
+/* A field with a mistake keeps its red edge, also while it has the focus. */
+.miral-app
+	:is(
+		[data-slot='input'],
+		[data-slot='password-input-control'],
+		[data-slot='textarea'],
+		[data-slot='select-trigger'],
+		[data-slot='combobox-input'],
+		[data-slot='number-input-control'],
+		[data-slot='date-input'],
+		[data-slot='number-input-group']
+	):is([data-invalid], [aria-invalid='true'], :has([aria-invalid='true'])) {
+	border-color: var(--miral-danger);
+	background: color-mix(in oklab, var(--miral-danger) 7%, transparent);
+}
+/* A control that is part of a bigger one has no frame of its own. */
+.miral-app .miral-richtext-bar [data-slot='input']:is(*, :focus-visible),
+.miral-app
+	.miral-grid-cell
+	:is(
+		[data-slot='input'],
+		[data-slot='password-input-control'],
+		[data-slot='combobox-input'],
+		[data-slot='select-trigger']
+	):is(*, :focus-visible) {
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+/* ---- buttons ---- */
+.miral-app [data-slot='button'] {
+	border-color: transparent;
+	border-radius: var(--miral-r-control);
+	font-weight: 400;
+	box-shadow: none;
+}
+.miral-app [data-slot='button']:is(:not([data-variant]), [data-variant='outline']) {
+	background: var(--miral-fill-strong);
+}
+.miral-app
+	[data-slot='button']:is(:not([data-variant]), [data-variant='outline']):hover:not(
+		[data-disabled]
+	) {
+	background: color-mix(in oklab, var(--miral-foreground) 16%, var(--miral-raised));
+}
+.miral-app [data-slot='button'][data-variant='solid']:hover:not([data-disabled]) {
+	background: color-mix(in oklab, var(--miral-primary) 90%, var(--miral-foreground));
+}
+.miral-app [data-slot='button'][data-variant='ghost'] {
+	background: transparent;
+}
+.miral-app [data-slot='button'][data-variant='ghost']:hover:not([data-disabled]) {
+	background: var(--miral-fill-strong);
+}
+.miral-app [data-slot='button'][data-variant='destructive'] {
+	background: color-mix(in oklab, var(--miral-danger) 14%, transparent);
+	color: var(--miral-danger);
+}
+.miral-app [data-slot='button'][data-variant='destructive']:hover:not([data-disabled]) {
+	background: color-mix(in oklab, var(--miral-danger) 22%, transparent);
+}
+/* Not available yet: neutral, never a faded accent, which turns muddy. */
+.miral-app [data-slot='button']:is([data-disabled], :disabled) {
+	background: var(--miral-fill);
+	color: var(--miral-muted-foreground);
+	opacity: 1;
+}
+.miral-app [data-slot='button']:focus-visible {
+	/* One 1px edge in the accent colour; forced-colour modes draw the outline. */
+	outline: 1px solid transparent;
+	box-shadow: var(--miral-focus-glow);
+}
+
+/* A button that is only an icon has no ground until it is hovered. */
+.miral-iconbutton {
+	position: relative;
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: calc(var(--miral-space) * 6);
+	height: calc(var(--miral-space) * 6);
+	padding: 0;
+	border: 0;
+	border-radius: var(--miral-r-item);
+	background: transparent;
+	color: var(--miral-muted-foreground);
+}
+.miral-iconbutton > svg {
+	width: 1rem;
+	height: 1rem;
+}
+.miral-iconbutton[data-size='xs'] {
+	width: calc(var(--miral-space) * 5);
+	height: calc(var(--miral-space) * 5);
+}
+.miral-iconbutton[data-size='xs'] > svg {
+	width: 0.875rem;
+	height: 0.875rem;
+}
+.miral-iconbutton:is(:hover, [aria-expanded='true']):not(:disabled) {
+	background: var(--miral-hover);
+	color: var(--miral-foreground);
+}
+.miral-iconbutton[aria-pressed='true'] {
+	color: var(--miral-foreground);
+}
+.miral-iconbutton:disabled {
+	opacity: 0.4;
+}
+/* A finger needs 44px, however small the icon is drawn. */
+@media (pointer: coarse) {
+	.miral-iconbutton::after {
+		position: absolute;
+		inset: min(0px, calc((100% - 2.75rem) / 2));
+		content: '';
+	}
+}
+
+/* What opens a menu or a popover is a plain button too, unless it is an icon or a menu entry. */
+.miral-app
+	:is([data-slot='menu-trigger'], [data-slot='popover-trigger']):not(
+		[role='menuitem'],
+		.miral-iconbutton
+	) {
+	border-color: transparent;
+	border-radius: var(--miral-r-control);
+	background: var(--miral-fill-strong);
+	font-weight: 400;
+}
+/* The main action of a page may open a menu: it is the same orange button, with an arrow. */
+.miral-app
+	[data-slot='menu-trigger'][data-variant='solid']:not([role='menuitem'], .miral-iconbutton) {
+	background: var(--miral-primary);
+	color: var(--miral-primary-foreground);
+}
+.miral-app
+	[data-slot='menu-trigger'][data-variant='solid']:not([role='menuitem'], .miral-iconbutton):is(
+		:hover,
+		[aria-expanded='true']
+	) {
+	background: color-mix(in oklab, var(--miral-primary) 90%, var(--miral-foreground));
+}
+.miral-app
+	:is([data-slot='menu-trigger'], [data-slot='popover-trigger']):not(
+		[role='menuitem'],
+		.miral-iconbutton
+	):is(:hover, [aria-expanded='true']) {
+	background: color-mix(in oklab, var(--miral-foreground) 16%, transparent);
+}
+
+.miral-app [data-slot='avatar'] {
+	background: var(--miral-fill-strong);
+	color: var(--miral-foreground);
+}
+
+/* ---- selected ---- one tint for the chosen row, option, page and menu entry. */
+.miral-app .miral-row[data-selected] {
+	border-color: transparent;
+	--miral-row-ground: var(--miral-selected);
+}
+.miral-app [role='option'][data-selected],
+.miral-app [data-slot='pagination-link']:is([aria-current='page'], [data-current]) {
+	border-color: transparent;
+	background: var(--miral-selected);
+}
+
+/* ---- sizes ---- a field is 28px; a line of a menu 24px, like a row of a tree. */
+.miral-app {
+	--ui-spacing: calc(var(--miral-space) * 0.875);
+}
+.miral-app
+	:is(
+		[data-slot='menu-item'],
+		[data-slot='menu-checkbox-item'],
+		[data-slot='menu-radio-item'],
+		[data-slot='menu-sub-trigger'],
+		[data-slot='menu-content'] [data-slot='menu-trigger']
+	) {
+	min-height: calc(var(--miral-space) * 6);
+}

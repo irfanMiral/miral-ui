@@ -1,0 +1,260 @@
+.miral-tree {
+	--tree-step: calc(var(--miral-space) * 4);
+	position: relative;
+	min-width: 0;
+}
+[data-slot='tree'] {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+/* The rows are flat, so a row can carry the ground of its label and its buttons. */
+.miral-tree-item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	border-radius: var(--miral-radius);
+	color: var(--miral-muted-foreground);
+	outline: none;
+}
+.miral-tree-item:hover {
+	background: var(--miral-hover, var(--miral-muted));
+	color: var(--miral-foreground);
+}
+.miral-tree-item[data-current] {
+	background: var(--miral-selected);
+	color: var(--miral-foreground);
+}
+.miral-tree-item:focus-visible {
+	outline: 2px solid var(--miral-ring);
+	outline-offset: -2px;
+}
+.miral-tree-label {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--miral-space) * 1.5);
+	height: calc(var(--miral-space) * 6);
+	flex: 1;
+	min-width: 0;
+	padding-inline: var(--miral-space);
+	color: inherit;
+	font-size: var(--miral-text-sm);
+	text-decoration: none;
+	white-space: nowrap;
+	cursor: pointer;
+	user-select: none;
+}
+.miral-tree-arrow {
+	display: inline-flex;
+	flex-shrink: 0;
+	rotate: -90deg;
+	transition: rotate 0.12s ease-out;
+}
+.miral-tree-arrow:is([dir='rtl'] *) {
+	rotate: 90deg;
+}
+.miral-tree-arrow[data-expanded] {
+	rotate: none;
+}
+.miral-tree-gap {
+	flex-shrink: 0;
+	width: 1rem;
+}
+/* One per level above the row. The lines show what belongs together, only while the tree is used. */
+.miral-tree-guide {
+	flex-shrink: 0;
+	align-self: stretch;
+	/* Over the gap to the next row, so the line does not break. */
+	margin-bottom: -1px;
+	width: var(--tree-step);
+	margin-inline-end: calc(var(--miral-space) * -1.5);
+	background: linear-gradient(var(--miral-border), var(--miral-border)) center / 1px 100% no-repeat;
+	opacity: 0;
+	transition: opacity 0.12s;
+}
+.miral-tree:is(:hover, :focus-within, [data-dragging]) .miral-tree-guide {
+	opacity: 1;
+}
+.miral-tree-name {
+	overflow: hidden;
+	text-overflow: ellipsis;
+
+	&[data-strong] {
+		color: var(--miral-foreground);
+		font-weight: 600;
+	}
+}
+.miral-tree-badge {
+	margin-inline-start: auto;
+	padding-inline-end: var(--miral-space);
+	font-size: var(--miral-text-2xs);
+	font-variant-numeric: tabular-nums;
+	color: var(--miral-muted-foreground);
+}
+.miral-tree-tools {
+	display: flex;
+	flex-shrink: 0;
+	padding-inline-end: var(--miral-space);
+}
+.miral-tree-rename {
+	flex: 1;
+	min-width: 0;
+	height: calc(var(--miral-space) * 5.5);
+	padding-inline: var(--miral-space);
+	border: 1px solid var(--miral-border);
+	border-radius: 4px;
+	background: var(--miral-surface);
+	color: var(--miral-foreground);
+	font: inherit;
+}
+.miral-tree-rename:focus {
+	outline: 2px solid var(--miral-ring);
+	outline-offset: -1px;
+}
+.miral-tree-empty {
+	margin: 0;
+	padding: calc(var(--miral-space) * 2);
+	color: var(--miral-muted-foreground);
+}
+
+/* Dragging: the row stays where it is, faded, and what would take it says so. */
+.miral-tree[data-dragging] .miral-tree-label {
+	cursor: grabbing;
+}
+.miral-tree-item[data-dragged] > .miral-tree-label {
+	opacity: 0.45;
+}
+.miral-tree-item[data-drop='into'] {
+	background: var(--miral-selected);
+	color: var(--miral-foreground);
+}
+.miral-tree-item:is([data-drop='before'], [data-drop='after'])::after {
+	content: '';
+	position: absolute;
+	inset-inline: calc(var(--drop-level, 0) * var(--tree-step) + var(--miral-space)) 0;
+	height: 2px;
+	border-radius: 1px;
+	background: var(--miral-foreground);
+	pointer-events: none;
+}
+.miral-tree-item[data-drop='before']::after {
+	top: -1.5px;
+}
+.miral-tree-item[data-drop='after']::after {
+	bottom: -1.5px;
+}
+
+/* ---- sections of a side panel: each folds, the open ones share the room and their border moves ---- */
+.miral-sections {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+}
+.miral-section {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+}
+.miral-section-head {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	height: calc(var(--miral-space) * 6);
+	padding-inline: var(--miral-space);
+}
+.miral-section-toggle {
+	display: flex;
+	align-items: center;
+	gap: var(--miral-space);
+	flex: 1;
+	min-width: 0;
+	height: 100%;
+	padding-inline: var(--miral-space);
+	border: 0;
+	border-radius: var(--miral-radius);
+	background: none;
+	color: var(--miral-foreground);
+	font: inherit;
+	font-size: var(--miral-text-xs);
+	font-weight: 600;
+	cursor: pointer;
+}
+.miral-section-toggle:focus-visible {
+	outline: 2px solid var(--miral-ring);
+	outline-offset: -2px;
+}
+.miral-section-arrow {
+	width: 1rem;
+	height: 1rem;
+	rotate: -90deg;
+	transition: rotate 0.12s ease-out;
+}
+[aria-expanded='true'] > .miral-section-arrow {
+	rotate: none;
+}
+.miral-section-tools {
+	display: flex;
+	flex-shrink: 0;
+	opacity: 0;
+}
+.miral-section:is(:hover, :focus-within) .miral-section-tools {
+	opacity: 1;
+}
+@media (pointer: coarse) {
+	.miral-section-tools {
+		opacity: 1;
+	}
+}
+.miral-section-body {
+	min-height: 0;
+	flex: 1 1 auto;
+	overflow-y: auto;
+	padding-inline: var(--miral-space);
+	padding-bottom: var(--miral-space);
+}
+.miral-section-border {
+	position: relative;
+	flex-shrink: 0;
+	height: 1px;
+	background: var(--miral-border);
+	cursor: row-resize;
+}
+/* A wider place to take hold of, without a wider line. */
+.miral-section-border::before {
+	content: '';
+	position: absolute;
+	inset-inline: 0;
+	inset-block: -3px;
+}
+.miral-section-border:is(:hover, :focus-visible),
+.miral-sections[data-dragging] .miral-section-border {
+	background: var(--miral-ring);
+}
+.miral-section-border:focus-visible {
+	outline: none;
+}
+
+/* The header's controls when they are folded behind one button: stacked, each at its own size. */
+.miral-toolspanel {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: calc(var(--miral-space) * 2);
+	padding: calc(var(--miral-space) * 3);
+}
+
+/* The bottom panel narrower than the pages: at one side, or in the middle. Wide enough to read. */
+.miral-bottompanel:not([data-align='justify']) {
+	width: min(100%, 56rem);
+	border-inline: 1px solid var(--miral-border);
+}
+.miral-bottompanel[data-align='left'] {
+	margin-inline-end: auto;
+}
+.miral-bottompanel[data-align='right'] {
+	margin-inline-start: auto;
+}
+.miral-bottompanel[data-align='center'] {
+	margin-inline: auto;
+}

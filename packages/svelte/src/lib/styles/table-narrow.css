@@ -1,0 +1,44 @@
+/* A table of several columns in a narrow place, like the right panel or a phone: every record is a
+   few lines, its name first and then what the columns say, each with the column's name. Nothing is
+   left out and nothing scrolls sideways. */
+.miral-table-wrap[data-several] {
+	container: miral-table / inline-size;
+}
+@container miral-table (max-width: 32rem) {
+	.miral-table,
+	.miral-table :is(tbody, tfoot, td) {
+		display: block;
+	}
+	.miral-table thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+	.miral-table :is(tbody, tfoot) tr {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: calc(var(--miral-space) * 1) calc(var(--miral-space) * 4);
+		padding: calc(var(--miral-space) * 2) max(var(--miral-table-edge), calc(var(--miral-space) * 2));
+		border-bottom: 1px solid var(--miral-border);
+	}
+	.miral-table tr > td:is(:first-child, :last-child, *) {
+		padding: 0;
+		border: 0;
+		text-align: start;
+		overflow-wrap: anywhere;
+	}
+	.miral-table td[data-lead] {
+		flex: 1 0 100%;
+	}
+	.miral-table td:empty {
+		display: none;
+	}
+	.miral-table td[data-name]:not([data-lead])::before {
+		content: attr(data-name);
+		margin-inline-end: calc(var(--miral-space) * 1.5);
+		color: var(--miral-muted-foreground);
+	}
+}

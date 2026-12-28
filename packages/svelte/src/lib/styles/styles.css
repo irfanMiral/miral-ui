@@ -1,0 +1,23 @@
+/*
+ * The one stylesheet an app imports: `@import '@miral-ui/svelte/styles.css';`. It brings Tailwind,
+ * the parts, the tokens and the shell, in the order they depend on each other.
+ */
+@import '@ui-sdk/core/layer.css';
+@import 'tailwindcss';
+@import './ui.css' layer(components);
+@import './theme.css';
+@import './shell.css';
+@import './print.css';
+@plugin '@tailwindcss/forms';
+
+/* The plugin draws its own blue ring around a focused field, beside the theme's. The doubled
+   selector outweighs the plugin's. */
+@layer base {
+	:is(input, textarea, select):focus:focus {
+		border-color: var(--miral-ring);
+		box-shadow: none;
+	}
+}
+
+/* The utility classes inside this package. */
+@source '..';

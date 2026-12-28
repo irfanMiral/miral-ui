@@ -1,0 +1,142 @@
+/* Fields of a form stand in lines. The labels of a line end on one height, the controls start on one
+   height and the hints start on one height, however many lines a label or a hint takes: each field
+   shares the three rows of its line. How many fit next to each other follows from the room there is. */
+.miral-form,
+.miral-fields {
+	min-width: 0;
+}
+.miral-form,
+.miral-fieldroom {
+	container-type: inline-size;
+}
+.miral-formparts {
+	display: grid;
+	min-width: 0;
+	margin: 0;
+	border: 0;
+	padding: 0;
+	gap: var(--miral-pad);
+	grid-template-columns: minmax(0, 1fr);
+}
+@container (min-width: 52rem) {
+	.miral-formparts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+.miral-formwide {
+	display: grid;
+	gap: var(--miral-pad);
+	grid-template-columns: minmax(0, 1fr);
+}
+.miral-formwide > div {
+	display: flex;
+	min-width: 0;
+	flex-direction: column;
+	gap: var(--miral-pad);
+}
+/* Stacked: the head of the narrow column comes after the first card of the wide one. */
+@container (max-width: 63.99rem) {
+	.miral-formwide > div {
+		display: contents;
+	}
+	.miral-formwide > div:first-child > * {
+		order: 2;
+	}
+	.miral-formwide > div:first-child > :first-child {
+		order: 0;
+	}
+	.miral-formwide > div:last-child > * {
+		order: 3;
+	}
+	.miral-formwide [data-head] {
+		order: 1;
+	}
+}
+@container (min-width: 64rem) {
+	.miral-formwide {
+		align-items: start;
+		grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+	}
+}
+.miral-fields {
+	--miral-field: 13rem;
+	display: grid;
+	column-gap: calc(var(--miral-space) * 4);
+	row-gap: calc(var(--miral-space) * 1);
+	/* A little lower than the last line of hints, which may be empty. */
+	margin-block-end: calc(var(--miral-space) * -2);
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--miral-field)), 1fr));
+}
+.miral-fields[data-fill] {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--miral-field)), 1fr));
+}
+.miral-fields > .miral-fieldbox,
+.miral-fields > .miral-fieldbox > [data-slot='field'],
+.miral-fields > [data-slot='field'] {
+	display: grid;
+	min-width: 0;
+	grid-row: span 3;
+	grid-template-rows: subgrid;
+	align-items: start;
+	row-gap: inherit;
+}
+.miral-fields > .miral-fieldbox,
+.miral-fields > [data-slot='field'] {
+	padding-block-end: calc(var(--miral-space) * 2);
+}
+.miral-fields [data-slot='field'] > [data-slot='field-label'] {
+	align-self: end;
+	margin: 0;
+	overflow-wrap: anywhere;
+}
+/* On or off: the words at the start of a line, the switch at its end, the hint under the words. */
+.miral-fields > .miral-fieldbox[data-switch] {
+	grid-column: 1 / -1;
+	grid-row: span 1;
+	grid-template-rows: none;
+}
+.miral-fields > .miral-fieldbox[data-switch] > [data-slot='field'] {
+	grid-row: auto;
+	grid-template-rows: none;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+}
+.miral-fieldbox[data-switch] > [data-slot='field'] > [data-slot='field-label'] {
+	grid-row: 1;
+}
+.miral-fieldbox[data-switch] .miral-switchline {
+	grid-row: 1;
+	grid-column: 2;
+	min-height: 0;
+}
+.miral-fieldbox[data-switch] .miral-fieldnote {
+	grid-row: 2;
+	grid-column: 1 / -1;
+}
+.miral-fields > .miral-fieldbox > .miral-fieldboxes {
+	grid-row: 1 / -1;
+}
+.miral-fields > [data-wide] {
+	grid-column: 1 / -1;
+}
+/* A long single line takes two places, so that others still stand next to it. */
+@container (min-width: 27rem) {
+	.miral-fields > [data-wide='line'] {
+		grid-column: span 2;
+	}
+}
+.miral-fieldnote {
+	display: grid;
+	min-width: 0;
+	gap: calc(var(--miral-space) * 1);
+}
+
+/* The label of the only field of a card that has the same name as the card: only for screen readers. */
+.miral-quiet .miral-fieldbox label:first-of-type {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

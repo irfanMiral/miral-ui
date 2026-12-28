@@ -1,0 +1,33 @@
+# Publishes to npm when a version tag is pushed. Uses npm trusted publishing: no token is stored.
+# The very first version has to be published by hand, npm needs the package before it can trust this.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: npm
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - name: The tag must be the version of the package
+        run: test "v$(node -p "require('./packages/svelte/package.json').version")" = "$GITHUB_REF_NAME"
+      - run: pnpm --filter @miral-ui/svelte pack --out "$RUNNER_TEMP/package.tgz"
+      - run: npm publish "$RUNNER_TEMP/package.tgz"
+      - run: gh release create "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

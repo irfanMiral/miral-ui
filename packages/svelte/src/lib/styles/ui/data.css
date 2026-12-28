@@ -1,0 +1,298 @@
+@layer ui-sdk {
+	[data-slot='pagination-list'] {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	:is(
+		[data-slot='pagination-link'],
+		[data-slot='pagination-previous'],
+		[data-slot='pagination-next']
+	) {
+		padding-inline: calc(var(--ui-spacing) * 2);
+		border-color: transparent;
+		background: transparent;
+
+		&:is([aria-current='page'], [data-current]) {
+			border-color: var(--ui-input);
+			background: var(--ui-background);
+		}
+	}
+
+	[data-slot='pagination-ellipsis'] {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: calc(var(--ui-spacing) * 8);
+		height: calc(var(--ui-spacing) * 8);
+		color: var(--ui-muted-foreground);
+
+		&:empty::before {
+			content: '…';
+		}
+	}
+
+	[data-slot='resizable'] {
+		width: 100%;
+		min-height: 12rem;
+		overflow: hidden;
+		border: 1px solid var(--ui-border);
+		border-radius: var(--ui-radius);
+		font-size: var(--ui-font-size);
+
+		& & {
+			min-height: 0;
+			border: 0;
+			border-radius: 0;
+		}
+	}
+
+	[data-slot='resizable-panel'] {
+		overflow: hidden;
+	}
+
+	[data-slot='resizable-handle'] {
+		position: relative;
+		z-index: 1;
+		flex-shrink: 0;
+		width: 1px;
+		background: var(--ui-border);
+		outline: none;
+		cursor: col-resize;
+		touch-action: none;
+
+		&::before {
+			position: absolute;
+			inset: 0 -0.375rem;
+			content: '';
+		}
+
+		&[aria-orientation='horizontal'] {
+			width: auto;
+			height: 1px;
+			cursor: row-resize;
+
+			&::before {
+				inset: -0.375rem 0;
+			}
+		}
+
+		&:is(:hover, [data-hovering], [data-dragging], :focus-visible) {
+			background: var(--ui-foreground);
+		}
+
+		&:focus-visible {
+			box-shadow: 0 0 0 3px var(--ui-ring);
+		}
+
+		&[data-disabled] {
+			background: var(--ui-border);
+			cursor: default;
+		}
+	}
+
+	[data-slot='toolbar'] {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2px;
+		max-width: 100%;
+		padding: 2px;
+		border: 1px solid var(--ui-border);
+		border-radius: var(--ui-radius);
+		background: var(--ui-background);
+
+		&[data-orientation='vertical'] {
+			flex-direction: column;
+		}
+
+		& [data-slot='toggle'] {
+			min-width: calc(var(--ui-spacing) * 7);
+			height: calc(var(--ui-spacing) * 7);
+			padding-inline: calc(var(--ui-spacing) * 2.5);
+			border-color: transparent;
+			border-radius: max(0px, calc(var(--ui-radius) - 3px));
+
+			&[data-pressed] {
+				border-color: var(--ui-foreground);
+			}
+		}
+	}
+
+	[data-slot='toast-region'] {
+		position: fixed;
+		inset: auto;
+		z-index: 60;
+		width: 22rem;
+		max-width: calc(100vw - 2rem);
+		margin: 1rem;
+		padding: 0;
+		overflow: visible;
+		border: 0;
+		background: transparent;
+
+		&[data-side='bottom'] {
+			bottom: 0;
+		}
+
+		&[data-raised][data-side='bottom'] {
+			bottom: 5rem;
+
+			@media (width < 48rem) {
+				bottom: 6.5rem;
+			}
+		}
+
+		&[data-side='top'] {
+			top: 0;
+		}
+
+		&[data-align='end'] {
+			inset-inline-end: 0;
+		}
+
+		&[data-align='start'] {
+			inset-inline-start: 0;
+		}
+
+		&[data-align='center'] {
+			left: 50%;
+			margin-inline: 0;
+			translate: -50%;
+		}
+	}
+
+	[data-slot='toast'] {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: calc(var(--ui-spacing) * 1) calc(var(--ui-spacing) * 3);
+		padding: calc(var(--ui-spacing) * 4);
+		border: 1px solid var(--ui-border);
+		border-radius: calc(var(--ui-radius) * 1.5);
+		background: var(--ui-background);
+		box-shadow: var(--ui-shadow);
+		color: var(--ui-foreground);
+		font-size: var(--ui-font-size);
+
+		&[data-type='error'] {
+			border-color: color-mix(in oklab, var(--ui-destructive) 30%, var(--ui-background));
+		}
+	}
+
+	[data-slot='toast-title'] {
+		flex: 1 1 60%;
+		margin: 0;
+		font-size: var(--ui-font-size);
+		font-weight: 600;
+	}
+
+	[data-slot='toast-description'] {
+		flex: 1 1 100%;
+		order: 1;
+		margin: 0;
+		color: var(--ui-muted-foreground);
+		font-size: calc(var(--ui-font-size) - 0.0625rem);
+	}
+
+	[data-slot='toast-action'] {
+		height: calc(var(--ui-spacing) * 7);
+		padding-inline: calc(var(--ui-spacing) * 2.5);
+	}
+
+	/* Runs out with the toast's timer, and stops while the timer is paused. */
+	[data-slot='toast-progress'] {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-start: 0;
+		width: 100%;
+		height: 2px;
+		background: var(--ui-muted-foreground);
+		animation: ui-toast-progress var(--toast-duration) linear forwards;
+
+		&[data-paused] {
+			animation-play-state: paused;
+		}
+	}
+
+	@keyframes ui-toast-progress {
+		to {
+			width: 0;
+		}
+	}
+
+	/* Shows only after 150ms and stays at least 300ms, so a quick action never flickers. */
+	:where(button[data-slot], [data-slot][role='menuitem'], [data-slot][role='option']) {
+		transition: filter 0s linear 0.3s;
+	}
+
+	[data-slot][data-pending] {
+		filter: opacity(0.6);
+		cursor: progress;
+		transition-delay: 0.15s;
+	}
+
+	/* Touch: inputs at 16px stop iOS from zooming on focus, and small targets get a 44px hit area. */
+	@media (pointer: coarse) {
+		:is(
+			input:not([type='checkbox'], [type='radio'], [type='range'], [type='file']),
+			textarea,
+			select,
+			[contenteditable='true']
+		):is([data-slot], [data-slot] *) {
+			font-size: max(1rem, var(--ui-font-size));
+		}
+
+		:is(
+			[data-slot='menu-item'],
+			[data-slot='menu-checkbox-item'],
+			[data-slot='menu-radio-item'],
+			[data-slot='select-item'],
+			[data-slot='select-select-all'],
+			[data-slot='combobox-item'],
+			[data-slot='combobox-select-all'],
+			[data-slot='combobox-create'],
+			[data-slot='command-item'],
+			:where([data-slot='menu-content']) [data-slot='menu-trigger']
+		) {
+			min-height: 2.75rem;
+		}
+
+		:where(
+			button[data-slot],
+			.miral-choice,
+			:not(label) > :is([data-slot='checkbox'], [data-slot='radio'], [data-slot='switch'])
+		) {
+			position: relative;
+		}
+
+		button[data-slot]:not(
+				[data-slot='select-trigger'],
+				[data-slot='combobox-trigger'],
+				[data-slot='menu-content'] [data-slot='menu-trigger'],
+				[data-slot='toast-close'],
+				:not(label) > :is([data-slot='radio'], [data-slot='switch'])
+			)::after,
+		.miral-choice::after,
+		:is([data-slot='select-trigger'], [data-slot='combobox-trigger'])::before {
+			position: absolute;
+			inset-block: min(0px, calc((100% - 2.75rem) / 2));
+			inset-inline: 0;
+			content: '';
+		}
+
+		:is(
+			[data-slot='toast-close'],
+			:not(label) > :is([data-slot='checkbox'], [data-slot='radio'], [data-slot='switch'])
+		)::after {
+			position: absolute;
+			inset: min(0px, calc((100% - 2.75rem) / 2));
+			content: '';
+		}
+	}
+}

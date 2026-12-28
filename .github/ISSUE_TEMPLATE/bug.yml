@@ -1,0 +1,25 @@
+name: Bug
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: repeat
+    attributes:
+      label: Smallest code that shows it
+      description: A repository or a Svelte playground link is best.
+      render: svelte
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: '@miral-ui/svelte 0.1.0, svelte 5.57, Chrome 150'
+    validations:
+      required: true

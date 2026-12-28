@@ -1,0 +1,246 @@
+/* Cells of a table that are fields, what is said about a row, and rows as cards on a phone. */
+
+/* A field in a cell has the cell as its frame. */
+.miral-cell-pick {
+	display: flex;
+	align-items: center;
+}
+.miral-row
+	.miral-cell-pick
+	:is(
+		[data-slot='select-trigger'],
+		[data-slot='combobox-input'],
+		[data-slot='date-picker'],
+		.miral-datefield
+	):is(*, :focus-visible, :focus-within) {
+	width: 100%;
+	min-width: 0;
+	height: calc(var(--miral-row) - 2 * var(--miral-space) - 1px);
+	padding-inline: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	outline: none;
+}
+.miral-row [data-editing]:has(.miral-cell-pick) {
+	padding-block: 0;
+}
+
+/* One that is always open looks like a field before it is used. */
+.miral-row [data-field][role='gridcell'] {
+	padding-block: 0;
+	background: var(--miral-field);
+	outline: 1px solid var(--miral-field-edge);
+	outline-offset: -1px;
+}
+.miral-row [data-field][data-editing][role='gridcell'] {
+	background: var(--miral-surface);
+	outline: 2px solid var(--miral-ring);
+	outline-offset: -2px;
+}
+.miral-cell-rest {
+	display: block;
+	width: 100%;
+	height: calc(var(--miral-row) - 2 * var(--miral-space) - 1px);
+	overflow: hidden;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: inherit;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	cursor: text;
+}
+.miral-cell-rest [data-placeholder] {
+	color: var(--miral-muted-foreground);
+}
+.miral-row [data-kind='yes'][role='gridcell'] {
+	overflow: visible;
+	outline: none;
+	cursor: pointer;
+}
+.miral-cell-yes {
+	display: inline-flex;
+	vertical-align: middle;
+}
+
+/* What is said about a row stands at its end, an error with all its words under it. */
+.miral-row > [data-status][role='gridcell'] {
+	display: flex;
+	align-items: center;
+	padding: 0;
+	overflow: visible;
+}
+.miral-row > [data-status='saved'] {
+	color: var(--miral-success);
+}
+.miral-row:is([data-told='error'], [data-told='gone']) {
+	grid-template-rows: calc(var(--miral-row) - 1px) auto;
+	height: auto;
+}
+.miral-row > :is([data-status='error'], [data-status='gone'])[role='gridcell'] {
+	grid-column: 1 / -1;
+	grid-row: 2;
+	padding-block-end: calc(var(--miral-space) * 1.5);
+	color: var(--miral-danger);
+	white-space: normal;
+}
+/* It stays in view when the table scrolls sideways. */
+.miral-row > :is([data-status='error'], [data-status='gone']) > span {
+	position: sticky;
+	inset-inline-start: calc(var(--miral-space) * 3);
+	display: inline-flex;
+	gap: calc(var(--miral-space) * 1.5);
+}
+.miral-row > :is([data-status='error'], [data-status='gone']) svg {
+	flex-shrink: 0;
+	margin-block-start: 0.1em;
+}
+
+.miral-row[data-tone] {
+	--miral-row-ground: color-mix(in oklab, var(--miral-tone, transparent) 12%, transparent);
+}
+.miral-row[data-tone]:hover {
+	--miral-row-ground: color-mix(in oklab, var(--miral-tone, var(--miral-hover)) 20%, transparent);
+}
+.miral-row[data-tone='success'] {
+	--miral-tone: var(--miral-success);
+}
+.miral-row[data-tone='warning'] {
+	--miral-tone: var(--miral-warning);
+}
+.miral-row[data-tone='danger'] {
+	--miral-tone: var(--miral-danger);
+}
+.miral-row > [data-status='gone'] {
+	color: var(--miral-muted-foreground);
+}
+.miral-row[data-told='gone'] [role='gridcell']:not([data-status]) {
+	text-decoration: line-through;
+}
+.miral-row[data-tone='muted'] {
+	--miral-tone: var(--miral-foreground);
+	color: var(--miral-muted-foreground);
+}
+
+/* On a phone a row with fields is a card: its first column on top, then a field per line with its
+   name beside it. The head keeps only the box that ticks all. */
+[data-cards] .miral-row {
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: none;
+	row-gap: calc(var(--miral-space) * 1.5);
+	height: auto;
+	padding-block: calc(var(--miral-space) * 3);
+	contain-intrinsic-block-size: auto 10rem;
+}
+[data-cards] .miral-row > [role='gridcell'] {
+	grid-column: 1 / -1;
+	grid-row: auto;
+	padding-inline-end: 0;
+	text-align: start;
+	white-space: normal;
+}
+[data-cards] .miral-row > [data-label] {
+	display: flex;
+	align-items: center;
+	margin: 0;
+}
+[data-cards] .miral-row > [data-field] > *,
+[data-cards] .miral-row > [data-editing] > * {
+	flex: 1;
+}
+[data-cards] .miral-row > [data-label]::before {
+	content: attr(data-label);
+	flex: 0 0 7rem;
+	color: var(--miral-muted-foreground);
+	font-size: var(--miral-text-xs);
+}
+[data-cards] .miral-row > [data-label]:nth-child(1 of [data-label]):not([data-edit]) {
+	display: block;
+	font-weight: 600;
+}
+[data-cards] .miral-row > [data-label]:nth-child(1 of [data-label]):not([data-edit])::before {
+	content: none;
+}
+[data-cards] .miral-row > [data-edit][role='gridcell'] {
+	padding: 0;
+	background: none;
+	outline: none;
+}
+[data-cards] .miral-row > [data-field] > * {
+	min-height: calc(var(--miral-space) * 9);
+	padding-inline: calc(var(--miral-space) * 2);
+	border-radius: var(--miral-r-control);
+	background: var(--miral-field);
+	outline: 1px solid var(--miral-field-edge);
+	outline-offset: -1px;
+}
+[data-cards] .miral-row > [data-editing] > * {
+	outline: 2px solid var(--miral-ring);
+	outline-offset: -2px;
+}
+[data-cards] .miral-row:has(> [data-tick]) {
+	padding-inline-start: calc(var(--miral-space) * 11);
+}
+[data-cards] .miral-row > [data-tick] {
+	position: absolute;
+	/* Measured from the card's edge, not from the grid inside its padding. */
+	grid-area: auto;
+	inset-block-start: 0;
+	inset-inline-start: 0;
+	width: calc(var(--miral-space) * 11);
+	height: 2.75rem;
+	padding-inline-start: calc(var(--miral-space) * 3);
+}
+/* The buttons of a card stand in its top corner, each as large as a finger needs. */
+[data-cards] .miral-row > .miral-cardtools {
+	position: absolute;
+	grid-area: auto;
+	inset-block-start: 0;
+	inset-inline-end: 0;
+	overflow: visible;
+}
+/* A row that is not a card ends in its menu, in the track the table keeps for it. */
+.miral-row > .miral-cardtools {
+	grid-column: -2 / -1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+}
+.miral-cardtools > .miral-iconbutton {
+	width: 2.75rem;
+	height: 2.75rem;
+}
+[data-cards]
+	.miral-row:has(> .miral-cardtools)
+	> [data-label]:nth-child(1 of [data-label])[role='gridcell'] {
+	margin-inline-end: calc(2.75rem + var(--miral-space) * 3);
+}
+[data-cards]
+	.miral-row:has(> .miral-cardtools)
+	> :is([data-status='busy'], [data-status='saved'])[role='gridcell'] {
+	inset-inline-end: 2.75rem;
+}
+[data-cards] .miral-row > :is([data-status='busy'], [data-status='saved']) {
+	position: absolute;
+	grid-area: auto;
+	inset-block-start: calc(var(--miral-space) * 3);
+	inset-inline-end: calc(var(--miral-space) * 3);
+}
+[data-cards] .miral-headrow {
+	display: flex;
+}
+[data-cards] .miral-headrow > [data-column] {
+	display: none;
+}
+[data-cards] .miral-headrow > :not([data-column]) {
+	padding-block: calc(var(--miral-space) * 2);
+}
+@media (pointer: coarse) {
+	.miral-cell-edit {
+		font-size: max(16px, var(--miral-font-size));
+	}
+}

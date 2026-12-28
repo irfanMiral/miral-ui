@@ -1,0 +1,193 @@
+/*
+ * Design tokens. Every colour is a CSS variable, so an app can be rebranded at runtime (see
+ * brandStyle). A colour that differs in the dark is one light-dark(light, dark) value; the mode comes
+ * from color-scheme: dark at first, the system's with data-theme=auto, or the one in data-theme on <html>.
+ * The look is four knobs: --miral-hue (neutrals), --miral-accent-hue, --miral-accent-chroma and
+ * --miral-accent-l. Each [data-palette] sets them; the colours below follow.
+ */
+
+@import '@fontsource-variable/inter';
+
+:root {
+	color-scheme: dark;
+
+	--miral-font-sans:
+		'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+	/* Default identity: ember, a calm slate neutral with a terracotta accent. */
+	--miral-hue: 255;
+	/* Neutrals of the dark mode. The light twin shares that family. */
+	--miral-hue-dark: 265;
+	--miral-accent-hue: 45;
+	--miral-accent-chroma: 0.17;
+	--miral-accent-l: 0.53;
+	--miral-accent-l-dark: 0.72;
+
+	/* Density: one unit scales control height (8 units), rows, padding and gaps. See data-density. */
+	--miral-space: 0.25rem;
+	--miral-font-size: 0.8125rem;
+
+	/* Never white or black: in the light every ground carries a little of the palette's hue, and the
+	   dark is a middle one. The steps are far enough apart to see. theme.spec.ts checks both. */
+	--miral-background: light-dark(
+		oklch(0.885 0.016 var(--miral-hue)),
+		oklch(0.18 0.012 var(--miral-hue-dark))
+	);
+	--miral-foreground: light-dark(
+		oklch(0.27 0.015 calc(var(--miral-hue) + 5)),
+		oklch(0.93 0.006 var(--miral-hue-dark))
+	);
+	--miral-surface: light-dark(
+		oklch(0.962 0.009 var(--miral-hue)),
+		oklch(0.255 0.013 var(--miral-hue-dark))
+	);
+	--miral-raised: light-dark(
+		oklch(0.972 0.008 var(--miral-hue)),
+		oklch(0.3 0.014 var(--miral-hue-dark))
+	);
+	--miral-muted: light-dark(
+		oklch(0.915 0.013 var(--miral-hue)),
+		oklch(0.205 0.012 var(--miral-hue-dark))
+	);
+	--miral-muted-foreground: light-dark(
+		oklch(0.44 0.016 calc(var(--miral-hue) + 5)),
+		oklch(0.76 0.012 var(--miral-hue-dark))
+	);
+	--miral-border: light-dark(
+		oklch(0.835 0.014 var(--miral-hue)),
+		oklch(0.36 0.014 var(--miral-hue-dark))
+	);
+	--miral-primary: light-dark(
+		oklch(var(--miral-accent-l) var(--miral-accent-chroma) var(--miral-accent-hue)),
+		oklch(var(--miral-accent-l-dark) var(--miral-accent-chroma) var(--miral-accent-hue))
+	);
+	--miral-primary-foreground: light-dark(
+		oklch(0.975 0.004 var(--miral-hue)),
+		oklch(0.18 0.02 var(--miral-hue-dark))
+	);
+	--miral-danger: light-dark(oklch(0.51 0.19 27), oklch(0.76 0.14 22));
+	--miral-danger-foreground: light-dark(
+		oklch(0.975 0.004 var(--miral-hue)),
+		oklch(0.17 0.02 var(--miral-hue-dark))
+	);
+	--miral-success: light-dark(oklch(0.46 0.12 150), oklch(0.81 0.14 155));
+	--miral-warning: light-dark(oklch(0.75 0.15 80), oklch(0.85 0.13 85));
+	--miral-ring: var(--miral-primary);
+	--miral-radius: 0.3125rem;
+	/* Edges of inputs, checkboxes and buttons: 3:1 against the surface. */
+	--miral-control-border: light-dark(
+		oklch(0.56 0.018 calc(var(--miral-hue) + 5)),
+		oklch(0.58 0.014 var(--miral-hue-dark))
+	);
+
+	/* Depth, for what floats: a drag handle or thumb, a popup, a dialog. Small blurs: a browser draws a shadow again each time
+	   the thing under it changes, and the work grows with the blurred area. */
+	--miral-shade: light-dark(rgb(30 35 45 / 0.13), rgb(0 0 0 / 0.36));
+	--miral-e1: 0 1px 3px var(--miral-shade);
+	--miral-e2: 0 1px 2px var(--miral-shade), 0 6px 16px -2px var(--miral-shade);
+	--miral-e3: 0 2px 4px var(--miral-shade), 0 16px 32px -10px var(--miral-shade);
+	/* Focus is a soft accent halo, not a line. */
+	--miral-focus-glow: 0 0 0 1px var(--miral-primary);
+
+	--miral-fill: color-mix(in oklab, var(--miral-foreground) 6%, transparent);
+	--miral-fill-strong: color-mix(in oklab, var(--miral-foreground) 11%, transparent);
+}
+
+:root[data-theme='auto'] {
+	color-scheme: light dark;
+}
+:root[data-theme='light'] {
+	color-scheme: light;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+}
+
+@theme inline {
+	--color-background: var(--miral-background);
+	--color-foreground: var(--miral-foreground);
+	--color-surface: var(--miral-surface);
+	--color-raised: var(--miral-raised);
+	--color-muted: var(--miral-muted);
+	--color-muted-foreground: var(--miral-muted-foreground);
+	--color-border: var(--miral-border);
+	--color-primary: var(--miral-primary);
+	--color-primary-foreground: var(--miral-primary-foreground);
+	--color-danger: var(--miral-danger);
+	--color-danger-foreground: var(--miral-danger-foreground);
+	--color-success: var(--miral-success);
+	--color-warning: var(--miral-warning);
+	--color-ring: var(--miral-ring);
+	--radius-ui: var(--miral-radius);
+	--font-sans: var(--miral-font-sans, 'Inter', ui-sans-serif, system-ui, sans-serif);
+}
+
+@layer base {
+	body {
+		background: var(--color-background);
+		color: var(--color-foreground);
+		font-family: var(--font-sans);
+	}
+}
+
+/*
+ * Density, on <html>: compact (32px controls) is the default, comfortable has 36px, touch has 44px,
+ * the smallest a finger can hit. It changes sizes only, never colours.
+ */
+:root[data-density='comfortable'] {
+	--miral-space: 0.28125rem;
+	--miral-font-size: 0.9375rem;
+}
+:root[data-density='touch'] {
+	--miral-space: 0.34375rem;
+	--miral-font-size: 1rem;
+}
+
+/* Identities. Set data-palette on <html>; each is only the knobs. */
+:root[data-palette='indigo'] {
+	--miral-hue: 250;
+	--miral-hue-dark: 260;
+	--miral-accent-hue: 262;
+	--miral-accent-chroma: 0.19;
+	--miral-accent-l: 0.52;
+	--miral-accent-l-dark: 0.7;
+}
+:root[data-palette='ember'] {
+	--miral-hue: 255;
+	--miral-hue-dark: 265;
+	--miral-accent-hue: 45;
+	--miral-accent-chroma: 0.17;
+	--miral-accent-l: 0.53;
+	--miral-accent-l-dark: 0.72;
+}
+:root[data-palette='teal'] {
+	--miral-hue: 205;
+	--miral-hue-dark: 220;
+	--miral-accent-hue: 192;
+	--miral-accent-chroma: 0.11;
+	--miral-accent-l: 0.5;
+	--miral-accent-l-dark: 0.76;
+}
+:root[data-palette='forest'] {
+	--miral-hue: 150;
+	--miral-hue-dark: 200;
+	--miral-accent-hue: 155;
+	--miral-accent-chroma: 0.12;
+	--miral-accent-l: 0.5;
+	--miral-accent-l-dark: 0.76;
+}
+:root[data-palette='plum'] {
+	--miral-hue: 320;
+	--miral-hue-dark: 300;
+	--miral-accent-hue: 335;
+	--miral-accent-chroma: 0.16;
+	--miral-accent-l: 0.48;
+	--miral-accent-l-dark: 0.74;
+}
+:root[data-palette='ink'] {
+	--miral-hue: 255;
+	--miral-accent-hue: 255;
+	--miral-accent-chroma: 0.035;
+	--miral-accent-l: 0.3;
+	--miral-accent-l-dark: 0.9;
+}

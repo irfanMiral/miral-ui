@@ -1,0 +1,229 @@
+/*
+ * Charts. The data is the only thing that may be loud: rules are hairlines, words are muted, and a
+ * mark's colour is --colour, set by the part. The drawing is in percent, so nothing is measured or
+ * drawn again when a pane changes its size.
+ */
+:root {
+	/* For telling series apart, always in this order. Checked for colour blindness and for 3:1 on the
+	   surface, light and dark: change them only together, with a palette checker. */
+	--miral-chart-1: light-dark(#257de0, #4f9bee);
+	--miral-chart-2: light-dark(#d4570f, #e67f3f);
+	--miral-chart-3: light-dark(#009377, #14b092);
+	--miral-chart-4: light-dark(#8a5cf0, #9f8af2);
+	--miral-chart-5: light-dark(#d94f8a, #e5659a);
+	--miral-chart-6: light-dark(#a87400, #c58f1c);
+	--miral-chart-quiet: color-mix(in oklab, var(--miral-foreground) 38%, transparent);
+}
+
+.miral-chart {
+	container-type: inline-size;
+	min-width: 0;
+	margin: 0;
+	font-size: var(--miral-text-2xs);
+	color: var(--miral-muted-foreground);
+}
+.miral-chart-legend {
+	display: flex;
+	flex-wrap: wrap;
+	gap: calc(var(--miral-space) * 1) calc(var(--miral-space) * 4);
+	margin-bottom: calc(var(--miral-space) * 3);
+	font-size: var(--miral-text-xs);
+}
+.miral-chart-legend > span {
+	display: inline-flex;
+	align-items: center;
+	gap: calc(var(--miral-space) * 1.5);
+}
+.miral-chart i {
+	flex-shrink: 0;
+	width: 0.75rem;
+	height: 2px;
+	border-radius: 1px;
+	background: var(--colour);
+}
+.miral-chart[data-kind='bar'] .miral-chart-legend i {
+	width: 0.5rem;
+	height: 0.5rem;
+}
+.miral-chart-body {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	column-gap: calc(var(--miral-space) * 2);
+	padding-top: 0.5rem;
+}
+.miral-chart-scale {
+	display: flex;
+	flex-direction: column-reverse;
+	justify-content: space-between;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+/* Each number stands on its rule, not above it. */
+.miral-chart-scale > span {
+	line-height: 0;
+}
+.miral-chart-plot {
+	position: relative;
+	height: calc(var(--miral-space) * 56);
+	border-radius: var(--miral-r-item);
+}
+.miral-chart-plot:has(> :focus-visible) {
+	box-shadow: var(--miral-focus-glow);
+}
+.miral-chart-rule {
+	position: absolute;
+	inset-inline: 0;
+	height: 1px;
+	background: color-mix(in oklab, var(--miral-foreground) 9%, transparent);
+}
+.miral-chart-rule[data-base] {
+	background: color-mix(in oklab, var(--miral-foreground) 28%, transparent);
+}
+.miral-chart-plot > svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	overflow: visible;
+}
+[dir='rtl'] .miral-chart-plot > svg {
+	transform: scaleX(-1);
+}
+.miral-chart [data-area] {
+	opacity: 0.12;
+}
+.miral-chart [data-line] {
+	fill: none;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+.miral-chart-bars {
+	position: absolute;
+	inset: 0;
+	display: flex;
+}
+.miral-chart-bars > div {
+	position: relative;
+	flex: 1;
+	border-radius: var(--miral-r-item);
+}
+.miral-chart-bars > [data-active] {
+	background: var(--miral-fill);
+}
+/* The bars of one point share 70% of its slot, 2px apart, and none gets thicker than 24px. */
+.miral-chart-bars span {
+	--thick: min(24px, 70cqw / var(--slots), calc(70% / var(--slots) - 2px));
+	position: absolute;
+	inset-inline-start: calc(50% + (var(--slot) - var(--slots) / 2) * (var(--thick) + 2px) + 1px);
+	width: var(--thick);
+	border-radius: 4px 4px 0 0;
+	background: var(--colour);
+}
+.miral-chart-bars span[data-negative] {
+	border-radius: 0 0 4px 4px;
+}
+.miral-chart-reader {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: crosshair;
+	touch-action: pan-y;
+}
+.miral-chart-cross {
+	position: absolute;
+	inset-block: 0;
+	width: 1px;
+	background: color-mix(in oklab, var(--miral-foreground) 35%, transparent);
+	pointer-events: none;
+}
+.miral-chart-dot {
+	position: absolute;
+	width: 12px;
+	height: 12px;
+	margin: 0 0 -6px;
+	margin-inline-start: -6px;
+	border: 2px solid var(--miral-surface);
+	border-radius: 50%;
+	background: var(--colour);
+	pointer-events: none;
+}
+.miral-chart-tip {
+	position: absolute;
+	top: 0;
+	z-index: 5;
+	width: max-content;
+	max-width: 16rem;
+	margin-inline-start: calc(var(--miral-space) * 3);
+	padding: calc(var(--miral-space) * 2) calc(var(--miral-space) * 3);
+	border-radius: var(--miral-r-control);
+	background: var(--miral-raised);
+	box-shadow: var(--miral-line), var(--miral-e2);
+	font-size: var(--miral-text-xs);
+	pointer-events: none;
+}
+.miral-chart-tip[data-side='before'] {
+	margin-inline-start: calc(var(--miral-space) * -3);
+	translate: -100%;
+}
+[dir='rtl'] .miral-chart-tip[data-side='before'] {
+	translate: 100%;
+}
+.miral-chart-tip > p {
+	display: flex;
+	align-items: center;
+	gap: calc(var(--miral-space) * 1.5);
+	margin: 0;
+}
+.miral-chart-tip strong {
+	color: var(--miral-foreground);
+	font-variant-numeric: tabular-nums;
+}
+.miral-chart-points {
+	position: relative;
+	grid-column: 2;
+	height: calc(var(--miral-space) * 6);
+}
+.miral-chart-points > span {
+	position: absolute;
+	bottom: 0;
+	translate: -50%;
+	white-space: nowrap;
+}
+[dir='rtl'] .miral-chart-points > span {
+	translate: 50%;
+}
+/* The first word of a line starts at the plot's edge, where half of it would hang out. */
+.miral-chart[data-kind='line'] .miral-chart-points > span:first-child:not(:only-child) {
+	translate: 0;
+}
+@container (max-width: 30rem) {
+	.miral-chart-points[data-many] > span:nth-child(even) {
+		display: none;
+	}
+}
+
+/* Ranked things: the bar under a line shows its share of the biggest. */
+.miral-barlist {
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--miral-space) * 3);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.miral-barlist [data-track] {
+	height: 4px;
+	margin-top: calc(var(--miral-space) * 1);
+	border-radius: 2px;
+	background: var(--miral-fill-strong);
+}
+.miral-barlist [data-track] > div {
+	height: 100%;
+	border-radius: inherit;
+	background: var(--miral-primary);
+}

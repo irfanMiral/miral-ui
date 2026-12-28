@@ -1,0 +1,216 @@
+/*
+ * Date pickers and the segmented control. ui-sdk brings the behaviour, all of the look is here.
+ */
+[data-slot='date-picker'] {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: calc(var(--miral-space) * 2);
+	max-width: 100%;
+}
+/* In a form it fills its column like every other control. */
+[data-slot='field'] [data-slot='date-picker'],
+[data-slot='field'] .miral-datefield {
+	width: 100%;
+}
+
+/* The field is one control: the inputs in it have no frame of their own. */
+.miral-datefield {
+	display: inline-flex;
+	align-items: center;
+	height: calc(var(--ui-spacing) * 8);
+	padding-inline: calc(var(--miral-space) * 2) calc(var(--miral-space) * 1);
+	border: 1px solid var(--miral-field-edge);
+	border-radius: var(--miral-r-control);
+	background: var(--miral-field);
+	color: var(--miral-muted-foreground);
+}
+.miral-datefield:focus-within {
+	border-color: color-mix(in oklab, var(--miral-primary) 55%, transparent);
+	box-shadow: var(--miral-focus-glow);
+}
+[data-slot='date-picker'][data-invalid] .miral-datefield {
+	border-color: var(--miral-danger);
+}
+[data-slot='date-picker'][data-disabled] .miral-datefield {
+	opacity: 0.6;
+}
+[data-slot='date-picker-input'] {
+	flex: 1;
+	/* As wide as a date where the browser can measure it. */
+	width: 5.75rem;
+	field-sizing: content;
+	min-width: 0;
+	padding: 0 calc(var(--miral-space) * 1);
+	border: 0;
+	background: none;
+	box-shadow: none;
+	color: var(--miral-foreground);
+	font-size: var(--miral-text);
+	font-variant-numeric: tabular-nums;
+}
+[data-slot='date-picker-input']:focus {
+	outline: none;
+	box-shadow: none;
+}
+@media (pointer: coarse) {
+	[data-slot='date-picker-input'] {
+		font-size: max(16px, var(--miral-text));
+	}
+}
+:is([data-slot='date-picker-trigger'], [data-slot^='calendar-']:is(button)) {
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: calc(var(--miral-space) * 6);
+	height: calc(var(--miral-space) * 6);
+	padding: 0;
+	border: 0;
+	border-radius: max(0px, calc(var(--miral-r-control) - var(--miral-space)));
+	background: none;
+	color: var(--miral-muted-foreground);
+	cursor: pointer;
+}
+:is([data-slot='date-picker-trigger'], [data-slot^='calendar-']:is(button)):hover:not(
+		[data-disabled]
+	) {
+	background: var(--miral-fill-strong);
+	color: var(--miral-foreground);
+}
+
+/* One of a few: presets of a period, and the segmented control. The chosen one is raised. */
+.miral-presets,
+[data-slot='segmented-control'] {
+	position: relative;
+	display: inline-flex;
+	flex-wrap: wrap;
+	gap: 2px;
+	padding: 2px;
+	border-radius: var(--miral-r-control);
+	background: var(--miral-fill-strong);
+	isolation: isolate;
+}
+:is([data-slot='date-picker-preset'], [data-slot='segmented-control-item']) {
+	position: relative;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	/* With the edge of the group around it, as high as the controls beside it. */
+	height: calc(var(--ui-spacing) * 8 - 4px);
+	padding-inline: calc(var(--miral-space) * 3);
+	border: 0;
+	border-radius: calc(var(--miral-r-control) - 2px);
+	background: none;
+	color: var(--miral-muted-foreground);
+	font-size: var(--miral-text);
+	font-weight: 500;
+	white-space: nowrap;
+	cursor: pointer;
+}
+:is([data-slot='date-picker-preset'], [data-slot='segmented-control-item']):is(
+	:hover,
+	[data-chosen],
+	[data-checked]
+) {
+	color: var(--miral-foreground);
+}
+[data-slot='date-picker-preset'][data-chosen] {
+	background: var(--miral-raised);
+	box-shadow: var(--miral-e1);
+}
+[data-slot='segmented-control-indicator'] {
+	position: absolute;
+	top: var(--segmented-control-indicator-top);
+	left: var(--segmented-control-indicator-left);
+	width: var(--segmented-control-indicator-width);
+	height: var(--segmented-control-indicator-height);
+	border-radius: calc(var(--miral-r-control) - 2px);
+	background: var(--miral-raised);
+	box-shadow: var(--miral-e1);
+}
+
+/* The calendar. */
+[data-slot='date-picker-content'] {
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--miral-space) * 2);
+	max-width: var(--available-width);
+	max-height: var(--available-height);
+	margin: 0;
+	padding: calc(var(--miral-space) * 3);
+	overflow-y: auto;
+	border: 0;
+	border-radius: var(--miral-r-card);
+	background: var(--miral-raised);
+	box-shadow: var(--miral-line), var(--miral-e2);
+	color: var(--miral-foreground);
+	font-size: var(--miral-text);
+	outline: none;
+}
+[data-slot='calendar-heading'] {
+	margin: 0;
+	font-size: var(--miral-text);
+	font-weight: 600;
+}
+[data-slot='calendar-grid'] {
+	border-collapse: separate;
+	border-spacing: 0 2px;
+}
+:is([data-slot='calendar-weekday'], [data-slot='calendar-day']) {
+	width: calc(var(--miral-space) * 8);
+	height: calc(var(--miral-space) * 8);
+	padding: 0;
+	text-align: center;
+	vertical-align: middle;
+	font-variant-numeric: tabular-nums;
+}
+[data-slot='calendar-weekday'] {
+	color: var(--miral-muted-foreground);
+	font-size: var(--miral-text-xs);
+	font-weight: 400;
+}
+[data-slot='calendar-weekday'] abbr {
+	text-decoration: none;
+}
+[data-slot='calendar-day'] {
+	border-radius: var(--miral-r-item);
+	cursor: pointer;
+	user-select: none;
+}
+[data-slot='calendar-day']:hover:not([data-disabled], [data-unavailable], [data-selected]) {
+	background: var(--miral-fill-strong);
+}
+[data-slot='calendar-day'][data-today] {
+	color: var(--miral-primary);
+	font-weight: 700;
+}
+[data-slot='calendar-day']:is([data-outside], [data-disabled], [data-unavailable]) {
+	color: var(--miral-muted-foreground);
+	opacity: 0.55;
+}
+[data-slot='calendar-day']:is([data-disabled], [data-unavailable]) {
+	cursor: not-allowed;
+}
+[data-slot='calendar-day'][data-range-middle] {
+	border-radius: 0;
+	background: color-mix(in oklab, var(--miral-primary) 18%, transparent);
+}
+[data-slot='calendar-day']:is(
+	[data-selected]:not([data-range-middle]),
+	[data-range-start],
+	[data-range-end]
+) {
+	background: var(--miral-primary);
+	color: var(--miral-primary-foreground);
+	opacity: 1;
+}
+[data-slot='calendar-day'][data-range-start]:not([data-range-end]) {
+	border-start-end-radius: 0;
+	border-end-end-radius: 0;
+}
+[data-slot='calendar-day'][data-range-end]:not([data-range-start]) {
+	border-start-start-radius: 0;
+	border-end-start-radius: 0;
+}

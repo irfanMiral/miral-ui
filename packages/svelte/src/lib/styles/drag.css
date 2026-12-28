@@ -1,0 +1,54 @@
+/* The name of what is dragged, beside the pointer. */
+.miral-drag-ghost {
+	position: fixed;
+	z-index: 60;
+	top: 0;
+	left: 0;
+	max-width: 16rem;
+	overflow: hidden;
+	padding: var(--miral-space) calc(var(--miral-space) * 2);
+	border: 1px solid var(--miral-border);
+	border-radius: var(--miral-radius);
+	background: var(--miral-surface);
+	box-shadow: var(--miral-e2);
+	color: var(--miral-foreground);
+	font-size: var(--miral-text-sm);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	pointer-events: none;
+}
+.miral-drag-ghost[data-refused] {
+	opacity: 0.6;
+}
+
+/* Where a row or a column would land. Drawn inside, because a row clips what leaves it. */
+:is(.miral-row, .miral-colhead)[data-dragged] {
+	opacity: 0.45;
+}
+:is(.miral-row, .miral-colhead)[data-drop]::after {
+	content: '';
+	position: absolute;
+	z-index: 2;
+	background: var(--miral-foreground);
+	pointer-events: none;
+}
+.miral-row[data-drop]::after {
+	inset-inline: 0;
+	height: 2px;
+}
+.miral-row[data-drop='before']::after {
+	top: 0;
+}
+.miral-row[data-drop='after']::after {
+	bottom: 0;
+}
+.miral-colhead[data-drop]::after {
+	inset-block: 0;
+	width: 2px;
+}
+.miral-colhead[data-drop='before']::after {
+	inset-inline-start: 0;
+}
+.miral-colhead[data-drop='after']::after {
+	inset-inline-end: 0;
+}

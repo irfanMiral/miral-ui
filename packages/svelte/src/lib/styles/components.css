@@ -1,0 +1,912 @@
+/*
+ * The parts of this package, and what it changes on ui-sdk's parts. Comes after ui/*.css, so it wins.
+ */
+
+/*
+ * Read-only pages. A record the person may not change is a disabled fieldset. Its values must stay
+ * readable (no faded disabled grey), so fields turn flat: muted ground, full-strength text.
+ */
+fieldset:disabled
+	:is(
+		[data-slot='input'],
+		[data-slot='password-input-control'],
+		[data-slot='textarea'],
+		[data-slot='select-trigger'],
+		[data-slot='combobox-input'],
+		[data-slot='number-input-control'],
+		[data-slot='date-input']
+	) {
+	opacity: 1;
+	color: var(--miral-foreground);
+	-webkit-text-fill-color: var(--miral-foreground);
+	background: var(--miral-muted);
+	border-color: transparent;
+	cursor: default;
+}
+
+/* A long pick stays on its line. */
+[data-slot='select-value'] {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+/* Without ground or edge, also on pages that do not wear the app's skin. */
+[data-slot='button'][data-variant='ghost']:not(:hover) {
+	border-color: transparent;
+	background: transparent;
+}
+
+/* A link inside text or a list: no button padding, it stands where the words stand. */
+.miral-app [data-slot='button'][data-variant][data-link] {
+	height: auto;
+	min-height: 0;
+	padding: 0;
+	justify-content: flex-start;
+	align-self: flex-start;
+	border-color: transparent;
+	background: transparent;
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+	text-underline-offset: 0.2em;
+}
+.miral-app [data-slot='button'][data-variant][data-link]:hover {
+	background: transparent;
+	text-decoration-color: currentColor;
+}
+
+/*
+ * Focus. ui-sdk draws a 4px full-strength outline on every part. We use two quiet states:
+ * fields get a ring-coloured edge plus a soft halo, everything else a thin offset outline.
+ */
+:where([data-slot], button):focus-visible {
+	outline: 2px solid var(--miral-ring);
+	outline-offset: 2px;
+}
+:is(
+	[data-slot='input'],
+	[data-slot='password-input-control'],
+	[data-slot='textarea'],
+	[data-slot='select-trigger'],
+	[data-slot='combobox-input'],
+	[data-slot='number-input-control']
+):focus-visible,
+:is([data-slot='date-input'], [data-slot='number-input-group']):focus-within {
+	outline: none;
+	border-color: var(--miral-ring);
+	box-shadow: var(--miral-focus-glow);
+}
+:is(
+		[data-slot='input'],
+		[data-slot='password-input-control'],
+		[data-slot='textarea'],
+		[data-slot='select-trigger']
+	)[data-invalid]:focus-visible {
+	border-color: var(--ui-destructive);
+	box-shadow: var(--miral-focus-glow);
+}
+[data-slot='date-input-segment']:focus-visible {
+	outline: none;
+	border-radius: 3px;
+	background: color-mix(in oklab, var(--miral-ring) 20%, transparent);
+}
+
+/* Buttons: sizes, a quiet press and calm colour changes. Variants: solid, ghost, destructive. */
+[data-slot='button'] {
+	transition:
+		background-color 0.12s,
+		border-color 0.12s;
+}
+/* A button that is a link looks like a button. */
+a[data-slot='button'] {
+	text-decoration: none;
+}
+[data-slot='button']:active:not([data-disabled]) {
+	transform: translateY(0.5px);
+}
+[data-slot='button'][data-pending] {
+	cursor: progress;
+}
+
+/* Title above description inside dialogs, drawers and popovers. */
+:is([data-slot='dialog-content'], [data-slot='alert-dialog-content'], [data-slot='drawer-content'])
+	[data-slot='stack'] {
+	display: flex;
+	flex-direction: column;
+	gap: calc(var(--ui-spacing) * 1.5);
+}
+
+/* The footer of a dialog: its actions stand at the end, the main one last. */
+[data-slot='dialog-content'] > [data-slot='row'] {
+	display: flex;
+	justify-content: flex-end;
+	justify-self: end;
+	width: 100%;
+}
+[data-slot='dialog-content'][data-size='wide'] {
+	width: min(56rem, calc(100% - 2rem));
+}
+
+/* What a lookup found: the name, a second fact that goes under it where they do not fit beside each
+   other, and a short text at the end. */
+[data-slot='combobox-content']:has(.miral-option) {
+	max-width: calc(100vw - 1rem);
+	min-width: max(var(--anchor-width), min(20rem, calc(100vw - 1rem)));
+}
+.miral-option {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	column-gap: calc(var(--miral-space) * 3);
+	min-width: 0;
+	padding-block: var(--miral-space);
+	overflow-wrap: anywhere;
+}
+.miral-option > :first-child {
+	flex: 1 1 auto;
+}
+[data-slot='combobox-item'] :is([data-hint], [data-end]) {
+	color: var(--miral-muted-foreground);
+	font-variant-numeric: tabular-nums;
+}
+[data-slot='combobox-item'] [data-end] {
+	flex-shrink: 0;
+}
+[data-slot='combobox-item'][data-extra] {
+	margin-block-start: var(--miral-space);
+	font-weight: 500;
+}
+
+/* The corner close of Dialog: a small square ghost button. */
+[data-miral-close] {
+	position: absolute;
+	inset-block-start: calc(var(--ui-spacing) * 3);
+	inset-inline-end: calc(var(--ui-spacing) * 3);
+	width: calc(var(--ui-spacing) * 7);
+	height: calc(var(--ui-spacing) * 7);
+	padding: 0;
+	border-color: transparent;
+	background: transparent;
+	color: var(--miral-muted-foreground);
+	font-size: 1.25em;
+	line-height: 1;
+}
+[data-miral-close]:hover {
+	background: var(--miral-hover, var(--miral-muted));
+	color: var(--miral-foreground);
+}
+
+:is(a, summary):focus-visible {
+	outline: 2px solid var(--miral-ring);
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+/*
+ * Platform fixes. Each one exists because a browser or OS does something different.
+ */
+:root {
+	/* Notches and home bars on phones and tablets; apps pad their edges with these. */
+	--miral-safe-top: env(safe-area-inset-top, 0px);
+	--miral-safe-right: env(safe-area-inset-right, 0px);
+	--miral-safe-bottom: env(safe-area-inset-bottom, 0px);
+	--miral-safe-left: env(safe-area-inset-left, 0px);
+}
+html {
+	/* iOS enlarges text after rotating the device unless told not to. */
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	/* One quiet scrollbar everywhere: a thumb, no arrows, no track. The colour is inherited. */
+	scrollbar-color: color-mix(in oklab, var(--miral-foreground) 22%, transparent) transparent;
+}
+* {
+	scrollbar-width: thin;
+}
+/* iOS Safari zooms the page when a focused field is under 16px. Touch screens get 16px at least. */
+@media (pointer: coarse) {
+	:is(
+		[data-slot='input'],
+		[data-slot='password-input-control'],
+		[data-slot='textarea'],
+		[data-slot='select-trigger'],
+		[data-slot='combobox-input'],
+		[data-slot='number-input-control'],
+		[data-slot='date-input-segment']
+	) {
+		font-size: max(16px, var(--ui-font-size));
+	}
+}
+/* There to be read: it lies in the page instead of asking to be filled in. */
+[data-slot='input']:read-only {
+	background: var(--miral-muted);
+	border-color: transparent;
+}
+/* Browser autofill paints its own yellow or blue; keep the field on our surface and text colour. */
+:is(input, textarea):-webkit-autofill,
+:is(input, textarea):-webkit-autofill:hover {
+	-webkit-text-fill-color: var(--ui-foreground);
+	caret-color: var(--ui-foreground);
+	box-shadow: 0 0 0 100vh var(--ui-background) inset;
+	transition: background-color 9999s ease-out;
+}
+:is(input, textarea):-webkit-autofill:focus-visible {
+	box-shadow:
+		0 0 0 100vh var(--ui-background) inset,
+		0 0 0 3px color-mix(in oklab, var(--miral-ring) 22%, transparent);
+}
+:is(input, textarea):autofill {
+	background-color: var(--ui-background);
+	color: var(--ui-foreground);
+}
+/* Prices and quantities line up in columns. */
+:is([data-slot='number-input-control'], [data-slot='date-input-segment']) {
+	font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+/* Windows High Contrast and other forced-colour modes drop backgrounds, so state needs system colours. */
+@media (forced-colors: active) {
+	:where([data-slot]):focus-visible,
+	:is(a, summary):focus-visible {
+		outline-color: Highlight;
+	}
+	[data-slot='checkbox'],
+	[data-slot='radio'],
+	[data-slot='switch'] {
+		border-color: ButtonText;
+	}
+	[data-slot='checkbox']:is(:checked, :indeterminate),
+	[data-slot='switch'][data-checked] {
+		forced-color-adjust: none;
+		background: Highlight;
+		border-color: Highlight;
+		color: HighlightText;
+	}
+	[data-slot$='indicator']::before,
+	[data-slot$='trigger']::after {
+		forced-color-adjust: none;
+		background: currentColor;
+	}
+}
+
+/* A required field shows its mark from state alone. */
+[data-slot='field-label'][data-required]::after {
+	content: ' *';
+	color: var(--ui-destructive);
+}
+
+/* Static data table (report tables, totals). Density comes from --miral-space and --miral-font-size. */
+.miral-table-wrap {
+	--miral-table-edge: 0px;
+	max-height: var(--miral-table-height, none);
+	overflow: auto;
+}
+/* In a card and as a block of its own the lines run to the edge, and so does the scrollbar. */
+.miral-card:not(.miral-card *) > .miral-table-wrap {
+	--miral-table-edge: calc(var(--miral-space) * 4);
+	margin-inline: calc(var(--miral-space) * -4);
+}
+.miral-card:not(.miral-card *) > .miral-table-wrap:last-child {
+	margin-bottom: calc(var(--miral-space) * -4);
+	border-end-start-radius: inherit;
+	border-end-end-radius: inherit;
+}
+/* The last row of a table that ends its card has no line under it: the card's edge is the line. */
+.miral-card:not(.miral-card *)
+	> .miral-table-wrap:last-child
+	.miral-table
+	tbody:last-child
+	> tr:last-child
+	> td {
+	border-bottom: 0;
+}
+.miral-table {
+	width: 100%;
+	/* Lines that belong to the cells stay with a head that stays. */
+	border-collapse: separate;
+	border-spacing: 0;
+	text-align: start;
+	font-size: var(--miral-font-size, 0.8125rem);
+	font-variant-numeric: tabular-nums;
+}
+.miral-table :is(th, td) {
+	padding: calc(var(--miral-space, 0.25rem) * 1.5) calc(var(--miral-space, 0.25rem) * 3);
+	border-bottom: 1px solid var(--miral-border);
+	vertical-align: middle;
+}
+.miral-table :is(th, td):first-child {
+	padding-inline-start: var(--miral-table-edge);
+}
+.miral-table :is(th, td):last-child {
+	padding-inline-end: max(var(--miral-table-edge), calc(var(--miral-space, 0.25rem) * 3));
+}
+.miral-table :is(thead, tfoot) {
+	position: sticky;
+	z-index: 1;
+	background: var(--miral-surface);
+}
+.miral-table thead {
+	inset-block-start: 0;
+}
+.miral-table tfoot {
+	inset-block-end: 0;
+}
+.miral-card:not(.miral-card *) > .miral-table-wrap:last-child tfoot {
+	border-end-start-radius: calc(var(--miral-radius) - 1px);
+	border-end-end-radius: calc(var(--miral-radius) - 1px);
+}
+@media print {
+	.miral-table-wrap {
+		max-height: none;
+	}
+}
+.miral-table th {
+	text-align: start;
+	font-weight: 500;
+	color: var(--miral-muted-foreground);
+	white-space: nowrap;
+}
+.miral-table :is(th, td)[data-align='end'] {
+	text-align: end;
+}
+.miral-table tbody tr:hover {
+	background: var(--miral-hover, var(--miral-muted));
+}
+.miral-table :is(th, td)[data-toggle] {
+	width: 1px;
+	padding-inline-end: 0;
+}
+.miral-table tr[data-under]:hover {
+	background: none;
+}
+.miral-table tr[data-tone='danger'] td {
+	color: var(--miral-danger, var(--ui-destructive));
+}
+.miral-table tfoot td {
+	font-weight: 600;
+	border-top: 1px solid var(--miral-foreground);
+	border-bottom: 0;
+}
+.miral-table tr[data-empty] td {
+	color: var(--miral-muted-foreground);
+	padding-block: calc(var(--miral-space, 0.25rem) * 4);
+}
+
+/* Date and number inputs fill their column like every other control. */
+[data-slot='date-input'],
+[data-slot='number-input-group'] {
+	width: 100%;
+}
+[data-slot='number-input-control'] {
+	flex: 1;
+	min-width: 0;
+}
+
+/* Save and Cancel of a form outside a tab, at its head: Cancel first, the main action last. */
+.miral-formbar {
+	display: flex;
+	justify-content: flex-end;
+	gap: calc(var(--miral-space) * 2);
+}
+
+/* The title-bar search while it is open: the box keeps its place and size, and the results drop
+   down under it as one surface, like VS Code's quick open. */
+.miral-searchrow {
+	display: flex;
+	height: 1.5rem;
+	align-items: center;
+	gap: 0.5rem;
+	border: 1px solid var(--miral-ring, var(--miral-border));
+	border-radius: var(--miral-radius);
+	background: var(--miral-surface);
+	padding-inline: 0.625rem;
+}
+.miral-searchdrop {
+	position: absolute;
+	inset-inline: 0;
+	top: 100%;
+	z-index: 50;
+	margin-top: 0.25rem;
+	overflow: hidden;
+}
+
+/* Section tabs of a record page: filled in the ground of the body under them. */
+.miral-recordtabs {
+	display: flex;
+	gap: calc(var(--miral-space) * 1);
+	background: none;
+	border: 0;
+	box-shadow: none;
+	padding-block: 0;
+	height: var(--miral-bar);
+}
+.miral-recordtabs [role='tab'] {
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	height: 100%;
+	padding: 0 calc(var(--miral-space) * 3);
+	color: var(--miral-muted-foreground);
+	flex: none;
+	white-space: nowrap;
+}
+/* On a phone the strip scrolls. */
+@media (max-width: 40rem) {
+	.miral-recordtabs {
+		overflow: auto hidden;
+		scrollbar-width: none;
+	}
+}
+.miral-recordtabs [role='tab']:hover {
+	color: var(--miral-foreground);
+}
+.miral-recordtabs [role='tab'][aria-selected='true'] {
+	background: var(--miral-muted);
+	color: var(--miral-foreground);
+	font-weight: 600;
+}
+
+/* A bordered section of a record page. */
+.miral-card {
+	border: 1px solid var(--miral-border);
+	border-radius: var(--miral-radius);
+	background: var(--miral-surface);
+	padding: calc(var(--miral-space) * 4);
+}
+
+/* A record page fills the pane's height so its tinted body reaches the bottom bar. */
+.miral-record {
+	min-height: calc(100% + 2 * var(--miral-pad));
+}
+
+/* The part of a page under its header. `relative` keeps hidden labels from making the pane scroll. */
+.miral-scroll {
+	position: relative;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden auto;
+}
+
+/* Text with a small formatting toolbar (Markdown underneath): bar and box read as one control. */
+.miral-richtext {
+	overflow: hidden;
+	border: 1px solid var(--miral-border);
+	border-radius: var(--miral-radius);
+}
+.miral-richtext-bar {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 2px 4px;
+	border-bottom: 1px solid var(--miral-border);
+}
+.miral-richtext-body {
+	min-height: 9rem;
+}
+.miral-richtext-area {
+	position: relative;
+	min-height: 9rem;
+	max-height: 28rem;
+	overflow: auto;
+	padding: 8px 12px;
+	outline: none;
+	line-height: 1.55;
+	white-space: break-spaces;
+	overflow-wrap: anywhere;
+	font-variant-ligatures: none;
+}
+.miral-richtext-area > * + * {
+	margin-top: 0.6em;
+}
+.miral-richtext-area :is(h1, h2, h3, h4, h5, h6) {
+	font-weight: 600;
+	font-size: 1.1em;
+}
+.miral-richtext-area > * + :is(h1, h2, h3, h4, h5, h6) {
+	margin-top: 1.1em;
+}
+.miral-richtext-area :is(ul, ol) {
+	padding-inline-start: 1.5em;
+}
+.miral-richtext-area ul {
+	list-style: disc;
+}
+.miral-richtext-area ol {
+	list-style: decimal;
+}
+.miral-richtext-area blockquote {
+	padding-inline-start: 1em;
+	color: var(--miral-muted-foreground);
+}
+.miral-richtext-area a {
+	color: var(--miral-primary);
+	text-decoration: underline;
+}
+
+/* Editable grid: cells share borders, the focused cell is outlined, a changed row is marked. */
+.miral-grid {
+	border: 1px solid var(--miral-border);
+	border-radius: var(--miral-radius);
+	background: var(--miral-surface);
+	overflow: hidden;
+}
+/* On a phone every column keeps a width to work in, and the grid scrolls sideways. */
+@media (max-width: 47.99rem) {
+	.miral-grid {
+		--miral-line-least: 8rem;
+	}
+}
+/* The lines share the columns of the grid, so a column is as wide as its longest word in any line. */
+.miral-grid-lines {
+	display: grid;
+	grid-template-columns: var(--miral-cols);
+}
+/* The grid answers to its own width, not the window's. */
+.miral-grid {
+	container-type: inline-size;
+}
+.miral-grid-detail {
+	grid-column: 1 / -1;
+	border-bottom: 1px solid var(--miral-border);
+	padding: calc(var(--miral-space) * 2) calc(var(--miral-space) * 3);
+	background: var(--miral-surface);
+}
+.miral-grid-action {
+	width: 100%;
+	height: 2.25rem;
+	padding: 0 0.5rem;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+	text-decoration: underline;
+	cursor: pointer;
+}
+@container (max-width: 56.25rem) {
+	.miral-grid-lines {
+		grid-template-columns: var(--miral-cols-narrow);
+	}
+	.miral-grid-head > [data-fold='narrow'] {
+		display: none;
+	}
+	/* Folded cells share one line under the first column, each with its small label in front. */
+	.miral-grid-row > [data-fold='narrow'] {
+		grid-column: var(--miral-fold-place);
+		grid-row: 2;
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		min-height: var(--miral-row);
+		border-top: 1px solid var(--miral-border);
+	}
+	.miral-grid-row > [data-fold='narrow']::before {
+		content: attr(data-label);
+		padding: 0 0.5rem;
+		font-size: var(--miral-text-xs);
+		color: var(--miral-muted-foreground);
+	}
+	/* What does not fold stays on the first line, whatever stands between it in the order. */
+	.miral-grid-row > :not([data-fold='narrow']) {
+		grid-row: 1;
+	}
+	.miral-grid-row > .miral-grid-gutter {
+		grid-row: 1 / span 20;
+	}
+}
+@container (max-width: 36rem) {
+	.miral-grid-lines {
+		grid-template-columns: var(--miral-cols-phone);
+	}
+	.miral-grid-head > [data-fold] {
+		display: none;
+	}
+	/* A folded cell stands under the first column's cell, with its label. */
+	.miral-grid-row > [data-fold] {
+		grid-column: 2 / -1 !important;
+		grid-row: auto !important;
+		display: grid;
+		grid-template-columns: 7rem minmax(0, 1fr);
+		align-items: center;
+		min-height: var(--miral-row);
+		border-top: 1px solid var(--miral-border);
+	}
+	/* A switch stands at the end of its line, like the figures, not in the middle. */
+	.miral-grid-row > [data-fold] .miral-grid-switch {
+		justify-content: flex-end;
+		padding-inline-end: 0.5rem;
+	}
+	.miral-grid-row > [data-fold]::before {
+		content: attr(data-label);
+		padding: 0 0.5rem;
+		font-size: var(--miral-text-xs);
+		color: var(--miral-muted-foreground);
+	}
+	/* What does not fold stays on the first line, whatever stands between it in the order. */
+	.miral-grid-row > :not([data-fold]) {
+		grid-row: 1;
+	}
+	.miral-grid-row > .miral-grid-gutter {
+		grid-row: 1 / span 20;
+	}
+}
+.miral-grid-head,
+.miral-grid-row {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	align-items: stretch;
+}
+.miral-grid-head > span {
+	align-content: end;
+}
+.miral-grid-head {
+	background: var(--miral-thead, var(--miral-muted));
+	border-bottom: 1px solid var(--miral-border);
+	font-size: var(--miral-text-xs);
+	font-weight: 400;
+	color: var(--miral-muted-foreground);
+}
+.miral-grid-head > span {
+	padding: 0.4rem 0.5rem;
+	border-inline-start: 1px solid var(--miral-border);
+}
+.miral-grid-head > span:first-child {
+	border-inline-start: 0;
+}
+.miral-grid-row {
+	border-bottom: 1px solid var(--miral-border);
+	position: relative;
+}
+.miral-grid-row:hover {
+	background: var(--miral-hover, var(--miral-muted));
+}
+.miral-grid-gutter {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: var(--miral-text-2xs);
+	color: var(--miral-muted-foreground);
+	background: var(--miral-muted);
+}
+/* A changed row: its number stands on a tint, in full strength. */
+.miral-grid-row[data-dirty] .miral-grid-gutter {
+	background: color-mix(in oklab, var(--miral-warning) 28%, var(--miral-muted));
+	color: var(--miral-foreground);
+	font-weight: 600;
+}
+.miral-grid-switch {
+	justify-content: center;
+}
+.miral-grid-cell {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+	border-inline-start: 1px solid var(--miral-border);
+}
+/* What can be typed in has no width of its own: the column decides. */
+.miral-grid-cell:has(input, button) {
+	contain: inline-size;
+}
+.miral-grid-cell:focus-within {
+	outline: 2px solid var(--miral-ring, var(--miral-primary));
+	outline-offset: -2px;
+	background: var(--miral-surface);
+}
+/* The inputs lose their own frame: the cell is the control. A tick box has only its frame. */
+.miral-grid-cell input:not([type='checkbox']),
+.miral-grid-cell button[aria-haspopup] {
+	width: 100%;
+	min-width: 0;
+	height: 2.25rem;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	outline: none;
+}
+.miral-grid-tail {
+	flex: none;
+	padding-inline-end: 0.5rem;
+	color: var(--miral-muted-foreground);
+	font-variant-numeric: tabular-nums;
+}
+.miral-grid-end {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-inline-start: 1px solid var(--miral-border);
+}
+/* A line that can be dragged by its number, and the one that is being dragged. */
+.miral-grid-gutter[data-grip] {
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+}
+.miral-grid-row[data-dragged] {
+	z-index: 1;
+	background: var(--miral-selected);
+	box-shadow: var(--miral-e2);
+	cursor: grabbing;
+}
+.miral-grid-add {
+	display: flex;
+	grid-column: 1 / -1;
+	align-items: center;
+	gap: 0.4rem;
+	width: 100%;
+	padding: 0.5rem 0.75rem;
+	border: 0;
+	background: transparent;
+	font-size: var(--miral-text);
+	color: var(--miral-muted-foreground);
+	cursor: pointer;
+}
+.miral-grid-add:hover {
+	background: var(--miral-hover, var(--miral-muted));
+	color: var(--miral-foreground);
+}
+
+/* A list fills its tab: toolbar and footer stay put, only the rows scroll, like a spreadsheet. The
+   tab body is a scroll box with padding, so the height is taken from it plus the padding the list
+   gives back with its negative margin. */
+.miral-collection {
+	height: calc(100% + 2rem);
+	grid-template-rows: minmax(0, 1fr);
+}
+@media (min-width: 48rem) {
+	.miral-collection {
+		height: calc(100% + 2 * var(--miral-pad));
+	}
+}
+.miral-message {
+	border-radius: var(--miral-radius);
+	padding: calc(var(--miral-space) * 2) calc(var(--miral-space) * 3);
+}
+/* What must be known before using a list: lines as high as the tool row above them. */
+.miral-notices .miral-message {
+	display: flex;
+	min-height: var(--miral-bar);
+	flex-direction: column;
+	justify-content: center;
+	border-block-end: 1px solid var(--miral-border);
+	border-radius: 0;
+	padding: calc(var(--miral-space) * 1) var(--miral-pad);
+}
+
+/* A switch in a form takes the height of the inputs beside it, so hints line up. */
+.miral-switchline {
+	display: flex;
+	min-height: calc(var(--miral-space) * 8);
+	align-items: center;
+}
+
+/* Terminal results: a compact table that sits in the panel like the rest of the output. */
+.miral-term-table {
+	border-collapse: collapse;
+	margin-block: 0.25rem;
+	min-width: 50%;
+}
+.miral-term-table th,
+.miral-term-table td {
+	padding: 0.15rem 0.9rem 0.15rem 0;
+	text-align: start;
+	white-space: nowrap;
+}
+.miral-term-table th {
+	color: var(--miral-muted-foreground);
+	font-weight: 600;
+	border-bottom: 1px solid var(--miral-border);
+}
+
+/* Terminal input: coloured mirror under a transparent input, the suggestion list above it. */
+.miral-term-mirror {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+	white-space: pre;
+	pointer-events: none;
+	display: flex;
+	align-items: center;
+}
+.miral-term-input {
+	position: relative;
+	width: 100%;
+	background: transparent;
+	color: transparent;
+	caret-color: var(--miral-foreground);
+	border: 0;
+	outline: none;
+	box-shadow: none;
+	padding: 0;
+	font: inherit;
+}
+.miral-term-input::placeholder {
+	color: var(--miral-muted-foreground);
+	opacity: 0.7;
+}
+.miral-term-input::selection {
+	background: color-mix(in oklab, var(--miral-primary) 30%, transparent);
+}
+.miral-term-list {
+	position: absolute;
+	inset-inline: 0.5rem;
+	bottom: 100%;
+	max-height: 14rem;
+	overflow-y: auto;
+	z-index: 20;
+}
+.miral-term-opt {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	padding: 0.3rem 0.75rem;
+	cursor: pointer;
+}
+.miral-term-opt[data-active] {
+	background: var(--miral-selected);
+}
+.miral-term-opt:hover {
+	background: var(--miral-hover);
+}
+.miral-term-foot {
+	padding: 0.2rem 0.75rem;
+	border-top: 1px solid var(--miral-border);
+	color: var(--miral-muted-foreground);
+	font-size: var(--miral-text-2xs);
+}
+.miral-term-tool {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.2rem 0.5rem;
+	border: 0;
+	border-radius: var(--miral-radius);
+	background: transparent;
+	color: var(--miral-muted-foreground);
+	font: inherit;
+	cursor: pointer;
+}
+.miral-term-tool:hover:not(:disabled) {
+	background: var(--miral-hover);
+	color: var(--miral-foreground);
+}
+.miral-term-tool:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+.miral-term-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.25rem 0.65rem;
+	border: 1px solid var(--miral-border);
+	border-radius: 999px;
+	background: var(--miral-surface, transparent);
+	font: inherit;
+	cursor: pointer;
+}
+.miral-term-chip:hover {
+	background: var(--miral-hover);
+}
+
+.miral-grid-cell[data-quiet] {
+	color: var(--miral-muted-foreground);
+}
+.miral-grid-cell[data-quiet] button {
+	color: inherit;
+}

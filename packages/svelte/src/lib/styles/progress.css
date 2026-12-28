@@ -1,0 +1,140 @@
+/* Progress as a bar, a ring or steps. Only transforms and offsets move, so it costs no layout. */
+.miral-progress {
+	--tone: var(--miral-primary);
+	--thick: 6px;
+	display: grid;
+	grid-template-columns: 1fr auto;
+	align-items: baseline;
+	gap: calc(var(--miral-space) * 1.5) calc(var(--miral-space) * 3);
+	width: 100%;
+	font-size: var(--miral-text);
+}
+.miral-progress[data-tone='success'] {
+	--tone: var(--miral-success);
+}
+.miral-progress[data-tone='warning'] {
+	--tone: var(--miral-warning);
+}
+.miral-progress[data-tone='danger'] {
+	--tone: var(--miral-danger);
+}
+.miral-progress[data-size='sm'] {
+	--thick: 4px;
+}
+.miral-progress[data-size='lg'] {
+	--thick: 12px;
+}
+.miral-progress [data-slot='progress-value'] {
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.miral-progress > :is([data-slot='progress-track'], .miral-progress-steps) {
+	grid-column: 1 / -1;
+}
+.miral-progress [data-slot='progress-track'] {
+	height: var(--thick);
+	overflow: hidden;
+	border-radius: 99px;
+	background: var(--miral-fill-strong);
+}
+.miral-progress [data-slot='progress-indicator'] {
+	height: 100%;
+	border-radius: inherit;
+	background-color: var(--tone);
+	transition: width 0.25s ease-out;
+}
+.miral-progress [data-slot='progress-indicator'][data-indeterminate] {
+	width: 35%;
+	animation: miral-sweep 1.2s ease-in-out infinite;
+}
+@keyframes miral-sweep {
+	from {
+		transform: translateX(-100%);
+	}
+	to {
+		transform: translateX(290%);
+	}
+}
+.miral-progress[data-striped] [data-slot='progress-indicator'] {
+	background-image: linear-gradient(
+		45deg,
+		color-mix(in oklab, var(--miral-surface) 28%, transparent) 25%,
+		transparent 25% 50%,
+		color-mix(in oklab, var(--miral-surface) 28%, transparent) 50% 75%,
+		transparent 75%
+	);
+	background-size: 16px 16px;
+	animation: miral-stripes 0.8s linear infinite;
+}
+@keyframes miral-stripes {
+	to {
+		background-position: 16px 0;
+	}
+}
+
+.miral-progress[data-shape='ring'] {
+	--ring: 56px;
+	position: relative;
+	display: inline-grid;
+	grid-template-columns: var(--ring);
+	justify-items: center;
+	width: auto;
+	min-width: 0;
+}
+.miral-progress[data-shape='ring'][data-size='sm'] {
+	--ring: 36px;
+}
+.miral-progress[data-shape='ring'][data-size='lg'] {
+	--ring: 88px;
+}
+.miral-progress > svg {
+	grid-area: 1 / 1;
+	width: var(--ring);
+	height: var(--ring);
+	/* The fill starts at the top. */
+	transform: rotate(-90deg);
+}
+.miral-progress circle {
+	fill: none;
+	stroke: var(--miral-fill-strong);
+	stroke-width: 3.5;
+}
+.miral-progress circle[data-fill] {
+	stroke: var(--tone);
+	transition: stroke-dasharray 0.25s ease-out;
+}
+.miral-progress[data-indeterminate] > svg {
+	animation: miral-ring 0.9s linear infinite;
+}
+/* Starts where the ring already stands, or it would jump at every turn. */
+@keyframes miral-ring {
+	from {
+		transform: rotate(-90deg);
+	}
+	to {
+		transform: rotate(270deg);
+	}
+}
+.miral-progress[data-shape='ring'] [data-slot='progress-value'] {
+	grid-area: 1 / 1;
+	align-self: center;
+	font-size: var(--miral-text-xs);
+}
+.miral-progress[data-shape='ring'][data-size='lg'] [data-slot='progress-value'] {
+	font-size: var(--miral-text-lg);
+}
+
+.miral-progress-steps {
+	display: flex;
+	gap: 4px;
+}
+.miral-progress-steps > span {
+	flex: 1;
+	height: var(--thick);
+	border-radius: 99px;
+	background: var(--miral-fill-strong);
+	transition: background-color 0.2s;
+}
+.miral-progress-steps > [data-done] {
+	background: var(--tone);
+}
