@@ -2,11 +2,10 @@
 	import type { ComponentProps } from 'svelte';
 	import Tree from '../controls/Tree.svelte';
 
-	let {
-		expanded = $bindable([]),
-		renaming = $bindable(''),
-		...rest
-	}: ComponentProps<typeof Tree> = $props();
+	// An interface, because a type of another file cannot be written into the package's type file.
+	interface Props extends ComponentProps<typeof Tree> {}
+
+	let { expanded = $bindable([]), renaming = $bindable(''), ...rest }: Props = $props();
 </script>
 
 <!-- A sidebar that is a tree, like the files of an editor. -->

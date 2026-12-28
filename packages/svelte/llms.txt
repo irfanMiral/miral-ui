@@ -46,7 +46,7 @@ Setup: Tailwind 4 through `@tailwindcss/vite`, then `@import '@miral-ui/svelte/s
 - `DatePicker` value = `YYYY-MM-DD` or empty, labels = `{ open, previous, next }`, min?, max?: a day, typed or picked
 - `DateRangePicker` value = `[from, to]` or null, labels = the same and `{ from, to }`, presets? = `{ id, label, value }[]`. `periodsOf(today)` gives today, yesterday, week, month, last7 and last30; `daysOf(range)` lists its days, `previousRange(range)` is the one before
 - `Tabs` tabs = `{ value, label }[]`, aria-label, panel (snippet, gets the tab)
-- `Menu` items, onAction(value), pressed? (looks switched on, like a filter in use); `Popover` title, trigger (snippet)
+- `Menu` items, onAction(value), icon? (an icon button, named by `aria-label`, in place of the words inside), pressed? (looks switched on, like a filter in use); `Popover` title, trigger (snippet)
 - `Dialog` title, description?, footer? (snippet), size? = normal | wide (for a table or two columns); `Drawer` the same with side?
 - `ConfirmDialog` title, confirmLabel?, danger?, onconfirm
 - `Pagination` page, pageCount

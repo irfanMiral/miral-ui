@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-28
+
+- `Menu` takes an `icon`: the button then looks like the icon buttons beside it.
+- `PanelTree`, `DateInput` and `Textarea` have their types in the package again.
+
 ## [0.2.0] - 2026-12-28
 
 - `TreePane`: a search field over a tree that scrolls by itself, with its scroll position kept outside; `Menu` has `pressed` for a filter that is switched on.

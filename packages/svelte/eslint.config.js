@@ -26,6 +26,11 @@ export default defineConfig(
 			'no-undef': 'off',
 			// An async function without an await is how a value fits where a promise is asked for.
 			'@typescript-eslint/require-await': 'off',
+			// An interface can give a name to the props of a ui-sdk part, so the package can ship their types.
+			'@typescript-eslint/no-empty-object-type': [
+				'error',
+				{ allowInterfaces: 'with-single-extends' }
+			],
 			// Addresses come from the app that uses this package, so there is no route to resolve here.
 			'svelte/no-navigation-without-resolve': 'off',
 			'@typescript-eslint/no-unused-vars': [

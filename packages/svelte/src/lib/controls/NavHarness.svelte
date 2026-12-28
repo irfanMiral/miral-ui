@@ -1,5 +1,6 @@
 <!-- Test helper: the snippet-based wrappers, wired as an app would use them. -->
 <script lang="ts">
+	import EllipsisIcon from '@lucide/svelte/icons/ellipsis';
 	import Button from './Button.svelte';
 	import Menu from './Menu.svelte';
 	import Popover from './Popover.svelte';
@@ -32,6 +33,12 @@
 >
 	Actions
 </Menu>
+<Menu
+	icon={EllipsisIcon}
+	aria-label="More"
+	items={[{ value: 'archive', label: 'Archive' }]}
+	onAction={(value) => (last = value)}
+/>
 <p>last {last}</p>
 
 <Tooltip text="Saves the draft"><Button>Save</Button></Tooltip>

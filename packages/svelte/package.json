@@ -1,6 +1,6 @@
 {
 	"name": "@miral-ui/svelte",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "Svelte 5 components, whole pages and a VS Code style workbench for dense business apps.",
 	"keywords": [
 		"svelte",
@@ -65,7 +65,7 @@
 	},
 	"scripts": {
 		"dev": "vite dev",
-		"build": "svelte-kit sync && svelte-package && publint",
+		"build": "svelte-kit sync && svelte-package && node scripts/check-types.mjs && publint",
 		"prepare": "svelte-kit sync || echo ''",
 		"prepack": "pnpm run build",
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",

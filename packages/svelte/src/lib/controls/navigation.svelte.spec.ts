@@ -70,6 +70,16 @@ describe('Menu', () => {
 		await expect.element(page.getByRole('menuitem', { name: 'Rename' })).not.toBeInTheDocument();
 		await expect.element(page.getByText('last none')).toBeVisible();
 	});
+
+	it('is an icon button when it has an icon: named, and drawn like one', async () => {
+		await render(NavHarness);
+		const more = page.getByRole('button', { name: 'More' });
+		await expect.element(more).toHaveAttribute('title', 'More');
+		await expect.element(more).toHaveClass('miral-iconbutton');
+		await more.click();
+		await page.getByRole('menuitem', { name: 'Archive' }).click();
+		await expect.element(page.getByText('last archive')).toBeVisible();
+	});
 });
 
 describe('Tooltip', () => {
