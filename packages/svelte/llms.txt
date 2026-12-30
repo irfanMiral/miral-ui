@@ -1,6 +1,6 @@
 # @miral-ui/svelte
 
-> Svelte 5 components, whole pages and a VS Code style workbench. This file is the whole API for building an app with it. Exact types: `dist/index.d.ts`.
+> Svelte 5 components, whole pages and a VS Code style workbench. This file is the whole API for building an app with it. Exact types: `dist/types/index.d.ts`.
 
 Setup: Tailwind 4 through `@tailwindcss/vite`, then `@import '@miral-ui/svelte/styles.css';` in the app's CSS. Import everything from `@miral-ui/svelte`. Icons: `@lucide/svelte/icons/<name>`.
 

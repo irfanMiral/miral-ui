@@ -374,7 +374,7 @@ describe('FileManager', () => {
 	it('lets the page hide the toolbar upload button and start uploads itself, keeping drop-to-upload', async () => {
 		const base = source();
 		const upload = vi.fn(base.upload);
-		const { component } = await render(FileManager, {
+		const rendered = await render(FileManager, {
 			source: { ...base, upload },
 			showUpload: false
 		});
@@ -391,7 +391,7 @@ describe('FileManager', () => {
 		dropFiles(document.querySelector('.miral-files-main')!, dropped);
 		await expect.poll(() => upload.mock.calls[0]?.[0].name).toBe('dropped.png');
 
-		const api = component as unknown as { upload: (files?: File[]) => void };
+		const api = rendered.component as unknown as { upload: (files?: File[]) => void };
 		api.upload([new File(['y'], 'head.png', { type: 'image/png' })]);
 		await expect.poll(() => upload.mock.calls[1]?.[0].name).toBe('head.png');
 		await expect.poll(() => document.body.textContent).toContain('head.png');
