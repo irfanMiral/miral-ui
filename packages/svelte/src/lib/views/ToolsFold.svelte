@@ -6,7 +6,7 @@
 
 	/** `buttons`: a page's own buttons, which are no filters. */
 	const { children, buttons = false }: { children: Snippet; buttons?: boolean } = $props();
-	const label = getPageLabels()?.[buttons ? 'more' : 'tools'] ?? '';
+	const label = $derived(getPageLabels()?.[buttons ? 'more' : 'tools'] ?? '');
 
 	let room = $state(0);
 	let row: HTMLElement | undefined = $state();
