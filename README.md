@@ -157,6 +157,7 @@ Or override the tokens in CSS: `--miral-accent-hue`, `--miral-accent-chroma`, `-
 | --- | --- |
 | `@miral-ui/svelte` | Components, pages, workbench |
 | `@miral-ui/svelte/terminal` | A command line over your records |
+| `@miral-ui/svelte/editor` | Rich text Markdown editor (`RichText`, optional ProseMirror / markdown-it peers) |
 | `@miral-ui/svelte/agent` | Lets an AI agent operate the page through the controls |
 | `@miral-ui/svelte/styles.css` | Tailwind, tokens and all styles |
 | `@miral-ui/svelte/messages/en.json`, `tr.json` | The words of the shell |

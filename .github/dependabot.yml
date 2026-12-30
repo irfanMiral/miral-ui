@@ -5,8 +5,13 @@ updates:
     schedule:
       interval: weekly
     groups:
+      ui-sdk:
+        patterns:
+          - '@ui-sdk/*'
       minor:
         update-types: [minor, patch]
+        exclude-patterns:
+          - '@ui-sdk/*'
   - package-ecosystem: github-actions
     directory: /
     schedule:

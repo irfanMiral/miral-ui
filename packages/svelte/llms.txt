@@ -126,6 +126,7 @@ A view component gets `ViewProps`: `params` (from the address), `query` (URLSear
 - `defineEntity` describes a record once; `filtersOf`, `formFieldsOf`, `toCsv` use it.
 - `formatDate`, `formatDateTime`, `formatTime`: in the person's time zone.
 - `@miral-ui/svelte/terminal`: `TerminalView`, a command line over the entities.
+- `@miral-ui/svelte/editor`: `RichText` (optional peer deps: `markdown-it` and `prosemirror-*`). Pass `editor={RichText}` to `FormView` for `richtext` fields.
 - Two route groups: `(app)` has the layout with `WorkbenchApp`, `(entry)` one with `EntryFrame` for signing in, a new password and the like. Send their forms with `fetch`, then `goto(next)`: no page load, and nobody downloads the workbench to type a password.
 - A session that ends while somebody works: show a `LockDialog` with a `bare` `EntryView` over the tabs and ask for the password again. What they typed stays.
 - `@miral-ui/svelte/agent`: `startAgent`, for an app that does not use `WorkbenchApp`.
