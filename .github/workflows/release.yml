@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   publish:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, miral-ui]
     timeout-minutes: 15
     environment: npm
     permissions:
