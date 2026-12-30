@@ -105,7 +105,7 @@
 
 <div class="miral-sections" data-dragging={dragging || undefined} bind:this={stack}>
 	{#each sections as section, index (section.id)}
-		{@const below = section.open ? nextOpen(index) : undefined}
+		{const below = $derived(section.open ? nextOpen(index) : undefined)}
 		<section
 			class="miral-section"
 			data-section={section.id}

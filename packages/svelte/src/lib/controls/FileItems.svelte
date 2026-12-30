@@ -120,7 +120,7 @@
 </script>
 
 {#snippet thumb(item: FileItem)}
-	{@const Icon = kindIcon[item.kind]}
+	{const Icon = $derived(kindIcon[item.kind])}
 	<span class="miral-file-thumb">
 		{#if item.kind === 'image'}
 			<img src={item.small ?? item.src} alt="" loading="lazy" draggable="false" />

@@ -125,7 +125,7 @@
 					{#each points as point, p (p)}
 						<div data-active={active === p || undefined} title={point}>
 							{#each series as one, i (one.id)}
-								{@const value = one.values[p] ?? 0}
+								{const value = $derived(one.values[p] ?? 0)}
 								<span
 									data-negative={value < 0 || undefined}
 									style:--colour={colour(i)}

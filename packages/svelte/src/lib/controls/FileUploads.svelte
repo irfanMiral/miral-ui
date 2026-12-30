@@ -15,7 +15,7 @@
 
 <ul class="miral-files-uploads" aria-label={labels.upload}>
 	{#each uploads as one (one.id)}
-		{@const percent = Math.round(one.done * 100)}
+		{const percent = $derived(Math.round(one.done * 100))}
 		<li>
 			{#if one.state === 'failed'}
 				<span role="alert" class="truncate text-danger">

@@ -209,8 +209,8 @@
 			>
 				<TabsList aria-label={labels.tabs} class="flex h-full w-max items-stretch border-b-0">
 					{#each own as tab (tab.id)}
-						{@const current = shown?.id === tab.id}
-						{@const dirty = manager.dirty.has(tab.id)}
+						{const current = $derived(shown?.id === tab.id)}
+						{const dirty = $derived(manager.dirty.has(tab.id))}
 						<Menu onAction={(action) => act(tab.id, String(action))}>
 							<MenuContextTrigger
 								role="none"

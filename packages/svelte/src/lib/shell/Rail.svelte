@@ -54,7 +54,7 @@
 		class="miral-chrome flex min-h-0 w-full [scrollbar-width:none] flex-col items-center overflow-y-auto max-md:flex-row max-md:overflow-hidden"
 	>
 		{#each shown as item (item.id)}
-			{@const current = item.id === active}
+			{const current = $derived(item.id === active)}
 			<button
 				type="button"
 				onclick={() => onselect(item.id)}

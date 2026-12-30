@@ -178,11 +178,11 @@
 	</div>
 	<div class="flex min-h-0 flex-1 flex-col" hidden={!!search}>
 		{#each trees as { module, nodes } (module.id)}
-			{@const sections = sectionsOf(module, nodes)}
+			{const sections = $derived(sectionsOf(module, nodes))}
 			<div class="flex min-h-0 flex-1 flex-col" hidden={area !== undefined && module.id !== area}>
 				<SectionStack {sections} onfold={setFold} resizeLabel={resize} {sizes} onsize={keepSizes}>
 					{#snippet body(key)}
-						{@const items = sections.find((one) => one.id === key)?.nodes ?? []}
+						{const items = $derived(sections.find((one) => one.id === key)?.nodes ?? [])}
 						<Tree
 							label={module.label}
 							{items}

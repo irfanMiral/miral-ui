@@ -44,7 +44,7 @@
 	{/snippet}
 	{#snippet end()}
 		{#if live}
-			{@const now = live()}
+			{const now = $derived(live())}
 			<span class="flex items-center gap-1" role="status" data-live={now.state}>
 				<span
 					class={[

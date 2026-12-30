@@ -192,9 +192,9 @@
 	{/if}
 
 	{#each alive as tab (tab.id)}
-		{@const resolved = resolve(tab.id, tab.url)}
-		{@const visible = shown.includes(tab.id)}
-		{@const current = tab.id === activeId}
+		{const resolved = $derived(resolve(tab.id, tab.url))}
+		{const visible = $derived(shown.includes(tab.id))}
+		{const current = $derived(tab.id === activeId)}
 		<div
 			class={['min-h-0 min-w-0 flex-col', visible ? 'flex' : 'hidden']}
 			inert={!visible}

@@ -84,8 +84,8 @@
 		</thead>
 		<tbody>
 			{#each rows as row (rowKey(row))}
-				{@const key = rowKey(row)}
-				{@const isOpen = opened.includes(key)}
+				{const key = $derived(rowKey(row))}
+				{const isOpen = $derived(opened.includes(key))}
 				<tr data-tone={rowTone?.(row)}>
 					{#if under}
 						<td data-toggle>
