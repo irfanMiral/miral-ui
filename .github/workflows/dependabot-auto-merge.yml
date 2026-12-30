@@ -3,15 +3,15 @@
 name: Dependabot auto-merge
 on:
   pull_request_target:
-permissions: {}
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: write
+  pull-requests: write
 jobs:
   auto-merge:
     runs-on: ubuntu-latest
-    if: github.actor == 'dependabot[bot]'
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
     timeout-minutes: 5
-    permissions:
-      contents: write
-      pull-requests: write
     steps:
       - name: Fetch Dependabot metadata
         id: metadata
@@ -19,9 +19,9 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
       - name: Enable auto-merge for patch and minor updates
-        if: |
+        if: >-
           (steps.metadata.outputs.update-type == 'version-update:semver-patch' ||
-           steps.metadata.outputs.update-type == 'version-update:semver-minor') &&
+          steps.metadata.outputs.update-type == 'version-update:semver-minor') &&
           steps.metadata.outputs.dependency-group != 'ui-sdk' &&
           !contains(steps.metadata.outputs.dependency-names, '@ui-sdk/')
         run: gh pr merge --auto --squash "$PR_URL"
