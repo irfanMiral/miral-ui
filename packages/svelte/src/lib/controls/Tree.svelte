@@ -201,8 +201,8 @@
 		{controller}
 	>
 		{#each rows as { item: { value: id }, level }, index (id)}
-			{@const node = places.get(id)?.item}
-			{@const showTools = !!actions && !drag.id && renaming !== id && tools.shows(index)}
+			{const node = $derived(places.get(id)?.item)}
+			{const showTools = $derived(!!actions && !drag.id && renaming !== id && tools.shows(index))}
 			{#if node}
 				{#snippet link({ props, children }: { props: object; children?: import('svelte').Snippet })}
 					<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- the app's own address -->

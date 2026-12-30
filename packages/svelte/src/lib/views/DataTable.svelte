@@ -485,9 +485,9 @@
 				{#if group}
 					<GroupLine {group} stop={index === tabStop} line={groupLine} />
 				{:else if row}
-					{@const ticked = selectable && checked.has(row.id)}
-					{@const open = selected === row.id}
-					{@const told = rowState?.(row)}
+					{const ticked = $derived(selectable && checked.has(row.id))}
+					{const open = $derived(selected === row.id)}
+					{const told = $derived(rowState?.(row))}
 					<div
 						role="row"
 						class="miral-row"
@@ -542,7 +542,7 @@
 
 {#if rowState}<RowNews {rows} state={rowState} name={rowName} />{/if}
 {#if drag.id}
-	{@const row = rows.find((one) => one.id === drag.id)}
+	{const row = $derived(rows.find((one) => one.id === drag.id))}
 	<DragGhost at={drag.pointer} refused={drag.target === undefined}>
 		{row && (rowName?.(row) ?? row.id)}
 	</DragGhost>

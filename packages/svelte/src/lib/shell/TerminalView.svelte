@@ -314,7 +314,7 @@
 		{#if suggestions.length}
 			<div class="miral-term-list" role="listbox" aria-label={labels.input}>
 				{#each suggestions as s, i (s.label)}
-					{@const Icon = icons[s.kind]}
+					{const Icon = $derived(icons[s.kind])}
 					<div
 						id="miral-term-opt-{i}"
 						role="option"

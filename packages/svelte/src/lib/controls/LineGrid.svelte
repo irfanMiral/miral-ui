@@ -410,7 +410,7 @@
 						{index + 1}
 					</span>
 					{#each columns as column, col (column.key)}
-						{@const fixed = column.fixed?.(row as never)}
+						{const fixed = $derived(column.fixed?.(row as never))}
 						<!-- The keys come from the input inside; the cell only listens as they bubble. -->
 						<!-- svelte-ignore a11y_interactive_supports_focus -->
 						<div
@@ -428,7 +428,7 @@
 									{fixed ?? column.value?.(row as never) ?? ''}
 								</span>
 							{:else if column.kind === 'action'}
-								{@const text = column.value?.(row as never) ?? ''}
+								{const text = $derived(column.value?.(row as never) ?? '')}
 								<button
 									type="button"
 									class="miral-grid-action"
@@ -457,7 +457,7 @@
 									}}
 								/>
 							{:else if column.kind === 'many'}
-								{@const groups = column.groups?.(row as never) ?? []}
+								{const groups = $derived(column.groups?.(row as never) ?? [])}
 								{#if groups.length}
 									<MultiSelect
 										{groups}
@@ -469,9 +469,10 @@
 									/>
 								{/if}
 							{:else if column.kind === 'lookup' && column.source}
-								{@const source =
-									typeof column.source === 'function' ? column.source(row as never) : column.source}
-								{@const tail = column.tail?.(row as never)}
+								{const source = $derived(
+									typeof column.source === 'function' ? column.source(row as never) : column.source
+								)}
+								{const tail = $derived(column.tail?.(row as never))}
 								{#if source}
 									<Lookup
 										{source}
@@ -536,7 +537,7 @@
 						</div>
 					{/each}
 					{#if actions}
-						{@const entries = menu(row, index)}
+						{const entries = $derived(menu(row, index))}
 						<div role="cell" class="miral-grid-end">
 							{#if entries.length > 0}
 								<Menu onAction={(id: string) => choose(entries.find((one) => one.id === id))}>

@@ -69,8 +69,8 @@
 </script>
 
 {#snippet head(col: Column<T>)}
-	{@const rank = sort.findIndex(({ id }) => id === col.id)}
-	{@const dir = sort[rank]?.dir}
+	{const rank = $derived(sort.findIndex(({ id }) => id === col.id))}
+	{const dir = $derived(sort[rank]?.dir)}
 	<div
 		role="columnheader"
 		id="{heads}{col.id}"

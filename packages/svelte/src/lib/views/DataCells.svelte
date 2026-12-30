@@ -31,16 +31,16 @@
 </script>
 
 {#each columns as col (col.id)}
-	{@const how = editing && col.edit}
-	{@const value = how?.value(row)}
+	{const how = $derived(editing && col.edit)}
+	{const value = $derived(how?.value(row))}
 	{#if !editing || !how || value === undefined}
 		<div role="gridcell" data-align={col.align} data-label={col.header}>
 			{@render col.cell(row)}
 		</div>
 	{:else}
-		{@const active = at?.column === col.id}
-		{@const open = editing.isOpen(col)}
-		{@const leaves = (step: CellStep) => open && step === 'next' && !editing.after(step)}
+		{const active = $derived(at?.column === col.id)}
+		{const open = $derived(editing.isOpen(col))}
+		{const leaves = $derived((step: CellStep) => open && step === 'next' && !editing.after(step))}
 		<div
 			role="gridcell"
 			data-align={col.align}

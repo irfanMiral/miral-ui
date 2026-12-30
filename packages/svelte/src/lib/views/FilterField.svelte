@@ -81,8 +81,8 @@
 				{/each}
 			</div>
 		{:else}
-			{@const items = filter.items.filter((item) => item.value !== '')}
-			{@const any = filter.items.find((item) => item.value === '')?.label ?? labels.any}
+			{const items = $derived(filter.items.filter((item) => item.value !== ''))}
+			{const any = $derived(filter.items.find((item) => item.value === '')?.label ?? labels.any)}
 			{#if items.length > LONG}
 				<Combobox
 					{items}

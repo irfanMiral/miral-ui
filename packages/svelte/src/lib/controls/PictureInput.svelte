@@ -185,7 +185,7 @@
 			/>
 		</div>
 	{:else if plain}
-		{@const w = plain.labels}
+		{const w = $derived(plain.labels)}
 		<div class="flex flex-col gap-3" role="presentation" {...dropping}>
 			<div class="flex gap-2">
 				<Input

@@ -41,7 +41,7 @@
 	{#if found}
 		<span class={tones[found.tone]}>{found.text}</span>
 		{#if found.suggestion}
-			{@const { value, label } = found.suggestion}
+			{const { value, label } = $derived(found.suggestion)}
 			<Button type="button" data-variant="outline" onclick={() => ontake(value)}>{label}</Button>
 		{/if}
 	{/if}

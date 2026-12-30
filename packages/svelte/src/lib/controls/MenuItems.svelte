@@ -55,7 +55,9 @@
 	{:else}
 		<MenuSub>
 			<MenuSubTrigger>
-				{#if node.specs[0].icon}{@const Icon = node.specs[0].icon}<Icon aria-hidden="true" />
+				{#if node.specs[0].icon}{const Icon = $derived(node.specs[0].icon)}<Icon
+						aria-hidden="true"
+					/>
 				{:else if spaced}<span class="size-4 shrink-0" aria-hidden="true"></span>{/if}
 				{node.submenu}
 				<ChevronRightIcon class="ms-auto rtl:-scale-x-100" aria-hidden="true" />

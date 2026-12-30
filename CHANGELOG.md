@@ -4,6 +4,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-30
+
+- **Breaking:** Moved `RichText` to `@miral-ui/svelte/editor` with optional `markdown-it` and `prosemirror-*` peer dependencies. Pass `editor={RichText}` to `FormView` for `richtext` fields; without it, `richtext` fields fall back to `Textarea`.
+- **Breaking:** Raised `svelte` peer dependency to `^5.56.0` and migrated all `{@const}` tags to Svelte 5 `$derived` declaration tags.
+- Replaced `@tailwindcss/forms` with native form-control reset CSS in `styles.css`.
+- Updated `@ui-sdk/core` and `@ui-sdk/svelte` to `0.1.0-beta.26`, `@fontsource-variable/inter` to `^6.0.1`, `@lucide/svelte` to `^1.96.0`, and dev dependencies.
+- Enforced `--fail-on-warnings` in `svelte-check`, grouped `@ui-sdk/*` in Dependabot, and added auto-merge for patch and minor Dependabot updates.
+
 ## [0.2.4] - 2026-12-30
 
 - Publishes the 0.2.2 changes to npm after fixing Node setup order in the release workflow.

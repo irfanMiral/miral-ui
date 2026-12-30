@@ -37,8 +37,8 @@
 						onCheckedChange={() => columns.toggle(id)}
 					/>
 					{#if words}
-						{@const up = columns.step(id, 'before', columns.all)}
-						{@const down = columns.step(id, 'after', columns.all)}
+						{const up = $derived(columns.step(id, 'before', columns.all))}
+						{const down = $derived(columns.step(id, 'after', columns.all))}
 						<IconButton
 							size="xs"
 							icon={ArrowUpIcon}
