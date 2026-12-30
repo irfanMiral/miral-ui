@@ -35,28 +35,28 @@
 		"!dist/**/*.spec.*",
 		"!dist/**/*Harness.*"
 	],
-	"svelte": "./dist/index.js",
-	"types": "./dist/index.d.ts",
+	"svelte": "./dist/src/index.js",
+	"types": "./dist/types/index.d.ts",
 	"exports": {
 		".": {
-			"types": "./dist/index.d.ts",
-			"svelte": "./dist/index.js"
+			"types": "./dist/types/index.d.ts",
+			"svelte": "./dist/src/index.js"
 		},
 		"./terminal": {
-			"types": "./dist/terminal.d.ts",
-			"svelte": "./dist/terminal.js"
+			"types": "./dist/types/terminal.d.ts",
+			"svelte": "./dist/src/terminal.js"
 		},
 		"./editor": {
-			"types": "./dist/editor.d.ts",
-			"svelte": "./dist/editor.js"
+			"types": "./dist/types/editor.d.ts",
+			"svelte": "./dist/src/editor.js"
 		},
 		"./agent": {
-			"types": "./dist/agent.d.ts",
-			"default": "./dist/agent.js"
+			"types": "./dist/types/agent.d.ts",
+			"default": "./dist/src/agent.js"
 		},
-		"./styles.css": "./dist/styles/styles.css",
-		"./theme.css": "./dist/styles/theme.css",
-		"./ui.css": "./dist/styles/ui.css",
+		"./styles.css": "./dist/src/styles/styles.css",
+		"./theme.css": "./dist/src/styles/theme.css",
+		"./ui.css": "./dist/src/styles/ui.css",
 		"./messages/*.json": "./messages/*.json",
 		"./package.json": "./package.json"
 	},
@@ -133,9 +133,9 @@
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
-		"@sveltejs/adapter-auto": "^8.0.1",
+		"@sveltejs/adapter-auto": "^10.0.0",
 		"@sveltejs/kit": "^3.7.0",
-		"@sveltejs/package": "^3.0.2",
+		"@sveltejs/package": "^4.0.1",
 		"@sveltejs/vite-plugin-svelte": "^7.3.1",
 		"@tailwindcss/vite": "^4.3.5",
 		"@types/markdown-it": "^14.2.0",
