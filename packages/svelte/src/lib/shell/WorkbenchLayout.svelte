@@ -190,14 +190,10 @@
 		MOBILE_QUERY,
 		untrack(() => saved.phone)
 	);
-	// A phone works by touch: the saved desktop density is ignored while the phone layout is on.
+	// A phone works by touch: the saved density stays, the page draws with touch density.
 	$effect(() => {
-		const mobile = phone.current;
-		void appearance.density;
-		untrack(() => {
-			appearance.read();
-			if (mobile) document.documentElement.dataset.density = 'touch';
-		});
+		void phone.current;
+		untrack(() => appearance.read());
 	});
 
 	$effect(() => workbench.preloader.whenIdle());

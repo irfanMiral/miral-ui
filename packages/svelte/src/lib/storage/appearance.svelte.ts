@@ -5,6 +5,7 @@ import {
 	asTheme,
 	DENSITY,
 	FONT,
+	PHONE_QUERY,
 	readPreference,
 	savePreference,
 	TEXT_SIZE,
@@ -58,7 +59,10 @@ export const appearance = {
 		font = asFont(readPreference(FONT, document.cookie));
 		textSize = asTextSize(readPreference(TEXT_SIZE, document.cookie));
 		dataset.theme = theme;
-		dataset.density = density;
+		// A phone works by touch: its density is touch while the phone layout is on, and the saved
+		// choice stays as it is (in the cookie, the account and `appearance.density`).
+		const phone = typeof window !== 'undefined' && window.matchMedia(PHONE_QUERY).matches;
+		dataset.density = phone ? 'touch' : density;
 		dataset.font = font;
 		dataset.textSize = textSize;
 	}

@@ -4,7 +4,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
-- Mobile: the phone layout ignores the saved desktop density and uses touch; tapping a page closes the sidebar drawer; the top bar shows the app's logo and the right panel's switch.
+## [0.2.2] - 2026-12-30
+
+- Mobile: the phone layout shows touch density while the saved density stays as it is; tapping a page closes the sidebar drawer; the top bar shows the app's logo and the right panel's switch.
 - Touch density gives controls, icon buttons, menu entries, tree rows and rail entries a full 44px target with larger icons and text.
 - Save and Cancel in the tab header close the tab; a new Apply button saves and keeps it open.
 - `logo` snippet on `WorkbenchApp` (shown in the title bar and phone top bar).

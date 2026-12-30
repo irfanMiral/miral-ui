@@ -1,10 +1,11 @@
 import { getContext, setContext } from 'svelte';
 import { MediaQuery } from 'svelte/reactivity';
+import { PHONE_QUERY } from '../storage/preferences';
 
 const KEY = Symbol('miral.shell');
 
 /** Phones and small tablets get the drawer and bottom bar layout. */
-export const MOBILE_QUERY = '(max-width: 767px)';
+export const MOBILE_QUERY = PHONE_QUERY;
 
 /**
  * What the parts of the shell share: which layout is showing and whether the sidebar drawer or

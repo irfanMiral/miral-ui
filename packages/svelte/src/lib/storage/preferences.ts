@@ -8,6 +8,8 @@ import { cookieValue, keepCookie, owned, personIn } from './person';
 export const THEME = 'miral-mode';
 export const DENSITY = 'miral-density';
 export const LANGUAGE = 'miral-language';
+/** The width below which the layout is the phone's: touch density always applies there. */
+export const PHONE_QUERY = '(max-width: 767px)';
 export const FONT = 'miral-font';
 export const TEXT_SIZE = 'miral-text-size';
 
