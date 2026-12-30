@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { Badge, DefList, FormView, RecordView, toast, type ViewProps } from '../lib';
+	import { RichText } from '../lib/editor';
 	import { businesses } from './people';
 
 	const { params, tabId }: ViewProps = $props();
@@ -11,6 +12,7 @@
 {#snippet details()}
 	<FormView
 		{tabId}
+		editor={RichText}
 		errorText={() => 'Could not save'}
 		initial={{
 			name: shown?.name ?? '',

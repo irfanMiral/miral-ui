@@ -7,7 +7,7 @@
 	import MultiSelect from '../controls/MultiSelect.svelte';
 	import type { LookupSource } from '../controls/lookup-types';
 	import PictureInput from '../controls/PictureInput.svelte';
-	import RichText from '../controls/RichText.svelte';
+	import type { RichTextEditor } from '../controls/rich-text-types';
 	import DatePicker from '../controls/DatePicker.svelte';
 	import type { CalendarLabels } from '../controls/date-types';
 	import FieldCheck from './FieldCheck.svelte';
@@ -22,6 +22,7 @@
 		values: Record<string, string>;
 		source?: LookupSource;
 		richText: FormLabels['richText'];
+		editor?: RichTextEditor;
 		calendar?: CalendarLabels;
 		/** Somebody else saved this field while the person had typed in it. */
 		elsewhere?: {
@@ -38,6 +39,7 @@
 		values,
 		source,
 		richText,
+		editor: Editor,
 		calendar,
 		elsewhere
 	}: Props = $props();
@@ -78,8 +80,8 @@
 		<DatePicker bind:value labels={calendar} required={field.required} aria-label={field.label} />
 	{:else if field.type === 'color'}
 		<ColorInput bind:value pickLabel={field.label} placeholder={field.placeholder} />
-	{:else if field.type === 'richtext' && richText}
-		<RichText bind:value label={field.label} tools={richText} />
+	{:else if field.type === 'richtext' && richText && Editor}
+		<Editor bind:value label={field.label} tools={richText} />
 	{:else}
 		<Textarea bind:value required={field.required} rows={4} />
 	{/if}

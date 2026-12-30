@@ -9,6 +9,7 @@
 	import FormFieldBox from './FormFieldBox.svelte';
 	import TabHeader from './TabHeader.svelte';
 	import { pageTitle } from './page-head';
+	import type { RichTextEditor } from '../controls/rich-text-types';
 	import type { FormField, FormLabels } from './types';
 
 	interface Props {
@@ -62,6 +63,8 @@
 		extraDirty?: boolean;
 		/** Takes the changes of the extra content back, when the person gives up theirs. */
 		ondiscard?: () => void;
+		/** Optional rich text editor from `@miral-ui/svelte/editor` for `richtext` fields. */
+		editor?: RichTextEditor;
 	}
 
 	const {
@@ -87,7 +90,8 @@
 		sideExtra,
 		sideHead,
 		extraDirty = false,
-		ondiscard
+		ondiscard,
+		editor
 	}: Props = $props();
 
 	/** More fields than this need the whole width. */
@@ -317,6 +321,7 @@
 			{values}
 			source={typeof field.source === 'function' ? field.source(values) : field.source}
 			richText={labels.richText}
+			{editor}
 			calendar={labels.calendar}
 			elsewhere={labels.elsewhere && elsewhere.includes(field)
 				? {
