@@ -1,6 +1,6 @@
 {
 	"name": "@miral-ui/svelte",
-	"version": "0.2.4",
+	"version": "0.3.0",
 	"description": "Svelte 5 components, whole pages and a VS Code style workbench for dense business apps.",
 	"keywords": [
 		"svelte",
@@ -72,7 +72,7 @@
 		"build": "svelte-kit sync && svelte-package && node scripts/check-types.mjs && publint",
 		"prepare": "svelte-kit sync || echo ''",
 		"prepack": "pnpm run build",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
 		"lint": "prettier --check . && eslint . && node scripts/check-styles.mjs && node scripts/check-rules.mjs",
 		"format": "prettier --write .",
 		"test": "vitest --run",
@@ -89,7 +89,7 @@
 		"prosemirror-schema-list": "^1.6.0",
 		"prosemirror-state": "^1.4.0",
 		"prosemirror-view": "^1.45.0",
-		"svelte": "^5.0.0",
+		"svelte": "^5.56.0",
 		"tailwindcss": "^4.0.0"
 	},
 	"peerDependenciesMeta": {
