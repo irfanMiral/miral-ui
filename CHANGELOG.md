@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-30
+
+- Publishes the 0.2.2 changes to npm after fixing Node setup order in the release workflow.
+
 ## [0.2.3] - 2026-12-30
 
 - Publishes the 0.2.2 changes to npm using the updated release workflow.
