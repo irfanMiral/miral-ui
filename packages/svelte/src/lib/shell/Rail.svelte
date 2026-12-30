@@ -39,13 +39,13 @@
 	});
 	const rest = $derived(items.filter((item) => !shown.includes(item)));
 	const entry =
-		'relative flex h-10 w-full shrink-0 md:mx-auto md:w-10 flex-col items-center justify-center gap-0.5 rounded-md border-0 p-0 text-2xs leading-tight font-normal no-underline hover:text-foreground max-md:h-14 max-md:w-auto max-md:min-w-0 max-md:flex-1 max-md:px-0.5';
+		'relative flex h-11 w-full shrink-0 md:mx-auto md:w-11 flex-col items-center justify-center gap-0.5 rounded-md border-0 p-0 text-2xs leading-tight font-normal no-underline hover:text-foreground max-md:h-16 max-md:w-auto max-md:min-w-0 max-md:flex-1 max-md:px-1';
 </script>
 
 <!-- The activity bar: icons only on desktop, names in the tooltip. Below 768px the same buttons
      become a bottom bar with their names; the modules there is no room for are behind "more". -->
 <div
-	class="flex h-full flex-col items-center pb-1 max-md:h-14 max-md:flex-row max-md:gap-0 max-md:py-0"
+	class="flex h-full flex-col items-center pb-1 max-md:h-16 max-md:flex-row max-md:gap-0 max-md:py-0"
 >
 	<div class="max-md:hidden">{@render top?.()}</div>
 	<nav
@@ -68,13 +68,13 @@
 						: 'bg-transparent text-muted-foreground'
 				]}
 			>
-				<item.icon class="size-[22px] stroke-[1.5]" aria-hidden="true" />
-				<span class="hidden max-w-full truncate max-md:block">
+				<item.icon class="size-6 stroke-[1.5] max-md:size-[26px]" aria-hidden="true" />
+				<span class="hidden max-w-full truncate text-xs max-md:block">
 					{item.label}
 				</span>
 				{#if typeof item.badge === 'function' ? item.badge() : item.badge}
 					<span
-						class="absolute top-1.5 right-1.5 min-w-4 rounded-full bg-primary px-1 text-center text-2xs font-medium text-primary-foreground"
+						class="absolute top-1.5 right-1.5 min-w-4 rounded-full bg-primary px-1 text-center text-2xs text-primary-foreground"
 					>
 						{typeof item.badge === 'function' ? item.badge() : item.badge}
 					</span>
@@ -84,7 +84,7 @@
 		{#if folded}
 			<Menu onAction={(id: string) => onselect(id)}>
 				<MenuTrigger aria-label={more} class={[entry, 'bg-transparent text-muted-foreground']}>
-					<EllipsisIcon class="size-[22px] stroke-[1.5]" aria-hidden="true" />
+					<EllipsisIcon class="size-6 stroke-[1.5] max-md:size-[26px]" aria-hidden="true" />
 					<span class="max-w-full truncate">{more}</span>
 				</MenuTrigger>
 				<MenuContent side="top" align="end" class="min-w-44">

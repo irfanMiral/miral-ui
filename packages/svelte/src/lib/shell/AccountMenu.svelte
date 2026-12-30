@@ -33,7 +33,7 @@
 	</MenuTrigger>
 	<MenuContent side="right" align="end" class="min-w-56">
 		<div class="px-3 py-2">
-			<p class="truncate font-medium">{name}</p>
+			<p class="truncate">{name}</p>
 			<p class="truncate text-muted-foreground">{email}</p>
 		</div>
 		<MenuSeparator />

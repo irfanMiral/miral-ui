@@ -1,8 +1,10 @@
 import LanguagesIcon from '@lucide/svelte/icons/languages';
 import Rows3Icon from '@lucide/svelte/icons/rows-3';
+import TypeIcon from '@lucide/svelte/icons/type';
+import ALargeSmallIcon from '@lucide/svelte/icons/a-large-small';
 import SunMoonIcon from '@lucide/svelte/icons/sun-moon';
 import { appearance } from '../storage/appearance.svelte';
-import type { Density, ThemeChoice } from '../storage/preferences';
+import type { Density, FontChoice, TextSize, ThemeChoice } from '../storage/preferences';
 import type { AppLanguage, LookMessages } from './app-types';
 import type { MenuAction } from './types';
 
@@ -36,6 +38,34 @@ export const densityAction = (m: LookMessages): MenuAction => ({
 		{ value: 'touch', label: m.density_touch() }
 	],
 	choose: (choice) => (appearance.density = choice as Density)
+});
+
+export const fontAction = (m: LookMessages): MenuAction => ({
+	id: 'font',
+	label: m.font(),
+	icon: TypeIcon,
+	value: appearance.font,
+	choices: [
+		{ value: 'default', label: m.font_default() },
+		{ value: 'inter', label: m.font_inter() },
+		{ value: 'system', label: m.font_system() },
+		{ value: 'serif', label: m.font_serif() }
+	],
+	choose: (choice) => (appearance.font = choice as FontChoice)
+});
+
+export const textSizeAction = (m: LookMessages): MenuAction => ({
+	id: 'textSize',
+	label: m.text_size(),
+	icon: ALargeSmallIcon,
+	value: appearance.textSize,
+	choices: [
+		{ value: 'small', label: m.text_size_small() },
+		{ value: 'default', label: m.text_size_default() },
+		{ value: 'large', label: m.text_size_large() },
+		{ value: 'xlarge', label: m.text_size_xlarge() }
+	],
+	choose: (choice) => (appearance.textSize = choice as TextSize)
 });
 
 export const languageAction = (m: LookMessages, language: AppLanguage): MenuAction => ({

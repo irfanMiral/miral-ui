@@ -348,6 +348,8 @@ export interface FormLabels {
 	saving: string;
 	saved: string;
 	cancel: string;
+	/** A second save that keeps the tab open, beside Save that closes it. Without it the bar has one save. */
+	apply?: string;
 	/** Beside Save in the shell's bar while there are unsaved changes. */
 	unsaved?: string;
 	/** The "no" of the question asked before changes are thrown away. Without it Discard asks nothing. */

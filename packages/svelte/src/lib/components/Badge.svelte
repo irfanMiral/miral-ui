@@ -22,7 +22,7 @@
 
 <span
 	class={[
-		'inline-flex items-center rounded-full px-[calc(var(--miral-space,0.25rem)*2.5)] py-[calc(var(--miral-space,0.25rem)*0.5)] text-[length:calc(var(--miral-font-size,0.875rem)-0.125rem)] font-medium whitespace-nowrap',
+		'inline-flex items-center rounded-full px-[calc(var(--miral-space,0.25rem)*2.5)] py-[calc(var(--miral-space,0.25rem)*0.5)] text-[length:calc(var(--miral-font-size,0.875rem)-0.125rem)]  whitespace-nowrap',
 		tones[tone],
 		className
 	]}

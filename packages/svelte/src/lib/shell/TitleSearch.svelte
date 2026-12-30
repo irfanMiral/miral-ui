@@ -24,7 +24,7 @@
 		<SearchIcon class="size-3.5 shrink-0" aria-hidden="true" />
 		<span class="truncate">
 			{#if palette.scope}
-				<span class="font-medium text-foreground">{palette.scope.label}</span>
+				<span class="text-foreground">{palette.scope.label}</span>
 				{#if palette.scope.value}<span> · {palette.scope.value}</span>{/if}
 			{:else}
 				{workbench.tabs.active?.title || labels.appName}

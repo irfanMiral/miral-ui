@@ -10,7 +10,7 @@
 	} from '@ui-sdk/svelte/alert-dialog';
 	import { Button } from '@ui-sdk/svelte/button';
 	import { Menu, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/svelte/menu';
-	import type { Snippet } from 'svelte';
+	import { tick, type Snippet } from 'svelte';
 	import IconButton from '../components/IconButton.svelte';
 	import { getViewHost } from '../kernel/view-host';
 	import { getWorkbench } from '../kernel/workbench.svelte';
@@ -107,15 +107,37 @@
 		void action?.run();
 	}
 
+	/** Cancel throws the changes away and closes the tab, like a dialog's Cancel. */
+	async function cancelNow() {
+		bar?.cancel();
+		await tick();
+		if (host) void workbench.close(host.tabId);
+	}
+
 	/** One question before changes are thrown away, when the page has the words for it. */
 	function discarding() {
 		if (!bar) return;
-		const run = bar.cancel;
-		if (!bar.keepLabel) return run();
-		asking = { id: 'discard', label: bar.cancelLabel, confirm: bar.unsavedLabel ?? '', run };
+		if (!bar.keepLabel) return void cancelNow();
+		asking = {
+			id: 'discard',
+			label: bar.cancelLabel,
+			confirm: bar.unsavedLabel ?? '',
+			run: () => void cancelNow()
+		};
 	}
 
+	/** Save is the dialog's OK: it saves and closes the tab. */
 	async function saving() {
+		const failed = await bar?.save();
+		if (failed) workbench.panel.notify('error', failed);
+		else {
+			await tick();
+			if (host) void workbench.close(host.tabId);
+		}
+	}
+
+	/** Apply saves and keeps the tab open, so the person can go on editing. */
+	async function applying() {
 		const failed = await bar?.save();
 		if (failed) workbench.panel.notify('error', failed);
 	}
@@ -203,10 +225,11 @@
 			{#each inBar as action (action.id)}
 				{@render button(action, !!action.primary && !bar)}
 			{/each}
-			{#if inMenu.length > 0 || discard || (compact && bar?.alternative)}
+			{#if inMenu.length > 0 || discard || (compact && (bar?.alternative || (bar?.applyLabel && bar.dirty)))}
 				<Menu
 					onAction={(id) => {
 						if (id === 'discard') discarding();
+						else if (id === 'apply') void applying();
 						else if (id === 'alternative') void alternative();
 						else {
 							const action = inMenu.find((one) => one.id === id);
@@ -218,6 +241,9 @@
 						<EllipsisIcon aria-hidden="true" />
 					</MenuTrigger>
 					<MenuContent>
+						{#if compact && bar?.applyLabel && bar.dirty}
+							<MenuItem value="apply" disabled={bar.saving}>{bar.applyLabel}</MenuItem>
+						{/if}
 						{#if compact && bar?.alternative}
 							<MenuItem value="alternative" disabled={!bar.dirty || bar.saving}>
 								{bar.alternative.label}
@@ -251,6 +277,16 @@
 						onclick={alternative}
 					>
 						{bar.alternative.label}
+					</Button>
+				{/if}
+				{#if bar.applyLabel && !compact}
+					<Button
+						type="button"
+						data-variant="outline"
+						disabled={!bar.dirty || bar.saving}
+						onclick={applying}
+					>
+						{bar.applyLabel}
 					</Button>
 				{/if}
 				<Button

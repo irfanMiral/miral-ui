@@ -25,7 +25,10 @@
 
 	/* Density: one unit scales control height (8 units), rows, padding and gaps. See data-density. */
 	--miral-space: 0.25rem;
-	--miral-font-size: 0.8125rem;
+	--miral-size-base: 0.8125rem;
+	/* Text size preference multiplies the working size without changing the layout unit. */
+	--miral-text-scale: 1;
+	--miral-font-size: calc(var(--miral-size-base) * var(--miral-text-scale));
 
 	/* Never white or black: in the light every ground carries a little of the palette's hue, and the
 	   dark is a middle one. The steps are far enough apart to see. theme.spec.ts checks both. */
@@ -136,11 +139,32 @@
  */
 :root[data-density='comfortable'] {
 	--miral-space: 0.28125rem;
-	--miral-font-size: 0.9375rem;
+	--miral-size-base: 0.9375rem;
 }
 :root[data-density='touch'] {
 	--miral-space: 0.34375rem;
-	--miral-font-size: 1rem;
+	--miral-size-base: 1rem;
+}
+
+/* A person's own fonts and text size, on <html>: they override the app's defaults, never the other way. */
+:root[data-font='inter'] {
+	--miral-font-sans:
+		'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+:root[data-font='system'] {
+	--miral-font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+:root[data-font='serif'] {
+	--miral-font-sans: ui-serif, Georgia, Cambria, 'Times New Roman', serif;
+}
+:root[data-text-size='small'] {
+	--miral-text-scale: 0.92;
+}
+:root[data-text-size='large'] {
+	--miral-text-scale: 1.15;
+}
+:root[data-text-size='xlarge'] {
+	--miral-text-scale: 1.3;
 }
 
 /* Identities. Set data-palette on <html>; each is only the knobs. */

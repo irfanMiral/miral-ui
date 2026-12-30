@@ -30,7 +30,7 @@
 
 <StatusBar label={labels.status}>
 	{#snippet start()}
-		<span class="flex items-center font-medium text-foreground">{labels.appName}</span>
+		<span class="flex items-center text-foreground">{labels.appName}</span>
 		<button
 			type="button"
 			class={button}

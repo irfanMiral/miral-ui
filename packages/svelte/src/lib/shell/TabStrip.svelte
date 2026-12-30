@@ -1,6 +1,13 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { ChevronDownIcon, CircleIcon, PinIcon, PlusIcon, XIcon } from '@lucide/svelte';
+	import {
+		ChevronDownIcon,
+		CircleIcon,
+		PanelRightIcon,
+		PinIcon,
+		PlusIcon,
+		XIcon
+	} from '@lucide/svelte';
 	import {
 		Menu,
 		MenuContent,
@@ -30,9 +37,13 @@
 		group?: Group;
 		/** Called when closing left no tab open. */
 		onempty?: () => void;
+		/** The app's mark, shown in the phone's top bar. */
+		logo?: Snippet;
+		/** The right panel's switch in the phone's top bar, when the window has one. */
+		dock?: { open: boolean; count: number; label: string; toggle: () => void };
 	}
 
-	const { manager, labels, go, lead, onnew, group = 0, onempty }: Props = $props();
+	const { manager, labels, go, lead, onnew, group = 0, onempty, logo, dock }: Props = $props();
 	const shell = getShell();
 	const own = $derived(manager.inGroup(group));
 	const shown = $derived(manager.shownIn(group));
@@ -144,19 +155,37 @@
 </script>
 
 {#if shell?.mobile}
-	<div class="flex h-12 shrink-0 items-center gap-1 border-b border-border px-2">
+	<div class="flex h-14 shrink-0 items-center gap-1 border-b border-border px-2">
+		{#if logo}<span class="flex shrink-0 items-center">{@render logo()}</span>{/if}
 		{@render lead?.()}
-		<p class="min-w-0 flex-1 truncate px-1 text-md font-semibold">
+		<p class="min-w-0 flex-1 truncate px-1 text-md">
 			{manager.active?.title || labels.untitled}
 		</p>
 		<button
 			type="button"
-			class="flex h-8 min-w-8 items-center justify-center rounded-md border border-border bg-transparent px-2 text-xs font-medium"
+			class="relative flex h-11 min-w-11 items-center justify-center rounded-md border border-border bg-transparent px-2 text-xs font-normal"
 			aria-label={labels.tabs}
 			onclick={() => (shell.switcherOpen = true)}
 		>
 			{manager.tabs.length}
 		</button>
+		{#if dock}
+			<span class="relative flex shrink-0">
+				<IconButton
+					icon={PanelRightIcon}
+					label={dock.label}
+					pressed={dock.open}
+					onclick={dock.toggle}
+				/>
+				{#if dock.count > 0}
+					<span
+						class="pointer-events-none absolute -top-1 -right-1 min-w-4 rounded-full bg-primary px-1 text-center text-2xs font-normal text-primary-foreground"
+					>
+						{dock.count}
+					</span>
+				{/if}
+			</span>
+		{/if}
 		<IconButton icon={PlusIcon} label={labels.newTab} onclick={onnew} />
 	</div>
 	<TabSwitcher {manager} {labels} bind:open={shell.switcherOpen} {go} {onnew} {onempty} />

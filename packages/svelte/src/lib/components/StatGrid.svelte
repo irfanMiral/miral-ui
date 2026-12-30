@@ -39,7 +39,7 @@
 				{#if stat.icon}<stat.icon class="size-4 shrink-0" aria-hidden="true" />{/if}
 				<span class="truncate">{stat.label}</span>
 			</dt>
-			<dd class="m-0 truncate text-xl font-semibold">
+			<dd class="m-0 truncate text-xl">
 				{#if stat.href}
 					<a href={stat.href} class="no-underline after:absolute after:inset-0">{stat.value}</a>
 				{:else}
@@ -49,7 +49,7 @@
 			{#if stat.hint || stat.change}
 				<dd class="m-0 text-xs text-muted-foreground">
 					{#if stat.change}
-						<span class={['font-semibold', stat.change.tone && tones[stat.change.tone]]}>
+						<span class={[stat.change.tone && tones[stat.change.tone]]}>
 							{stat.change.text}
 						</span>
 					{/if}

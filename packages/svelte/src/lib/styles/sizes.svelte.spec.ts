@@ -40,3 +40,15 @@ it('gives every control in a form one height', () => {
 	expect(new Set(found).size).toBe(1);
 	expect(found[0]).toBeGreaterThan(small);
 });
+
+it('gives touch controls and icon buttons the same 44px target', async () => {
+	const root = document.documentElement;
+	root.dataset.density = 'touch';
+	try {
+		const { found, small } = heights('<div class="miral-toolbar">*</div>');
+		expect(found).toEqual(found.map(() => 44));
+		expect(small).toBe(44);
+	} finally {
+		delete root.dataset.density;
+	}
+});

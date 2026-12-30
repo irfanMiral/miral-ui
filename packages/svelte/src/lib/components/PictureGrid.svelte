@@ -43,7 +43,7 @@
 		<span
 			role="img"
 			aria-label={item.alt}
-			class="flex size-16 items-center justify-center rounded-full bg-surface text-base font-medium text-muted-foreground"
+			class="flex size-16 items-center justify-center rounded-full bg-surface text-base text-muted-foreground"
 		>
 			<span aria-hidden="true">{letters(item.alt)}</span>
 		</span>
@@ -60,7 +60,7 @@
 	{/if}
 	{#if item.badge}
 		<span
-			class="absolute start-1 top-1 rounded-[max(0px,calc(var(--miral-radius)-var(--miral-space)))] bg-surface px-1.5 py-0.5 text-xs font-medium"
+			class="absolute start-1 top-1 rounded-[max(0px,calc(var(--miral-radius)-var(--miral-space)))] bg-surface px-1.5 py-0.5 text-xs"
 		>
 			{item.badge}
 		</span>

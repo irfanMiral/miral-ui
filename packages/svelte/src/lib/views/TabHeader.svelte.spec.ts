@@ -56,6 +56,15 @@ describe('TabHeader', () => {
 		await vi.waitFor(() => expect(saved).toHaveBeenCalledWith('Alpha'));
 	});
 
+	it('saves without closing with Apply', async () => {
+		const saved = vi.fn();
+		await render(HeaderHarness, { onsave: saved });
+		await page.getByRole('textbox', { name: 'Alpha field' }).fill('a');
+		await page.getByRole('button', { name: 'Apply' }).click();
+		await vi.waitFor(() => expect(saved).toHaveBeenCalledWith('Alpha'));
+		await expect.element(page.getByRole('textbox', { name: 'Alpha field' })).toHaveValue('a');
+	});
+
 	it('asks once before Discard throws changes away', async () => {
 		await render(HeaderHarness, {});
 		await page.getByRole('textbox', { name: 'Alpha field' }).fill('a');

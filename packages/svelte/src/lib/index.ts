@@ -4,9 +4,14 @@
 export { brandStyle, normalizeHex, type Brand } from './theme/brand';
 export {
 	DENSITY,
+	FONT,
 	LANGUAGE,
+	TEXT_SIZE,
 	THEME,
 	asDensity,
+	asFont,
+	asTextSize,
+	densityFor,
 	asTheme,
 	readPreference,
 	savePreference

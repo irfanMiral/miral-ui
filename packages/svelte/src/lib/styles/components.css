@@ -155,7 +155,7 @@ a[data-slot='button'] {
 }
 [data-slot='combobox-item'][data-extra] {
 	margin-block-start: var(--miral-space);
-	font-weight: 500;
+	font-weight: 400;
 }
 
 /* The corner close of Dialog: a small square ghost button. */
@@ -354,7 +354,7 @@ html {
 }
 .miral-table th {
 	text-align: start;
-	font-weight: 500;
+	font-weight: 400;
 	color: var(--miral-muted-foreground);
 	white-space: nowrap;
 }
@@ -375,7 +375,7 @@ html {
 	color: var(--miral-danger, var(--ui-destructive));
 }
 .miral-table tfoot td {
-	font-weight: 600;
+	font-weight: 400;
 	border-top: 1px solid var(--miral-foreground);
 	border-bottom: 0;
 }
@@ -456,7 +456,7 @@ html {
 .miral-recordtabs [role='tab'][aria-selected='true'] {
 	background: var(--miral-muted);
 	color: var(--miral-foreground);
-	font-weight: 600;
+	font-weight: 400;
 }
 
 /* A bordered section of a record page. */
@@ -687,7 +687,7 @@ html {
 .miral-grid-row[data-dirty] .miral-grid-gutter {
 	background: color-mix(in oklab, var(--miral-warning) 28%, var(--miral-muted));
 	color: var(--miral-foreground);
-	font-weight: 600;
+	font-weight: 400;
 }
 .miral-grid-switch {
 	justify-content: center;
@@ -809,7 +809,7 @@ html {
 }
 .miral-term-table th {
 	color: var(--miral-muted-foreground);
-	font-weight: 600;
+	font-weight: 400;
 	border-bottom: 1px solid var(--miral-border);
 }
 

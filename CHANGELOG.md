@@ -4,6 +4,15 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+- Mobile: the phone layout ignores the saved desktop density and uses touch; tapping a page closes the sidebar drawer; the top bar shows the app's logo and the right panel's switch.
+- Touch density gives controls, icon buttons, menu entries, tree rows and rail entries a full 44px target with larger icons and text.
+- Save and Cancel in the tab header close the tab; a new Apply button saves and keeps it open.
+- `logo` snippet on `WorkbenchApp` (shown in the title bar and phone top bar).
+- Font family and text size preferences: `FONT`, `TEXT_SIZE`, `asFont`, `asTextSize`, `fontAction`, `textSizeAction`, `data-font` and `data-text-size` on `<html>`.
+- `densityFor(saved, phone)` gives a phone touch density on the server's first paint.
+- Typography: weights follow one rule (400 everywhere, 600 only for page, panel and section titles).
+- `RecordView` puts its aside in a 2:1 column from 64rem of room.
+
 ## [0.2.1] - 2026-12-28
 
 - `Menu` takes an `icon`: the button then looks like the icon buttons beside it.

@@ -137,17 +137,19 @@
 	{:else if foot || aside}
 		{@render head()}
 		<div class="min-h-0 flex-1">
-			<div class="flex h-full">
+			<div
+				class="flex h-full @max-4xl:flex-col @4xl:grid @4xl:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)]"
+			>
 				<div class={['flex min-w-0 flex-1 flex-col', swapped && '@max-4xl:hidden']}>
 					<div class="miral-scroll">
-						<div class="mx-auto flex w-full max-w-3xl flex-col gap-5 p-4 md:p-(--miral-pad)">
+						<div class="mx-auto flex w-full flex-col gap-5 p-4 md:p-(--miral-pad)">
 							{#if !aside}<Facts {facts} />{/if}
 							{@render children?.()}
 						</div>
 					</div>
 					{#if foot && !locked}
 						<div class="border-t border-border bg-surface">
-							<div class="mx-auto w-full max-w-3xl px-4 py-3 md:px-(--miral-pad)">
+							<div class="mx-auto w-full px-4 py-3 md:px-(--miral-pad)">
 								{@render foot()}
 							</div>
 						</div>
@@ -157,7 +159,7 @@
 					<aside
 						aria-label={asideLabel}
 						class={[
-							'miral-recordaside overflow-y-auto border-border bg-surface p-4 md:p-(--miral-pad) @max-4xl:w-full @4xl:w-84 @4xl:flex-none @4xl:border-s',
+							'miral-recordaside overflow-y-auto border-border bg-surface p-4 md:p-(--miral-pad) @max-4xl:w-full @4xl:border-s',
 							!swapped && '@max-4xl:hidden'
 						]}
 					>

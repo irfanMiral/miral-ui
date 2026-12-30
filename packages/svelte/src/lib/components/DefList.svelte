@@ -46,14 +46,8 @@
 		]}
 	>
 		{#each items as item, at (at)}
-			<dt class={item.strong ? 'font-semibold' : 'text-muted-foreground'}>{item.label}</dt>
-			<dd
-				class={[
-					'm-0 text-end tabular-nums',
-					item.strong && 'font-semibold',
-					item.quiet && 'text-muted-foreground'
-				]}
-			>
+			<dt class={item.strong ? 'text-foreground' : 'text-muted-foreground'}>{item.label}</dt>
+			<dd class={['m-0 text-end tabular-nums', item.quiet && 'text-muted-foreground']}>
 				{item.value}
 			</dd>
 		{/each}

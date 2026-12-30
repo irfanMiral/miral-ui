@@ -100,7 +100,7 @@
 			<header class="miral-toolbar flex min-h-(--miral-bar) shrink-0 items-center gap-1 px-2 py-1">
 				<!-- A long name takes a second line before it is cut. -->
 				<h2
-					class="m-0 line-clamp-2 min-w-0 flex-1 ps-2 text-base leading-tight font-semibold break-words"
+					class="m-0 line-clamp-2 min-w-0 flex-1 ps-2 text-base leading-tight break-words"
 					title={name}
 				>
 					{name}

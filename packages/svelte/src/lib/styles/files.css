@@ -82,7 +82,7 @@
 }
 .miral-files-path li:last-child {
 	color: var(--miral-foreground);
-	font-weight: 500;
+	font-weight: 400;
 }
 .miral-files-path button {
 	border: 0;

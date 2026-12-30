@@ -42,7 +42,7 @@
 	<Input bind:value={search} type="search" placeholder={searchLabel} aria-label={searchLabel} />
 	{#each shown as group (group.id)}
 		<section aria-label={group.label} class="flex flex-col gap-px">
-			<h3 class="m-0 px-1 pt-1 text-xs font-medium text-muted-foreground">
+			<h3 class="m-0 px-1 pt-1 text-xs text-muted-foreground">
 				{group.label} ({group.items.length})
 			</h3>
 			{#each group.items as item (item.id)}

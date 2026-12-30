@@ -62,7 +62,7 @@
 						aria-current={manager.active?.id === tab.id ? 'true' : undefined}
 						class={[
 							'flex h-11 min-w-0 flex-1 items-center gap-2 rounded-lg border-0 px-3 text-start text-md',
-							manager.active?.id === tab.id ? 'bg-selected font-medium' : 'bg-transparent'
+							manager.active?.id === tab.id ? 'bg-selected' : 'bg-transparent'
 						]}
 						onclick={() => show(tab.id)}
 					>

@@ -23,6 +23,7 @@
 		saving: 'Saving',
 		saved: 'Saved',
 		cancel: 'Discard',
+		apply: 'Apply',
 		keep: 'Keep editing',
 		unsaved: 'Unsaved changes'
 	};

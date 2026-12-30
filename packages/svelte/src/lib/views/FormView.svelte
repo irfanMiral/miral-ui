@@ -244,6 +244,7 @@
 					: undefined;
 			},
 			cancelLabel: labels.cancel,
+			applyLabel: labels.apply,
 			unsavedLabel: labels.unsaved,
 			keepLabel: labels.keep,
 			get name() {

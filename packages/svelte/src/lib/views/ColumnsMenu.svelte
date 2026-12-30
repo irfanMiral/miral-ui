@@ -24,7 +24,7 @@
 			<Columns3Icon aria-hidden="true" />
 		</PopoverTrigger>
 		<PopoverContent class={[words ? 'w-72' : 'w-56', 'gap-1 p-2']}>
-			<PopoverTitle class="px-1 pb-1 text-xs font-medium text-muted-foreground">
+			<PopoverTitle class="px-1 pb-1 text-xs text-muted-foreground">
 				{label}
 			</PopoverTitle>
 			{#each choices as { id, header } (id)}

@@ -159,7 +159,7 @@
 }
 [data-cards] .miral-row > [data-label]:nth-child(1 of [data-label]):not([data-edit]) {
 	display: block;
-	font-weight: 600;
+	font-weight: 400;
 }
 [data-cards] .miral-row > [data-label]:nth-child(1 of [data-label]):not([data-edit])::before {
 	content: none;

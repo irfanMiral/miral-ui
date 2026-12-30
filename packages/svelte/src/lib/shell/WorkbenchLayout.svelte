@@ -13,6 +13,7 @@
 	import { MOBILE_QUERY } from '../kernel/shell-state.svelte';
 	import type { Group } from '../kernel/tabs';
 	import type { Workbench } from '../kernel/workbench.svelte';
+	import { appearance } from '../storage/appearance.svelte';
 	import {
 		FRAME,
 		savedShare,
@@ -73,6 +74,8 @@
 		dock?: DockEntry[];
 		/** Which parts of the app this window shows (a `part` key on an entry, field, tab or column). */
 		shows?: (part: string) => boolean;
+		/** Shown at the start of the title bar and the phone's top bar, such as the app's mark. */
+		logo?: Snippet;
 	}
 
 	const {
@@ -89,7 +92,8 @@
 		saved,
 		live,
 		dock = [],
-		shows
+		shows,
+		logo
 	}: Props = $props();
 
 	$effect.pre(() => {
@@ -104,7 +108,10 @@
 			path: () => path,
 			goTo: () => labels.goTo,
 			section: workbench.tabs.active ? undefined : saved.section,
-			keepSection: (section) => windowStorage.setItem(windowKeys(id).section, section)
+			keepSection: (section) => windowStorage.setItem(windowKeys(id).section, section),
+			onopened: () => {
+				if (phone.current) shell?.toggleSidebar(false);
+			}
 		})
 	);
 	setPageLabels({
@@ -183,6 +190,15 @@
 		MOBILE_QUERY,
 		untrack(() => saved.phone)
 	);
+	// A phone works by touch: the saved desktop density is ignored while the phone layout is on.
+	$effect(() => {
+		const mobile = phone.current;
+		void appearance.density;
+		untrack(() => {
+			appearance.read();
+			if (mobile) document.documentElement.dataset.density = 'touch';
+		});
+	});
 
 	$effect(() => workbench.preloader.whenIdle());
 
@@ -244,12 +260,16 @@
 {/snippet}
 
 {#snippet menubar()}
-	<div
-		class="flex size-6 shrink-0 items-center justify-center rounded bg-primary text-2xs font-semibold text-primary-foreground"
-		aria-hidden="true"
-	>
-		{labels.appName[0]}
-	</div>
+	{#if logo}
+		{@render logo()}
+	{:else}
+		<div
+			class="flex size-6 shrink-0 items-center justify-center rounded bg-primary text-2xs text-primary-foreground"
+			aria-hidden="true"
+		>
+			{labels.appName[0]}
+		</div>
+	{/if}
 	{#if layout.prefs.menu && !layout.prefs.zen}<MenuBar {workbench} label={labels.menubar} />{/if}
 {/snippet}
 
@@ -384,6 +404,15 @@
 					onnew={() => workbench.host.palette('pages')}
 					onempty={() => workbench.leaveIfEmpty()}
 					lead={group === 0 ? sidebarToggle : undefined}
+					{logo}
+					dock={dock.length > 0
+						? {
+								open: workbench.dock.open,
+								count: waiting,
+								label: labels.toggleSide,
+								toggle: () => workbench.dock.toggle()
+							}
+						: undefined}
 					{group}
 				/>
 			{/snippet}

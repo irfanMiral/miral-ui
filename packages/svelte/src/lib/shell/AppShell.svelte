@@ -183,7 +183,7 @@
 
 	<Drawer bind:open={shell.sidebarOpen} side="left">
 		<DrawerBackdrop class="bg-foreground/40" />
-		<DrawerContent class="flex w-[85vw] max-w-xs flex-col bg-sidebar p-0">
+		<DrawerContent class="flex w-[88vw] max-w-sm flex-col bg-sidebar p-0">
 			<DrawerTitle class="sr-only">{labels.sidebar}</DrawerTitle>
 			<div class="min-h-0 flex-1 overflow-y-auto">{@render sidebar()}</div>
 			{#if account}

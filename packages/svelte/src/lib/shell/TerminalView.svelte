@@ -144,7 +144,7 @@
 							: t.kind === 'sym'
 								? 'text-muted-foreground'
 								: KEYWORDS.has(t.text.toLowerCase())
-									? 'text-primary font-semibold'
+									? 'text-primary'
 									: t.text.includes('.')
 										? 'text-success'
 										: '';
@@ -325,7 +325,7 @@
 						onmousedown={(e) => (e.preventDefault(), accept(i))}
 					>
 						<Icon class="size-4 shrink-0 {kindClass[s.kind]}" aria-hidden="true" />
-						<span class="font-medium">{s.label}</span>
+						<span>{s.label}</span>
 						<span class="ms-auto truncate text-muted-foreground">{s.detail}</span>
 					</div>
 				{/each}

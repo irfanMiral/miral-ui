@@ -25,7 +25,7 @@
 	--thick: 12px;
 }
 .miral-progress [data-slot='progress-value'] {
-	font-weight: 600;
+	font-weight: 400;
 	font-variant-numeric: tabular-nums;
 }
 .miral-progress > :is([data-slot='progress-track'], .miral-progress-steps) {

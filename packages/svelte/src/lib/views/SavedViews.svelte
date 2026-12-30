@@ -59,7 +59,7 @@
 		{#if active}<span class="max-w-28 truncate text-xs text-foreground">{active}</span>{/if}
 	</PopoverTrigger>
 	<PopoverContent class="w-64 gap-1 p-2">
-		<PopoverTitle class="px-1 pb-1 text-xs font-medium text-muted-foreground">
+		<PopoverTitle class="px-1 pb-1 text-xs text-muted-foreground">
 			{labels.label}
 		</PopoverTitle>
 		{#each views as view (view.name)}
@@ -68,7 +68,7 @@
 					type="button"
 					class={[
 						'min-w-0 flex-1 truncate rounded border-0 bg-transparent px-1 py-1 text-start text-inherit',
-						view.name === active && 'font-medium'
+						view.name === active
 					]}
 					onclick={() => onapply(view.url)}
 				>

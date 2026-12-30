@@ -418,3 +418,45 @@
 	) {
 	min-height: calc(var(--miral-space) * 6);
 }
+
+/* Touch and the phone layout: controls are a full 44px target (8 density units), icon buttons the
+   same, and the icons in them grow with the target. */
+:root[data-density='touch'] .miral-app {
+	--ui-spacing: var(--miral-space);
+}
+:root[data-density='touch']
+	.miral-app
+	:is(
+		.miral-toolbar,
+		.miral-card > header,
+		.miral-message,
+		.miral-lineend,
+		.miral-row,
+		.miral-table td
+	) {
+	--ui-spacing: var(--miral-space);
+}
+:root[data-density='touch']
+	.miral-app
+	:is(
+		[data-slot='menu-item'],
+		[data-slot='menu-checkbox-item'],
+		[data-slot='menu-radio-item'],
+		[data-slot='menu-sub-trigger'],
+		[data-slot='menu-content'] [data-slot='menu-trigger']
+	) {
+	min-height: calc(var(--miral-space) * 8);
+	font-size: var(--miral-text);
+}
+:root[data-density='touch'] .miral-iconbutton {
+	width: calc(var(--miral-space) * 8);
+	height: calc(var(--miral-space) * 8);
+}
+:root[data-density='touch'] .miral-iconbutton[data-size='xs'] {
+	width: calc(var(--miral-space) * 7);
+	height: calc(var(--miral-space) * 7);
+}
+:root[data-density='touch'] .miral-iconbutton > svg {
+	width: 1.25rem;
+	height: 1.25rem;
+}

@@ -40,7 +40,7 @@
 					{@render logo()}
 				{:else}
 					<span
-						class="flex size-8 items-center justify-center rounded-lg bg-primary text-base font-semibold text-primary-foreground"
+						class="flex size-8 items-center justify-center rounded-lg bg-primary text-base text-primary-foreground"
 						aria-hidden="true"
 					>
 						{name[0]}

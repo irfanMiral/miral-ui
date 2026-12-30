@@ -1,6 +1,6 @@
 import { changed, onChanged, settled, unsentIn } from './outbox';
 import { cookieValue, deviceStorage, keepCookie, owned, personChanged, personIn } from './person';
-import { DENSITY, LANGUAGE, PREFERENCE, THEME } from './preferences';
+import { DENSITY, FONT, LANGUAGE, PREFERENCE, TEXT_SIZE, THEME } from './preferences';
 
 /**
  * Settings follow a person to every computer: the account has them, and this browser keeps a copy
@@ -138,7 +138,7 @@ export function syncSettings(settings: Settings, saveChanges: SaveSettings) {
 	onChanged(later);
 	take(settings);
 	inAccount = new Set(Object.keys(settings));
-	for (const name of [THEME, DENSITY, LANGUAGE].map((one) => PREFERENCE + one))
+	for (const name of [THEME, DENSITY, LANGUAGE, FONT, TEXT_SIZE].map((one) => PREFERENCE + one))
 		if (!inAccount.has(name) && read(name)) changed(name);
 	readSettings();
 	if (unsentIn(document.cookie).length) later();

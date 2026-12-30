@@ -189,7 +189,7 @@
 		flex: 1 1 60%;
 		margin: 0;
 		font-size: var(--ui-font-size);
-		font-weight: 600;
+		font-weight: 400;
 	}
 
 	[data-slot='toast-description'] {

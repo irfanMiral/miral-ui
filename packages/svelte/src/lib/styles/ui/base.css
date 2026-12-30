@@ -225,7 +225,6 @@
 		color: var(--ui-foreground);
 		font: inherit;
 		font-size: var(--ui-font-size);
-		font-weight: 500;
 		white-space: nowrap;
 		cursor: pointer;
 		user-select: none;
@@ -306,7 +305,6 @@
 		padding: 0;
 		color: var(--ui-foreground);
 		font-size: var(--ui-font-size);
-		font-weight: 600;
 	}
 
 	[data-slot='field-group'] {
@@ -373,7 +371,6 @@
 	[data-slot='combobox-label'] {
 		display: block;
 		font-size: calc(var(--ui-font-size) - 0.0625rem);
-		font-weight: 500;
 	}
 
 	[data-slot='textarea'] {

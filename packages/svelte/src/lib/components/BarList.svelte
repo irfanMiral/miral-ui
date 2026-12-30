@@ -41,7 +41,7 @@
 						<span class="min-w-0 flex-1 truncate">{item.label}</span>
 					{/if}
 					{#if item.hint}<span class="text-xs text-muted-foreground">{item.hint}</span>{/if}
-					<span class="font-semibold tabular-nums">{item.text}</span>
+					<span class="tabular-nums">{item.text}</span>
 				</div>
 				<div data-track>
 					<div style:width="{biggest > 0 ? (Math.max(0, item.value) / biggest) * 100 : 0}%"></div>

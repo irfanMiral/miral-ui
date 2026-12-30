@@ -22,7 +22,7 @@
 
 <!-- What a right click offers has no touch way, so the selected files bring their actions here. -->
 <div role="toolbar" aria-label={labels.actions} class="miral-files-selection">
-	<span class="min-w-0 flex-1 truncate font-medium">{labels.selected(count)}</span>
+	<span class="min-w-0 flex-1 truncate">{labels.selected(count)}</span>
 	{#each actions as action (action.id)}
 		<IconButton icon={action.icon} label={action.label} onclick={() => void action.run()} />
 	{/each}

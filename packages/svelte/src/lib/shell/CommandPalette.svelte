@@ -112,7 +112,7 @@
 	<div class={trigger ? 'miral-searchrow' : 'flex items-center gap-2 px-3 py-2'}>
 		<SearchIcon aria-hidden="true" class="size-3.5 shrink-0 text-muted-foreground" />
 		{#if scope && scopeLabels}
-			<span class="rounded bg-selected px-1.5 text-xs leading-5 font-medium whitespace-nowrap">
+			<span class="rounded bg-selected px-1.5 text-xs leading-5 whitespace-nowrap">
 				{scope.label}
 			</span>
 			<input

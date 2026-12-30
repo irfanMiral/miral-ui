@@ -12,6 +12,16 @@ export interface LookMessages {
 	density_compact: () => string;
 	density_comfortable: () => string;
 	density_touch: () => string;
+	font: () => string;
+	font_default: () => string;
+	font_inter: () => string;
+	font_system: () => string;
+	font_serif: () => string;
+	text_size: () => string;
+	text_size_small: () => string;
+	text_size_default: () => string;
+	text_size_large: () => string;
+	text_size_xlarge: () => string;
 	language: () => string;
 }
 

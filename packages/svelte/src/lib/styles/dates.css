@@ -105,7 +105,7 @@
 	background: none;
 	color: var(--miral-muted-foreground);
 	font-size: var(--miral-text);
-	font-weight: 500;
+	font-weight: 400;
 	white-space: nowrap;
 	cursor: pointer;
 }
@@ -152,7 +152,7 @@
 [data-slot='calendar-heading'] {
 	margin: 0;
 	font-size: var(--miral-text);
-	font-weight: 600;
+	font-weight: 400;
 }
 [data-slot='calendar-grid'] {
 	border-collapse: separate;
@@ -184,7 +184,7 @@
 }
 [data-slot='calendar-day'][data-today] {
 	color: var(--miral-primary);
-	font-weight: 700;
+	font-weight: 600;
 }
 [data-slot='calendar-day']:is([data-outside], [data-disabled], [data-unavailable]) {
 	color: var(--miral-muted-foreground);

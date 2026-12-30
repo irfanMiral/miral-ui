@@ -115,7 +115,7 @@
 										class={[
 											'h-full shrink-0 rounded-none border-0 px-3 text-(length:--miral-text) hover:text-foreground @max-xl:px-2',
 											definition.id === current.id
-												? 'bg-surface font-semibold text-foreground'
+												? 'bg-surface text-foreground'
 												: 'bg-transparent text-muted-foreground hover:bg-hover'
 										]}
 									>

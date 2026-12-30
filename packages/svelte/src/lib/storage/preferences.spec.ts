@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { asDensity, asTheme, readPreference } from './preferences';
+import { asDensity, asFont, asTextSize, asTheme, densityFor, readPreference } from './preferences';
 
 describe('preferences', () => {
 	it('gives each person their own choice, and a guest nothing of theirs', () => {
@@ -23,5 +23,23 @@ describe('asDensity', () => {
 		expect(asDensity('touch')).toBe('touch');
 		expect(asDensity(undefined)).toBe('compact');
 		expect(asDensity('<script>', 'comfortable')).toBe('comfortable');
+	});
+});
+
+describe('densityFor', () => {
+	it('gives a phone the touch layout whatever was saved for desktop', () => {
+		expect(densityFor('compact', true)).toBe('touch');
+		expect(densityFor('comfortable', false)).toBe('comfortable');
+		expect(densityFor(undefined, false)).toBe('compact');
+	});
+});
+
+describe('font and text size', () => {
+	it('takes only known choices and falls back to the defaults', () => {
+		expect(asFont('serif')).toBe('serif');
+		expect(asFont('system')).toBe('system');
+		expect(asFont('<script>')).toBe('default');
+		expect(asTextSize('large')).toBe('large');
+		expect(asTextSize('huge')).toBe('default');
 	});
 });

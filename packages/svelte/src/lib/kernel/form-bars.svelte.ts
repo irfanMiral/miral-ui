@@ -8,6 +8,8 @@ export interface FormBar {
 	saving: boolean;
 	saveLabel: string;
 	cancelLabel: string;
+	/** The label of Apply, which saves and keeps the tab open. */
+	applyLabel?: string;
 	/** Said while there are unsaved changes. */
 	unsavedLabel?: string;
 	/** The "no" of the question before Discard; without it nothing is asked. */
@@ -69,6 +71,7 @@ export class FormBars {
 			},
 			saveLabel: bars.find((bar) => bar.saving)?.saveLabel ?? first.saveLabel,
 			cancelLabel: first.cancelLabel,
+			applyLabel: first.applyLabel,
 			unsavedLabel: first.unsavedLabel,
 			keepLabel: first.keepLabel,
 			alternative: (() => {

@@ -35,6 +35,7 @@ afterEach(() => stop());
 function app(section?: string) {
 	let path = $state('/');
 	let kept = '';
+	let opened = 0;
 	let pages!: Pages;
 	const workbench = new Workbench('pages-test', (url) => (path = url));
 	stop = $effect.root(() => {
@@ -44,11 +45,12 @@ function app(section?: string) {
 			path: () => path,
 			goTo: () => 'Go',
 			section,
-			keepSection: (id) => (kept = id)
+			keepSection: (id) => (kept = id),
+			onopened: () => opened++
 		});
 	});
 	flushSync();
-	return { workbench, pages, kept: () => kept };
+	return { workbench, pages, kept: () => kept, opened: () => opened };
 }
 
 describe('the menu section', () => {
@@ -171,5 +173,15 @@ describe('one page is one tab', () => {
 		pages.open('/orders');
 		pages.openInBackground('/orders?page=2');
 		expect(count(workbench, '/orders')).toBe(1);
+	});
+});
+
+describe('opening a page', () => {
+	it('tells the shell after a page opens, so a phone closes its drawer', () => {
+		const { pages, opened } = app();
+		pages.open('/orders');
+		expect(opened()).toBe(1);
+		pages.follow('/stock');
+		expect(opened()).toBe(2);
 	});
 });

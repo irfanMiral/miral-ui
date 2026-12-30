@@ -116,7 +116,7 @@
 >
 	{#if field.type === 'checkboxes' && !picker}
 		<fieldset class="miral-fieldboxes m-0 min-w-0 border-0 p-0">
-			<legend class="mb-1 font-medium">{field.label}</legend>
+			<legend class="mb-1">{field.label}</legend>
 			<div class="grid [grid-template-columns:repeat(auto-fill,minmax(11rem,1fr))] gap-x-4 gap-y-1">
 				{#each field.items ?? [] as item (item.value)}
 					<Checkbox

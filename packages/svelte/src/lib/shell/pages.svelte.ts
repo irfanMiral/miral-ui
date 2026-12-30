@@ -14,10 +14,20 @@ interface Options {
 	section?: string;
 	/** Saves that section, or '' once a page is open again. */
 	keepSection?: (id: string) => void;
+	/** Runs after a page was opened from the menu or a link, such as closing a phone drawer. */
+	onopened?: () => void;
 }
 
 /** The pages of the menu: which one is open, which module it belongs to, and how to open one. */
-export function createPages({ workbench, modules, path, goTo, section, keepSection }: Options) {
+export function createPages({
+	workbench,
+	modules,
+	path,
+	goTo,
+	section,
+	keepSection,
+	onopened
+}: Options) {
 	const all = $derived<NavItem[]>(modules().flatMap((module) => module.items));
 	/** Every address of the menu, with the entry it stands behind: the page, its views and folders. */
 	const places = $derived(
@@ -115,12 +125,22 @@ export function createPages({ workbench, modules, path, goTo, section, keepSecti
 		pick: (id: string) => (picked = id),
 		isActive,
 		/** From a menu: the page takes the place of the one that was only looked at. */
-		open: (href: string, title?: string) =>
-			workbench.open(href, titleFor(href, title), { replace: true }),
+		open: (href: string, title?: string) => {
+			const done = workbench.open(href, titleFor(href, title), { replace: true });
+			onopened?.();
+			return done;
+		},
 		/** From a link inside a page: the page that has the link stays. */
-		follow: (href: string, title?: string) => workbench.open(href, titleFor(href, title)),
-		openInBackground: (href: string, title?: string) =>
-			workbench.openInBackground(href, titleFor(href, title))
+		follow: (href: string, title?: string) => {
+			const done = workbench.open(href, titleFor(href, title));
+			onopened?.();
+			return done;
+		},
+		openInBackground: (href: string, title?: string) => {
+			const done = workbench.openInBackground(href, titleFor(href, title));
+			onopened?.();
+			return done;
+		}
 	};
 }
 

@@ -20,7 +20,13 @@
 	import { readSettings, syncSettings, type SaveSettings } from '../storage/settings';
 	import { browserWindow } from '../storage/window';
 	import type { AppLanguage, AppMessages, AppRouter, AppSession } from './app-types';
-	import { densityAction, languageAction, themeAction } from './look-actions';
+	import {
+		densityAction,
+		fontAction,
+		languageAction,
+		textSizeAction,
+		themeAction
+	} from './look-actions';
 	import { shellLabels } from './shell-labels';
 	import type { MenuAction, ShellModule } from './types';
 	import WorkbenchLayout from './WorkbenchLayout.svelte';
@@ -58,6 +64,8 @@
 		signOutUrl?: string;
 		/** The tab's name at an address no view answers. */
 		missingTitle?: string;
+		/** Shown at the start of the title bar and the phone's top bar, such as the app's mark. */
+		logo?: Snippet;
 		/** The page at such an address. */
 		children: Snippet;
 	}
@@ -81,6 +89,7 @@
 		signInUrl = '/login',
 		signOutUrl = '/logout',
 		missingTitle,
+		logo,
 		children
 	}: Props = $props();
 
@@ -265,6 +274,8 @@
 			: []),
 		themeAction(m),
 		densityAction(m),
+		fontAction(m),
+		textSizeAction(m),
 		...(language ? [languageAction(m, language)] : [])
 	]);
 </script>
@@ -284,6 +295,7 @@
 		{dock}
 		{shows}
 		{status}
+		{logo}
 	>
 		{#snippet fallback()}
 			<div class="min-h-0 flex-1 overflow-auto p-4">{@render children()}</div>

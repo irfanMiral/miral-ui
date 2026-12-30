@@ -19,7 +19,7 @@
 	{#each messages as one (one.id)}
 		{#if one.note}
 			<li class="text-center text-xs wrap-anywhere text-muted-foreground">
-				<span class="font-medium text-foreground">{one.author}</span>
+				<span class="text-foreground">{one.author}</span>
 				<span>{one.text}</span>
 				<span class="ms-1">{one.at}</span>
 			</li>
@@ -28,7 +28,7 @@
 				class={['flex max-w-[85%] flex-col gap-1', one.own ? 'items-end self-end' : 'self-start']}
 			>
 				<p class="flex flex-wrap gap-x-2 px-1 text-xs text-muted-foreground">
-					<span class="font-medium text-foreground">{one.author}</span>
+					<span class="text-foreground">{one.author}</span>
 					<span>{one.at}</span>
 				</p>
 				<div
@@ -38,7 +38,7 @@
 						one.aside ? 'bg-warning/15' : one.own ? 'bg-primary/15' : 'bg-surface'
 					]}
 				>
-					{#if one.lead}<p class={['mb-1', one.aside && 'text-xs font-medium']}>{one.lead}</p>{/if}
+					{#if one.lead}<p class={['mb-1', one.aside && 'text-xs']}>{one.lead}</p>{/if}
 					<p class="whitespace-pre-line">{one.text}</p>
 				</div>
 				{#if one.action}

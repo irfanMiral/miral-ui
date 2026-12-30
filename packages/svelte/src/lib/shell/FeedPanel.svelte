@@ -85,7 +85,7 @@
 						{#if row.target}
 							<button
 								type="button"
-								class="cursor-pointer font-medium text-foreground underline-offset-2 hover:underline"
+								class="cursor-pointer text-foreground underline-offset-2 hover:underline"
 								onclick={row.target.run}
 							>
 								{row.target.label}

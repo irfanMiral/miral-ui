@@ -96,7 +96,7 @@
 	class="flex w-full min-w-0 items-center gap-2"
 	bind:clientWidth={whole}
 >
-	<span class="font-medium whitespace-nowrap">{labels.selected(checked.size)}</span>
+	<span class="whitespace-nowrap">{labels.selected(checked.size)}</span>
 	<div class="relative flex min-w-9 flex-1 items-center gap-2" bind:clientWidth={room}>
 		{#each shown as action (action.id)}
 			<Button

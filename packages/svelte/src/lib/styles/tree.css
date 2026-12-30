@@ -177,7 +177,7 @@
 	color: var(--miral-foreground);
 	font: inherit;
 	font-size: var(--miral-text-xs);
-	font-weight: 600;
+	font-weight: 400;
 	cursor: pointer;
 }
 .miral-section-toggle:focus-visible {
@@ -257,4 +257,16 @@
 }
 .miral-bottompanel[data-align='center'] {
 	margin-inline: auto;
+}
+
+/* Touch and narrow windows: a menu entry is 44px tall with a larger icon and readable text. */
+:root[data-density='touch'] .miral-tree-label {
+	height: calc(var(--miral-space) * 8);
+	gap: calc(var(--miral-space) * 2);
+	font-size: var(--miral-text);
+}
+:root[data-density='touch'] .miral-tree-item > .miral-tree-label > svg,
+:root[data-density='touch'] .miral-tree-item > .miral-tree-label .miral-tree-arrow > svg {
+	width: 1.25rem;
+	height: 1.25rem;
 }
