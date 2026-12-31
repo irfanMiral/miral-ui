@@ -108,6 +108,8 @@ export { default as Select, type Option } from './controls/Select.svelte';
 export { default as Switch } from './controls/Switch.svelte';
 export { default as Table, type TableColumn } from './controls/Table.svelte';
 export { default as Tabs } from './controls/Tabs.svelte';
+export { default as HeadTools } from './views/HeadTools.svelte';
+export { default as Panes } from './views/Panes.svelte';
 export type { RichTextEditor, RichTextLabels } from './controls/rich-text-types';
 export { default as Textarea } from './controls/Textarea.svelte';
 export { default as Tooltip } from './controls/Tooltip.svelte';
@@ -143,6 +145,7 @@ export type {
 	FilterLabels,
 	FieldFinding,
 	FormField,
+	PaneTab,
 	FormLabels,
 	ListFilter,
 	ListLabels,

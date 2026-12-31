@@ -140,3 +140,34 @@
 	clip-path: inset(50%);
 	white-space: nowrap;
 }
+
+/* A card of tabs. In it the sections are parts of the card, not cards of their own. */
+.miral-panes {
+	min-width: 0;
+	padding: 0;
+}
+.miral-panetabs {
+	border-block-end: 1px solid var(--miral-border);
+	overflow: auto hidden;
+	scrollbar-width: none;
+}
+.miral-panebody {
+	padding: calc(var(--miral-space) * 4);
+}
+.miral-panebody .miral-card,
+.miral-app .miral-panebody .miral-card {
+	border: 0;
+	background: none;
+	padding: 0;
+}
+/* Side by side, each column scrolls by itself and the page stands still. What is taken off the window
+   is the frame around a page: its bars and its padding. */
+@container (min-width: 64rem) {
+	.miral-formwide[data-panes] > div {
+		max-height: calc(100dvh - 11rem);
+		overflow: hidden auto;
+	}
+	.miral-formwide[data-panes] > div:first-child .miral-richtext [contenteditable] {
+		min-height: calc(100dvh - 22rem);
+	}
+}

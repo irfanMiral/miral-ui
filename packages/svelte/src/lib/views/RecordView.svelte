@@ -8,6 +8,7 @@
 	import { getWorkbench } from '../kernel/workbench.svelte';
 	import { getViewHost } from '../kernel/view-host';
 	import { setHeaded } from './page-head';
+	import { setHeadSlot } from './head-tools.svelte';
 	import TabHeader from './TabHeader.svelte';
 	import type { RecordAction, RecordFact } from './types';
 
@@ -69,6 +70,7 @@
 		gone
 	}: Props = $props();
 	setHeaded();
+	const headSlot = setHeadSlot();
 	let swapped = $state(false);
 
 	let tab = $state('');
@@ -79,6 +81,17 @@
 	const workbench = getWorkbench();
 	const tabs = $derived(allTabs.filter((item) => workbench.has(item.part) || item.filled));
 	const viewHost = getViewHost();
+	// In a window tab the tab names the record and shows its state, so the head holds the parts
+	// instead, where there is room for them beside the buttons.
+	const marked = $derived(Boolean(viewHost && !viewHost.embedded));
+	let width = $state(0);
+	const merged = $derived(marked && tabs.length > 0 && width >= 720);
+	$effect(() => {
+		const id = viewHost?.tabId;
+		if (!marked || !id || !badge) return;
+		workbench.tabs.marks.set(id, badge);
+		return () => workbench.tabs.marks.delete(id);
+	});
 	// Everything on a record page of a module the person may only read is locked: fields, buttons,
 	// uploads and grids, in the page's own sections too, not only in its main form.
 	const locked = $derived(!!gone || (viewHost ? !workbench.mayWrite(viewHost.tabId) : false));
@@ -99,18 +112,33 @@
 	{/if}
 {/snippet}
 
+{#snippet headTools()}
+	{@render headSlot.content?.()}
+	{@render swap()}
+{/snippet}
+
+{#snippet sections()}
+	<TabsList aria-label={tabsLabel} class="miral-recordtabs">
+		{#each tabs as item (item.id)}
+			<TabsTab value={item.id} disabled={item.disabled}>{item.label}</TabsTab>
+		{/each}
+	</TabsList>
+{/snippet}
+
 {#snippet head()}
 	<TabHeader
 		{title}
-		{badge}
+		sections={merged ? sections : undefined}
+		badge={marked ? undefined : badge}
 		{actions}
-		tools={aside ? swap : undefined}
+		tools={aside || headSlot.content ? headTools : undefined}
 		moreLabel={actionsLabel}
 		{cancelLabel}
 	/>
 {/snippet}
 
 <div
+	bind:clientWidth={width}
 	class="miral-record @container -m-4 flex h-[calc(100%+2rem)] flex-col md:-m-(--miral-pad) md:h-[calc(100%+2*var(--miral-pad))]"
 >
 	<!-- The header, and under it the tabs of the record; what scrolls starts under them. -->
@@ -119,11 +147,9 @@
 		<Tabs bind:value={tab} class="flex min-h-0 flex-1 flex-col">
 			<div class="miral-recordhead shrink-0 border-b border-border bg-surface">
 				{@render head()}
-				<TabsList aria-label={tabsLabel} class="miral-recordtabs px-4 md:px-(--miral-pad)">
-					{#each tabs as item (item.id)}
-						<TabsTab value={item.id} disabled={item.disabled}>{item.label}</TabsTab>
-					{/each}
-				</TabsList>
+				{#if !merged}
+					<div class="px-4 md:px-(--miral-pad)">{@render sections()}</div>
+				{/if}
 			</div>
 			{#each tabs as item, index (item.id)}
 				<TabsPanel value={item.id} class="miral-scroll p-4 md:p-(--miral-pad)">

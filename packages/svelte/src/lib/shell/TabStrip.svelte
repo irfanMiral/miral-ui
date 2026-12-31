@@ -269,6 +269,7 @@
 										<span class={['truncate', tab.preview && 'italic']}>
 											{tab.title || labels.untitled}
 										</span>
+										{@render manager.marks.get(tab.id)?.()}
 									{/if}
 								</TabsTab>
 								{#if !tab.pinned}

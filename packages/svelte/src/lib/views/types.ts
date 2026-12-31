@@ -227,6 +227,15 @@ export interface FieldFinding {
 	suggestion?: { value: string; label: string };
 }
 
+/** One tab of a column of a form. */
+export interface PaneTab {
+	id: string;
+	label: string;
+	/** Titles of the field groups that stand in it. */
+	groups?: string[];
+	content?: Snippet<[values: Record<string, string>]>;
+}
+
 export interface FormField<Name extends string = string> {
 	name: Name;
 	/** Left out where the window does not show this part (`Workbench.shows`). Its value is kept and sent as it was. */

@@ -1,5 +1,6 @@
+import type { Snippet } from 'svelte';
 import { getContext, setContext, untrack } from 'svelte';
-import { SvelteSet } from 'svelte/reactivity';
+import { SvelteMap, SvelteSet } from 'svelte/reactivity';
 import { deviceStorage } from '../storage/person';
 import { windowKeys, windowStorage } from '../storage/window';
 import * as t from './tabs';
@@ -101,6 +102,8 @@ export class TabManager {
 	/** The tab being dragged, or ''. Panes show their drop targets while this is set. */
 	dragging = $state('');
 	/** Tabs with unsaved work. Views report here; closing such a tab asks first. */
+	/** What a page shows after the title of its tab, like the state of a record. */
+	readonly marks = new SvelteMap<string, Snippet>();
 	readonly dirty: SvelteSet<string> = new DirtyTabs((id) => untrack(() => this.keep(id)));
 	/** Asks the person whether to throw the unsaved work of the pages with these titles away. Without
 	 *  one, closing is free. */

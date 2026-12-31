@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-31
+
+- `FormView` shows its narrow column as tabs (`side` with two or more groups, or `tabbed`); the columns of such a form scroll by themselves.
+- `Panes` and `HeadTools`.
+- A record page in a window tab has its parts in the head row; the window tab names the record and shows its badge.
+
 ## [0.3.0] - 2026-12-30
 
 - **Breaking:** Moved `RichText` to `@miral-ui/svelte/editor` with optional `markdown-it` and `prosemirror-*` peer dependencies. Pass `editor={RichText}` to `FormView` for `richtext` fields; without it, `richtext` fields fall back to `Textarea`.
