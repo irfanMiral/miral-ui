@@ -1,5 +1,6 @@
 <script lang="ts">
 	import {
+		Panes,
 		CodeBlock,
 		Columns,
 		FilePicker,
@@ -70,6 +71,14 @@
 				/>
 				<FilePicker label="Choose a file" showName onpick={(file) => toast(file.name)} />
 			</Section>
+			<Panes
+				panes={[
+					{ id: 'one', label: 'Variants' },
+					{ id: 'two', label: 'Description' }
+				]}
+			>
+				{#snippet panel(id)}<Text>{id === 'one' ? 'Sizes and prices' : 'Long text'}</Text>{/snippet}
+			</Panes>
 			<Section title="Code block">
 				<CodeBlock text={receipt} />
 			</Section>

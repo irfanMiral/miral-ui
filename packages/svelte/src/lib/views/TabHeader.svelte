@@ -26,6 +26,8 @@
 	interface Props {
 		/** Left out, the title of the tab. */
 		title?: string;
+		/** The parts of a record, as tabs, in the place of the title: its window tab names it. */
+		sections?: Snippet;
 		/** How many a list has, after the title. */
 		count?: number | string;
 		/** The state of the record, a pill with a word. */
@@ -57,6 +59,7 @@
 	}
 	const {
 		title,
+		sections,
 		count,
 		badge,
 		lead,
@@ -185,7 +188,10 @@
 	class="miral-tabheader miral-toolbar flex h-(--miral-bar) shrink-0 flex-nowrap items-center gap-x-3 overflow-x-clip border-b border-border bg-surface px-4 md:px-(--miral-pad)"
 	bind:clientWidth={width}
 >
-	{#if !selecting}
+	{#if sections}
+		<h1 class="sr-only">{name}</h1>
+		<div class="-ms-3 h-full min-w-0 shrink overflow-hidden">{@render sections()}</div>
+	{:else if !selecting}
 		<div class="flex min-w-0 shrink flex-wrap items-center gap-x-3 gap-y-0 leading-none">
 			{#if !host?.embedded}
 				<h1

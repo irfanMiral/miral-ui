@@ -7,10 +7,11 @@
 	import { createFormDraft } from './form-draft.svelte';
 	import { editsOf, rebase, type Values } from './form-values';
 	import FormFieldBox from './FormFieldBox.svelte';
+	import Panes from './Panes.svelte';
 	import TabHeader from './TabHeader.svelte';
 	import { pageTitle } from './page-head';
 	import type { RichTextEditor } from '../controls/rich-text-types';
-	import type { FormField, FormLabels } from './types';
+	import type { FormField, FormLabels, PaneTab } from './types';
 
 	interface Props {
 		/** The tab this form lives in (ViewProps.tabId); unsaved changes are reported against it. */
@@ -55,6 +56,10 @@
 		/** Groups for the narrow column beside the others (status, organisation), from 64rem of room; under
 		 *  them below that. `sideExtra` stands at the foot of that column. */
 		side?: string[];
+		/** Puts the parts of a column in tabs of one card. The narrow column does so by itself with two
+		 *  or more groups in `side`, a tab each. `groups` are the titles that stand in a tab;
+		 *  `content` follows them. */
+		tabbed?: { main?: PaneTab[]; side?: PaneTab[] };
 		sideExtra?: Snippet<[values: Record<string, string>]>;
 		/** Stands at the head of the narrow column. Where the columns stack it comes after the first card
 		 *  of the wide column. */
@@ -87,6 +92,7 @@
 		extraWide = false,
 		folded = [],
 		side = [],
+		tabbed,
 		sideExtra,
 		sideHead,
 		extraDirty = false,
@@ -126,6 +132,14 @@
 		return out;
 	});
 	const grouped = $derived(sections.some((section) => section.title));
+	const sidePanes = $derived.by((): PaneTab[] => {
+		if (tabbed?.side) return tabbed.side;
+		const titles = sections.flatMap(({ title }) => (title && side.includes(title) ? [title] : []));
+		return titles.length > 1
+			? titles.map((title) => ({ id: title, label: title, groups: [title] }))
+			: [];
+	});
+	const panes = $derived(sidePanes.length > 0 || Boolean(tabbed?.main));
 	/** Which cards stand two in a row. A large card has the row to itself, and so has the one before it
 	 *  that would be left without a neighbour: no holes. */
 	const halves = $derived.by(() => {
@@ -379,6 +393,25 @@
 	{#if extra && extraInside && section.title === extraAfter}{@render more()}{/if}
 {/snippet}
 
+{#snippet pane(list: PaneTab[])}
+	<Panes panes={list}>
+		{#snippet panel(id)}
+			{const tab = $derived(list.find((one) => one.id === id))}
+			{#each sections.filter( (one) => tab?.groups?.includes(one.title ?? '') ) as section (section.title)}
+				{#if tab?.groups?.length === 1}
+					{@render columns(section.fields)}
+				{:else}
+					<section>
+						<h2 class="mb-3 text-base font-semibold">{section.title}</h2>
+						{@render columns(section.fields)}
+					</section>
+				{/if}
+			{/each}
+			{@render tab?.content?.(values)}
+		{/snippet}
+	</Panes>
+{/snippet}
+
 {#snippet columns(list: FormField[])}
 	<div class="miral-fieldroom"><div class="miral-fields">{@render boxes(list)}</div></div>
 {/snippet}
@@ -468,18 +501,26 @@
 
 		<!-- Grouped fields sit in cards with a heading, like the sections of an ERP record. -->
 		{#if grouped && side.length > 0}
-			<div class="miral-formwide col-span-full">
+			<div class="miral-formwide col-span-full" data-panes={panes ? '' : undefined}>
 				<div>
-					{#if extra && extraWide && !extraInside}{@render more()}{/if}
-					{#each sections.filter((one) => !side.includes(one.title)) as section (section.title)}
-						{@render card(section, sections.indexOf(section), true)}
-					{/each}
+					{#if tabbed?.main}
+						{@render pane(tabbed.main)}
+					{:else}
+						{#if extra && extraWide && !extraInside}{@render more()}{/if}
+						{#each sections.filter((one) => !side.includes(one.title)) as section (section.title)}
+							{@render card(section, sections.indexOf(section), true)}
+						{/each}
+					{/if}
 				</div>
 				<div>
 					{#if sideHead}<div data-head>{@render sideHead(values)}</div>{/if}
-					{#each sections.filter((one) => side.includes(one.title)) as section (section.title)}
-						{@render card(section, sections.indexOf(section), true)}
-					{/each}
+					{#if sidePanes.length > 0}
+						{@render pane(sidePanes)}
+					{:else}
+						{#each sections.filter((one) => side.includes(one.title)) as section (section.title)}
+							{@render card(section, sections.indexOf(section), true)}
+						{/each}
+					{/if}
 					{@render sideExtra?.(values)}
 				</div>
 			</div>
@@ -491,6 +532,6 @@
 			<div class="col-span-full">{@render columns(sections[0]?.fields ?? [])}</div>
 		{/if}
 
-		{#if extra && !extraInside && !(extraWide && grouped && side.length > 0)}{@render more()}{/if}
+		{#if extra && !extraInside && !tabbed?.main && !(extraWide && grouped && side.length > 0)}{@render more()}{/if}
 	</fieldset>
 </form>
