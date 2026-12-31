@@ -160,14 +160,61 @@
 	background: none;
 	padding: 0;
 }
-/* Side by side, each column scrolls by itself and the page stands still. What is taken off the window
-   is the frame around a page: its bars and its padding. */
-@container (min-width: 64rem) {
+/* Side by side, the columns take the height that is left of the window: their cards reach the bottom,
+   each column scrolls by itself and the page stands still. The height is handed down from the page,
+   so nothing here counts the bars above it. */
+@media (min-width: 64rem) {
+	.miral-scroll > div:has(.miral-formwide[data-panes]) {
+		height: 100%;
+		min-height: 24rem;
+	}
+	.miral-scroll :is(div, form):has(.miral-formwide[data-panes]):not(.miral-formwide),
+	.miral-formparts:has(> .miral-formwide[data-panes]) {
+		display: flex;
+		flex: 1;
+		min-height: 0;
+		flex-direction: column;
+	}
+	.miral-formwide[data-panes] {
+		flex: 1;
+		min-height: 0;
+		align-items: stretch;
+		grid-template-rows: minmax(0, 1fr);
+	}
 	.miral-formwide[data-panes] > div {
-		max-height: calc(100dvh - 11rem);
+		min-height: 0;
 		overflow: hidden auto;
 	}
-	.miral-formwide[data-panes] > div:first-child .miral-richtext [contenteditable] {
-		min-height: calc(100dvh - 22rem);
+	/* The last card of a column takes what is left, and so does the part of the open tab in it. */
+	.miral-formwide[data-panes] > div > .miral-panes:last-child,
+	.miral-formwide[data-panes] > div > .miral-panes:last-child > *,
+	.miral-formwide[data-panes] .miral-panebody:not([hidden]),
+	.miral-formwide[data-panes] .miral-panebody:not([hidden]) > div {
+		display: flex;
+		flex: 1 0 auto;
+		flex-direction: column;
+	}
+	/* A long text fills its card and scrolls inside it. */
+	.miral-formwide[data-panes] > div:first-child .miral-panebody:has(.miral-richtext),
+	.miral-formwide[data-panes] > div:first-child .miral-panebody :has(.miral-richtext),
+	.miral-formwide[data-panes] > div:first-child .miral-richtext,
+	.miral-formwide[data-panes] > div:first-child .miral-richtext-body {
+		display: flex;
+		flex: 1 1 0;
+		min-height: 9rem;
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.miral-formwide[data-panes] > div:first-child .miral-richtext [role='toolbar'] {
+		flex: none;
+		flex-direction: row;
+	}
+	/* Its card is already named after it, so the field takes the whole width, label and all. */
+	.miral-formwide[data-panes] > div:first-child .miral-fields [data-slot='field-label'] {
+		align-self: stretch;
+	}
+	.miral-formwide[data-panes] > div:first-child .miral-richtext-area {
+		flex: 1 1 0;
+		max-height: none;
 	}
 }
