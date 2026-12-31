@@ -243,15 +243,16 @@
 	$effect(() => {
 		const id = viewHost?.tabId;
 		if (!inShell || !id) return;
+		let live = true;
 		const bar: FormBar = {
 			get dirty() {
-				return dirty;
+				return live ? dirty : false;
 			},
 			get saving() {
-				return saving;
+				return live ? saving : false;
 			},
 			get saveLabel() {
-				return saving ? labels.saving : labels.save;
+				return live && saving ? labels.saving : labels.save;
 			},
 			get alternative() {
 				return alternative
@@ -266,17 +267,21 @@
 			unsavedLabel: labels.unsaved,
 			keepLabel: labels.keep,
 			get name() {
-				return title || sections[0]?.title || '';
+				return live ? title || sections[0]?.title || '' : '';
 			},
 			get failure() {
-				return failure;
+				return live ? failure : '';
 			},
 			focus: () => failureEl?.scrollIntoView({ block: 'nearest' }),
 			save: async () => (formEl?.reportValidity() ? await send() : false),
 			// A new record closes its tab; an open one goes back to what was saved.
 			cancel: () => (cancellable ? cancel() : discard())
 		};
-		return workbench.forms.add(id, bar);
+		const off = workbench.forms.add(id, bar);
+		return () => {
+			live = false;
+			off();
+		};
 	});
 
 	/** Sends the values; true when the server took them. */

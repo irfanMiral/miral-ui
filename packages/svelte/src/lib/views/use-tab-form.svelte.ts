@@ -28,22 +28,23 @@ export function useTabForm(options: () => Options) {
 		const id = host?.tabId;
 		if (!id || host.embedded) return;
 		const own = options();
-		return workbench.forms.add(id, {
+		let live = true;
+		const off = workbench.forms.add(id, {
 			get dirty() {
-				return options().dirty();
+				return live ? options().dirty() : false;
 			},
 			get saving() {
-				return saving;
+				return live ? saving : false;
 			},
 			get saveLabel() {
-				return saving ? own.labels.saving : own.labels.save;
+				return live && saving ? own.labels.saving : own.labels.save;
 			},
 			cancelLabel: own.labels.cancel,
 			unsavedLabel: own.labels.unsaved,
 			keepLabel: own.labels.keep,
 			name: own.name,
 			get failure() {
-				return failure;
+				return live ? failure : '';
 			},
 			focus: () => undefined,
 			save: async () => {
@@ -61,5 +62,9 @@ export function useTabForm(options: () => Options) {
 			},
 			cancel: () => options().discard()
 		});
+		return () => {
+			live = false;
+			off();
+		};
 	});
 }

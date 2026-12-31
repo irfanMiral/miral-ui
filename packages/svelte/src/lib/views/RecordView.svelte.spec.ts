@@ -3,6 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import RecordHarness from './RecordHarness.svelte';
+import RecordTabSwapHarness from './RecordTabSwapHarness.svelte';
 import RecordView from './RecordView.svelte';
 import '../styles/styles.css';
 
@@ -103,5 +104,25 @@ describe('RecordView actions', () => {
 		under.scrollTop = 400;
 		expect(under.scrollTop).toBe(400);
 		expect(title.getBoundingClientRect().top).toBe(before);
+	});
+
+	it('switches repeatedly between tabs with different form bars without crashing', async () => {
+		const onerror = vi.fn();
+		await render(RecordTabSwapHarness, { onerror });
+		for (const width of [1200, 390]) {
+			await page.viewport(width, 800);
+			await expect.element(page.getByRole('textbox', { name: 'Name' })).toBeVisible();
+			for (const name of ['Store', 'Product', 'Store', 'History', 'Store', 'Product']) {
+				await page.getByRole('tab', { name }).click();
+				if (name === 'Product') {
+					await expect.element(page.getByRole('textbox', { name: 'Name' })).toBeVisible();
+				} else if (name === 'Store') {
+					await expect.element(page.getByRole('textbox', { name: 'Summary' })).toBeVisible();
+				} else {
+					await expect.element(page.getByText('History entries', { exact: true })).toBeVisible();
+				}
+			}
+		}
+		expect(onerror).not.toHaveBeenCalled();
 	});
 });
