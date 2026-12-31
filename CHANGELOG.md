@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-31
+
+- From 64rem the cards of a tabbed form fill the height of the window, and a long text fills its card.
+
 ## [0.3.1] - 2026-12-31
 
 - `FormView` shows its narrow column as tabs (`side` with two or more groups, or `tabbed`); the columns of such a form scroll by themselves.
