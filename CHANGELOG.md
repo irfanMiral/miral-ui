@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-31
+
+- Below 64rem of room, the stacked cards of a tabbed form stay above the side card instead of spilling over it, even in a wide window.
+
 ## [0.3.3] - 2026-12-31
 
 - A tabbed form pane that holds only a rich text editor runs edge to edge inside its card without outer padding or a second border.

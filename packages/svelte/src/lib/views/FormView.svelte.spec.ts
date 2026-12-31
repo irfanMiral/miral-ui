@@ -2,7 +2,9 @@ import { page, userEvent } from 'vitest/browser';
 import { describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import FormHarness from './FormHarness.svelte';
+import TabbedFormHarness from './TabbedFormHarness.svelte';
 import { clearDrafts } from '../storage/drafts';
+import '../styles/styles.css';
 
 describe('FormView alternative', () => {
 	it('sends the values the other way, and counts the form as saved', async () => {
@@ -228,6 +230,36 @@ describe('FormView keyboard', () => {
 			expect(head.getBoundingClientRect().bottom).toBeLessThanOrEqual(
 				second.getBoundingClientRect().top + 1
 			);
+		await page.viewport(1400, 900);
+	});
+
+	it('keeps the tabbed cards and the side card apart at every width', async () => {
+		const widths = [
+			{ view: [390, 844], width: '390px' },
+			{ view: [1100, 900], width: '1000px' },
+			{ view: [1440, 900], width: '1300px' },
+			{ view: [1920, 1080], width: '1800px' }
+		] as const;
+		for (const one of widths) {
+			await page.viewport(one.view[0], one.view[1]);
+			const view = await render(TabbedFormHarness, { width: one.width, rows: 60 });
+			const wide = document.querySelector('.miral-formwide') as HTMLElement;
+			const [main, side] = Array.from(wide.children);
+			const mainCard = main.querySelector('.miral-panes') as HTMLElement;
+			const sideCard = side.querySelector('.miral-panes') as HTMLElement;
+			const mainContent = mainCard.querySelector('.miral-panebody > div') as HTMLElement;
+			const mainRect = mainCard.getBoundingClientRect();
+			const sideRect = sideCard.getBoundingClientRect();
+			const contentRect = mainContent.getBoundingClientRect();
+			if (sideRect.top > mainRect.top + 1) {
+				expect(mainRect.bottom).toBeLessThanOrEqual(sideRect.top + 1);
+				expect(contentRect.bottom).toBeLessThanOrEqual(sideRect.top + 1);
+			} else {
+				expect(mainRect.right).toBeLessThanOrEqual(sideRect.left + 1);
+				expect(Math.abs(mainRect.top - sideRect.top)).toBeLessThanOrEqual(1);
+			}
+			await view.unmount();
+		}
 		await page.viewport(1400, 900);
 	});
 });

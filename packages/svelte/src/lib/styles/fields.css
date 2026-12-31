@@ -206,6 +206,10 @@
 		min-height: 0;
 		flex-direction: column;
 	}
+}
+/* Whether the columns stand side by side follows the form's own room, not the window's: a wide
+   window with a narrow page stacks the cards instead of stretching them over the side card. */
+@container (min-width: 64rem) {
 	.miral-formwide[data-panes] {
 		flex: 1;
 		min-height: 0;
