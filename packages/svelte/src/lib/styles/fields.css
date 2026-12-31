@@ -160,6 +160,37 @@
 	background: none;
 	padding: 0;
 }
+/* A tab that holds only a rich text editor runs edge to edge inside its card: no outer padding,
+   no second border, and the tab already names the field. */
+.miral-panebody:has(.miral-fields > .miral-fieldbox:only-child .miral-richtext) {
+	padding: 0;
+}
+.miral-panebody:has(.miral-fields > .miral-fieldbox:only-child .miral-richtext)
+	.miral-fieldbox
+	label:first-of-type {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+.miral-panebody:has(.miral-fields > .miral-fieldbox:only-child .miral-richtext) .miral-richtext,
+.miral-app
+	.miral-panebody:has(.miral-fields > .miral-fieldbox:only-child .miral-richtext)
+	.miral-richtext:is(*, :focus-within) {
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+}
+.miral-panebody:has(.miral-fields > .miral-fieldbox:only-child .miral-richtext)
+	.miral-richtext-bar {
+	padding-inline: calc(var(--miral-space) * 2);
+}
+.miral-panebody:has(.miral-fields > .miral-fieldbox:only-child .miral-richtext)
+	.miral-richtext-area {
+	padding: calc(var(--miral-space) * 3) calc(var(--miral-space) * 4);
+}
 /* Side by side, the columns take the height that is left of the window: their cards reach the bottom,
    each column scrolls by itself and the page stands still. The height is handed down from the page,
    so nothing here counts the bars above it. */

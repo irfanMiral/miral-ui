@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-31
+
+- A tabbed form pane that holds only a rich text editor runs edge to edge inside its card without outer padding or a second border.
+
 ## [0.3.2] - 2026-12-31
 
 - From 64rem the cards of a tabbed form fill the height of the window, and a long text fills its card.
