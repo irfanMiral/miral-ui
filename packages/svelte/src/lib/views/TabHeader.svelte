@@ -247,15 +247,15 @@
 						<EllipsisIcon aria-hidden="true" />
 					</MenuTrigger>
 					<MenuContent>
-						{#if compact && bar?.applyLabel && bar.dirty}
-							<MenuItem value="apply" disabled={bar.saving}>{bar.applyLabel}</MenuItem>
+						{#if compact && bar?.applyLabel && bar?.dirty}
+							<MenuItem value="apply" disabled={bar?.saving}>{bar?.applyLabel}</MenuItem>
 						{/if}
 						{#if compact && bar?.alternative}
-							<MenuItem value="alternative" disabled={!bar.dirty || bar.saving}>
-								{bar.alternative.label}
+							<MenuItem value="alternative" disabled={!bar?.dirty || bar?.saving}>
+								{bar?.alternative?.label}
 							</MenuItem>
 						{/if}
-						{#if discard && bar}<MenuItem value="discard">{bar.cancelLabel}</MenuItem>{/if}
+						{#if discard && bar}<MenuItem value="discard">{bar?.cancelLabel}</MenuItem>{/if}
 						{#each inMenu as action (action.id)}
 							<MenuItem value={action.id} class={action.danger ? 'text-danger' : undefined}>
 								{action.label}
@@ -269,39 +269,39 @@
 					<Button
 						type="button"
 						data-variant="ghost"
-						disabled={bar.saving || !bar.dirty}
+						disabled={bar?.saving || !bar?.dirty}
 						onclick={discarding}
 					>
-						{bar.cancelLabel}
+						{bar?.cancelLabel}
 					</Button>
 				{/if}
 				{#if bar.alternative && !compact}
 					<Button
 						type="button"
 						data-variant="outline"
-						disabled={!bar.dirty || bar.saving}
+						disabled={!bar?.dirty || bar?.saving}
 						onclick={alternative}
 					>
-						{bar.alternative.label}
+						{bar?.alternative?.label}
 					</Button>
 				{/if}
 				{#if bar.applyLabel && !compact}
 					<Button
 						type="button"
 						data-variant="outline"
-						disabled={!bar.dirty || bar.saving}
+						disabled={!bar?.dirty || bar?.saving}
 						onclick={applying}
 					>
-						{bar.applyLabel}
+						{bar?.applyLabel}
 					</Button>
 				{/if}
 				<Button
 					type="button"
 					data-variant="solid"
-					disabled={!bar.dirty || bar.saving}
+					disabled={!bar?.dirty || bar?.saving}
 					onclick={saving}
 				>
-					{bar.saveLabel}
+					{bar?.saveLabel}
 				</Button>
 			{:else if primary?.choices?.length}
 				<Menu onAction={(value) => primary.onchoose?.(value)}>

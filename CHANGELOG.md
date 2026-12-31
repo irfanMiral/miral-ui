@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-31
+
+- `TabHeader` guards form bar reads during tab teardown, and `FormView` / `useTabForm` stop reading derived form state once unmounted, fixing a crash when switching between record tabs with different forms.
+
 ## [0.3.4] - 2026-12-31
 
 - Below 64rem of room, the stacked cards of a tabbed form stay above the side card instead of spilling over it, even in a wide window.
