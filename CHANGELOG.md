@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.3.6] - 2027-01-01
+
+- `PictureGrid` adds opt-in drag-to-reorder (`onreorder`, pointer drag and `Alt` + arrow/`Home`/`End` keys) and an optional larger first tile (`lead`) that adapts cleanly across wide and narrow containers.
+
 ## [0.3.5] - 2026-12-31
 
 - `TabHeader` guards form bar reads during tab teardown, and `FormView` / `useTabForm` stop reading derived form state once unmounted, fixing a crash when switching between record tabs with different forms.
