@@ -34,6 +34,20 @@
 		{ id: 'a', who: 'Ada Lovelace', when: 'Monday', amount: '€ 120.00' },
 		{ id: 'b', who: 'Alan Turing', when: 'Tuesday', amount: '€ 48.50' }
 	];
+	let pictures = $state([
+		{ id: 'a', alt: 'Front', text: 'Front', badge: 'Cover' },
+		{ id: 'b', alt: 'Side', text: 'Side' },
+		{ id: 'c', alt: 'Detail', text: 'Detail' },
+		{ id: 'd', alt: 'Back', text: 'Back' },
+		{ id: 'e', alt: 'Label', text: 'Label' }
+	]);
+	function reorderPictures(ids: string[]) {
+		const byId = new Map(pictures.map((item) => [item.id, item]));
+		pictures = ids.flatMap((id) => {
+			const item = byId.get(id);
+			return item ? [item] : [];
+		});
+	}
 </script>
 
 <PageView title="Layout and text">
@@ -63,12 +77,7 @@
 		</Section>
 		<Columns>
 			<Section title="Pictures and files">
-				<PictureGrid
-					items={[
-						{ id: 'a', alt: 'Front', text: 'Front', badge: 'Cover' },
-						{ id: 'b', alt: 'Back', text: 'Uploading' }
-					]}
-				/>
+				<PictureGrid items={pictures} label="Pictures" lead onreorder={reorderPictures} />
 				<FilePicker label="Choose a file" showName onpick={(file) => toast(file.name)} />
 			</Section>
 			<Panes

@@ -910,3 +910,44 @@ html {
 .miral-grid-cell[data-quiet] button {
 	color: inherit;
 }
+
+/* Picture grid: responsive square tiles, with an opt-in larger first tile that adapts to the
+   grid's own inline size without overflowing narrow containers. */
+.miral-pictures {
+	container-type: inline-size;
+	grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+}
+.miral-picture-tile {
+	aspect-ratio: 1 / 1;
+	width: 100%;
+}
+.miral-picture-broken {
+	aspect-ratio: auto;
+	height: 5rem;
+}
+/* Two columns: first tile spans the full width as a landscape lead card above the rest. */
+@container (min-width: 16.75rem) and (max-width: 25.49rem) {
+	.miral-pictures[data-lead] > .miral-picture:first-child {
+		grid-column: span 2;
+	}
+	.miral-pictures[data-lead]
+		> .miral-picture:first-child
+		> .miral-picture-tile:not(.miral-picture-broken) {
+		aspect-ratio: 4 / 3;
+	}
+}
+/* Three or more columns: first tile spans 2x2 and stretches cleanly alongside the two adjacent rows. */
+@container (min-width: 25.5rem) {
+	.miral-pictures[data-lead] > .miral-picture:first-child {
+		grid-column: span 2;
+		grid-row: span 2;
+	}
+	.miral-pictures[data-lead] > .miral-picture:first-child > .miral-picture-tile {
+		flex: 1 1 auto;
+		min-height: 0;
+	}
+	.miral-pictures[data-lead] > .miral-picture:first-child > .miral-picture-broken {
+		height: auto;
+		min-height: 5rem;
+	}
+}

@@ -52,3 +52,23 @@
 .miral-colhead[data-drop='after']::after {
 	inset-inline-end: 0;
 }
+
+.miral-picture[data-dragged] {
+	opacity: 0.45;
+}
+.miral-picture[data-drop]::after {
+	content: '';
+	position: absolute;
+	z-index: 2;
+	inset-block: 0;
+	width: 2px;
+	border-radius: 999px;
+	background: var(--miral-ring, var(--miral-foreground));
+	pointer-events: none;
+}
+.miral-picture[data-drop='before']::after {
+	inset-inline-start: -0.4375rem;
+}
+.miral-picture[data-drop='after']::after {
+	inset-inline-end: -0.4375rem;
+}

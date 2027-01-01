@@ -44,7 +44,7 @@ export { default as Text } from './components/Text.svelte';
 export { default as Message } from './components/Message.svelte';
 export { default as Columns } from './components/Columns.svelte';
 export { default as CodeBlock } from './components/CodeBlock.svelte';
-export { default as PictureGrid } from './components/PictureGrid.svelte';
+export { default as PictureGrid, type Picture } from './components/PictureGrid.svelte';
 export { default as PrintSheet, type Paper } from './views/PrintSheet.svelte';
 export { default as QrCode } from './components/QrCode.svelte';
 export { default as QrGrid, type QrCard } from './components/QrGrid.svelte';
