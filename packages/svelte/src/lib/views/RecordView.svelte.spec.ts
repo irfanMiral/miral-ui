@@ -3,6 +3,7 @@ import { page, userEvent } from 'vitest/browser';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { render } from 'vitest-browser-svelte';
 import RecordHarness from './RecordHarness.svelte';
+import RecordTabListSwapHarness from './RecordTabListSwapHarness.svelte';
 import RecordTabSwapHarness from './RecordTabSwapHarness.svelte';
 import RecordView from './RecordView.svelte';
 import '../styles/styles.css';
@@ -123,6 +124,20 @@ describe('RecordView actions', () => {
 				}
 			}
 		}
+		expect(onerror).not.toHaveBeenCalled();
+	});
+
+	it('switches repeatedly between a real form tab and list tabs that load by promise', async () => {
+		const onerror = vi.fn();
+		await render(RecordTabListSwapHarness, { onerror });
+		await expect.element(page.getByRole('button', { name: 'Apply' })).toBeVisible();
+		for (let round = 0; round < 8; round++) {
+			for (const name of ['Lines', 'Details', 'Usage']) {
+				await page.getByRole('tab', { name }).click();
+			}
+		}
+		await page.getByRole('tab', { name: 'Details' }).click();
+		await expect.element(page.getByRole('button', { name: 'Apply' })).toBeVisible();
 		expect(onerror).not.toHaveBeenCalled();
 	});
 });
