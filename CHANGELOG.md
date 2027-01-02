@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.3.7] - 2027-01-02
+
+- `TabHeader` reads the form bar optionally in its two wide-screen conditions (`alternative` and `apply`) like it already does everywhere else, fixing a page crash when switching repeatedly between a record tab that edits and a tab that lists rows.
+
 ## [0.3.6] - 2027-01-01
 
 - `PictureGrid` adds opt-in drag-to-reorder (`onreorder`, pointer drag and `Alt` + arrow/`Home`/`End` keys) and an optional larger first tile (`lead`) that adapts cleanly across wide and narrow containers.
