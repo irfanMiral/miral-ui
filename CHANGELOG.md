@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## [Unreleased]
 
+## [0.3.8] - 2027-01-02
+
+- `TabHeader`'s two wide-screen conditions (`{#if bar.alternative …}` and `{#if bar.applyLabel …}`) now actually carry the optional-chaining guard described in 0.3.7, which shipped without the source change: the crash when switching between a form tab and a list tab is fixed here for real.
+
 ## [0.3.7] - 2027-01-02
 
 - `TabHeader` reads the form bar optionally in its two wide-screen conditions (`alternative` and `apply`) like it already does everywhere else, fixing a page crash when switching repeatedly between a record tab that edits and a tab that lists rows.
