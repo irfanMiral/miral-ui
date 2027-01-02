@@ -275,7 +275,7 @@
 						{bar?.cancelLabel}
 					</Button>
 				{/if}
-				{#if bar.alternative && !compact}
+				{#if bar?.alternative && !compact}
 					<Button
 						type="button"
 						data-variant="outline"
@@ -285,7 +285,7 @@
 						{bar?.alternative?.label}
 					</Button>
 				{/if}
-				{#if bar.applyLabel && !compact}
+				{#if bar?.applyLabel && !compact}
 					<Button
 						type="button"
 						data-variant="outline"
